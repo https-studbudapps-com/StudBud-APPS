@@ -5,6 +5,8 @@ import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { formatEng, parseEng } from '@/lib/electrical'
 import { EngInput, Formula, Panel, Readout } from './primitives'
+import { WorkedExampleCard } from './worked-example'
+import { OHMS_PRACTICE } from '@/lib/worked-examples'
 
 type Key = 'V' | 'I' | 'R' | 'P'
 
@@ -139,6 +141,17 @@ export function OhmsLaw() {
                 ))}
               </ul>
             </section>
+          ))}
+        </div>
+      </Panel>
+
+      <Panel
+        title="Ohm's Law worked problems"
+        description="One practice problem for each formula on the wheel. Try it first, then open the solution to check your steps."
+      >
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {OHMS_PRACTICE.map((ex) => (
+            <WorkedExampleCard key={ex.formula} example={ex} label={ex.formula} />
           ))}
         </div>
       </Panel>
