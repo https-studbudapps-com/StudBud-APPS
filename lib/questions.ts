@@ -3203,4 +3203,71 @@ export const COURSES: Course[] = [
       },
     ],
   },
+  {
+    id: 'unit-35',
+    title: 'Unit 35 · Motor Installation',
+    description: 'Delmar Unit 35: motor FLC, conductor sizing, termination temperature, overloads, starters and overcurrent protection under the CEC.',
+    questions: [
+      {
+        q: 'To size motor supply conductors and overcurrent devices, motor full-load current should be taken from:',
+        options: ['The motor nameplate', 'CEC Tables 44 and 45', 'The starter manufacturer', 'A clamp-on ammeter reading'],
+        answer: 1,
+        explanation: 'Conductors and overcurrent devices use the CEC table values (Table 44 three-phase, Table 45 single-phase). Overloads use the nameplate.',
+      },
+      {
+        q: 'A single motor has an FLC of 40 A. The minimum conductor ampacity is:',
+        options: ['40 A', '46 A', '50 A', '70 A'],
+        answer: 2,
+        explanation: '40 A × 1.25 = 50 A (Rule 28-106).',
+      },
+      {
+        q: 'Conductors are rated 90°C but the terminals are rated 75°C. Which ampacity column should you use?',
+        options: ['60°C', '75°C', '90°C', 'The average of 75°C and 90°C'],
+        answer: 1,
+        explanation: 'Ampacity is limited by the lowest temperature rating in the circuit, usually the 75°C terminations.',
+      },
+      {
+        q: 'A motor has a nameplate current of 20 A and a service factor of 1.15. The overload should be set at about:',
+        options: ['20 A', '23 A', '25 A', '35 A'],
+        answer: 2,
+        explanation: 'Service factor ≥ 1.15 allows 125%: 20 × 1.25 = 25 A.',
+      },
+      {
+        q: 'A motor with a service factor of 1.0 and a temperature rise of 50°C has its overload set at:',
+        options: ['100% of nameplate', '115% of nameplate', '125% of nameplate', '175% of nameplate'],
+        answer: 1,
+        explanation: 'Motors that do not meet the 1.15 SF or 40°C rise conditions are limited to 115%.',
+      },
+      {
+        q: 'Which overload relay uses a dashpot to provide a time delay?',
+        options: ['Melting-alloy thermal', 'Bimetal thermal', 'Magnetic', 'Electronic'],
+        answer: 2,
+        explanation: 'Magnetic overload relays use an oil dashpot to delay tripping during motor starting.',
+      },
+      {
+        q: 'One advantage of magnetic and electronic overloads over thermal overloads is that they are:',
+        options: ['Not affected by ambient temperature', 'Always cheaper', 'Used for short-circuit protection', 'Not adjustable'],
+        answer: 0,
+        explanation: 'Thermal overloads respond to surrounding temperature. Magnetic and electronic overloads sense current directly.',
+      },
+      {
+        q: 'A large motor draws 300 A and uses 300:5 current transformers. The current through the overload heater is:',
+        options: ['1 A', '5 A', '60 A', '300 A'],
+        answer: 1,
+        explanation: '300 ÷ (300/5) = 300 ÷ 60 = 5 A.',
+      },
+      {
+        q: 'Motor short-circuit and ground-fault protection is sized using:',
+        options: ['Table 2', 'Table 29', 'Table 44', 'Rule 28-306'],
+        answer: 1,
+        explanation: 'Table 29 gives the maximum fuse or breaker rating as a percentage of motor FLC.',
+      },
+      {
+        q: 'Three motors on a feeder have FLCs of 30 A, 20 A and 10 A. The minimum feeder conductor ampacity is:',
+        options: ['60 A', '67.5 A', '75 A', '90 A'],
+        answer: 1,
+        explanation: '1.25 × 30 + 20 + 10 = 37.5 + 30 = 67.5 A (Rule 28-108).',
+      },
+    ],
+  },
 ]
