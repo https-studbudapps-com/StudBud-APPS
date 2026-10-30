@@ -5,6 +5,7 @@ import { Search } from 'lucide-react'
 import { CONDUCTOR_SIZES, COPPER_AMPACITY, SMALL_CONDUCTOR_OCP } from '@/lib/cec'
 import { Panel } from './primitives'
 import { CecTableGuide } from './cec-table-guide'
+import { CecSectionGuide } from './cec-section-guide'
 
 const RULES = [
   { section: 'Section 0', rule: 'Definitions', summary: 'Defines terms such as dwelling unit, branch circuit, feeder, service, and bonding.' },
@@ -116,6 +117,7 @@ function RuleFinder() {
 export function CecReference() {
   return (
     <div className="flex flex-col gap-6">
+      <CecSectionGuide />
       <RuleFinder />
       <CecTableGuide />
       <AmpacityTable />
