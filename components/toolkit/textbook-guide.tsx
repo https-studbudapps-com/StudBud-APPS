@@ -6,6 +6,8 @@ import { CueCards } from './cue-cards'
 import { STUDY_PARTS, type ToolLink } from '@/lib/delmar'
 import { Formula } from './primitives'
 import { TextbookIndex } from './textbook-index'
+import { WorkedExampleCard } from './worked-example'
+import { UNIT_EXAMPLES } from '@/lib/worked-examples'
 
 const TOOL_LABELS: Record<ToolLink, string> = {
   ohms: "Ohm's Law",
@@ -126,6 +128,16 @@ export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => vo
                       ))}
                     </div>
                   </div>
+                  {UNIT_EXAMPLES[topic.id] && (
+                    <div>
+                      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Worked examples</h3>
+                      <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
+                        {UNIT_EXAMPLES[topic.id].map((ex, i) => (
+                          <WorkedExampleCard key={ex.problem} example={ex} label={`Example ${i + 1}`} />
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
