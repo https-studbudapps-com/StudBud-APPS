@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { formatEng, parseEng } from '@/lib/electrical'
 import { EngInput, Formula, Panel, Readout } from './primitives'
+import { ScientificCalculator } from './scientific-calculator'
 
 const DEG = Math.PI / 180
 
@@ -318,6 +319,7 @@ function PercentTools() {
 export function ElectricalMath() {
   return (
     <div className="flex flex-col gap-6">
+      <ScientificCalculator />
       <NotationConverter />
       <div className="grid gap-6 lg:grid-cols-2">
         <RectPolar />
