@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { ArrowRight, Search } from 'lucide-react'
 import { STUDY_PARTS, type ToolLink } from '@/lib/delmar'
 import { Formula } from './primitives'
+import { TextbookIndex } from './textbook-index'
 
 const TOOL_LABELS: Record<ToolLink, string> = {
   ohms: "Ohm's Law",
@@ -17,6 +18,18 @@ const TOOL_LABELS: Record<ToolLink, string> = {
 
 export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => void }) {
   const [query, setQuery] = useState('')
+  const [view, setView] = useState<'topics' | 'index'>('topics')
+
+  function openTopic(id: string) {
+    setQuery('')
+    setView('topics')
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`topic-${id}`) as HTMLDetailsElement | null
+      if (!el) return
+      el.open = true
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
 
   const parts = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -37,6 +50,25 @@ export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => vo
         }
       </div>
 
+      <div role="tablist" aria-label="Guide view" className="flex w-fit gap-1 rounded-lg border bg-card p-1">
+        {(['topics', 'index'] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            role="tab"
+            aria-selected={view === v}
+            onClick={() => setView(v)}
+            className={`rounded-md px-3 py-1.5 text-sm font-medium capitalize ${view === v ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
+
+      {view === 'index' ? (
+        <TextbookIndex onOpenTopic={openTopic} />
+      ) : (
+      <>
       <label className="relative block">
         <span className="sr-only">Search topics</span>
         <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -58,7 +90,7 @@ export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => vo
           </h2>
           <div className="flex flex-col gap-2">
             {part.topics.map((topic) => (
-              <details key={topic.id} className="group rounded-xl border bg-card open:shadow-sm">
+              <details key={topic.id} id={`topic-${topic.id}`} className="group scroll-mt-4 rounded-xl border bg-card open:shadow-sm">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-4 [&::-webkit-details-marker]:hidden">
                   <span className="flex flex-col gap-1">
                     <span className="font-medium">{topic.title}</span>
@@ -101,6 +133,8 @@ export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => vo
           </div>
         </section>
       ))}
+      </>
+      )}
     </div>
   )
 }
