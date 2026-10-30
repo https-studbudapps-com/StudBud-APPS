@@ -1,7 +1,8 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { ArrowRight, Search } from 'lucide-react'
+import { ArrowRight, Layers, Search } from 'lucide-react'
+import { CueCards } from './cue-cards'
 import { STUDY_PARTS, type ToolLink } from '@/lib/delmar'
 import { Formula } from './primitives'
 import { TextbookIndex } from './textbook-index'
@@ -18,7 +19,13 @@ const TOOL_LABELS: Record<ToolLink, string> = {
 
 export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => void }) {
   const [query, setQuery] = useState('')
-  const [view, setView] = useState<'topics' | 'index'>('topics')
+  const [view, setView] = useState<'topics' | 'index' | 'cue cards'>('topics')
+  const [cardTopic, setCardTopic] = useState<string | undefined>()
+
+  function openCards(id: string) {
+    setCardTopic(id)
+    setView('cue cards')
+  }
 
   function openTopic(id: string) {
     setQuery('')
@@ -51,7 +58,7 @@ export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => vo
       </div>
 
       <div role="tablist" aria-label="Guide view" className="flex w-fit gap-1 rounded-lg border bg-card p-1">
-        {(['topics', 'index'] as const).map((v) => (
+        {(['topics', 'cue cards', 'index'] as const).map((v) => (
           <button
             key={v}
             type="button"
@@ -67,6 +74,8 @@ export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => vo
 
       {view === 'index' ? (
         <TextbookIndex onOpenTopic={openTopic} />
+      ) : view === 'cue cards' ? (
+        <CueCards key={cardTopic} initialTopicId={cardTopic} />
       ) : (
       <>
       <label className="relative block">
@@ -117,6 +126,15 @@ export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => vo
                       ))}
                     </div>
                   </div>
+                  <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openCards(topic.id)}
+                    className="inline-flex w-fit items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium hover:bg-muted"
+                  >
+                    <Layers aria-hidden="true" className="size-4" />
+                    Study cue cards
+                  </button>
                   {topic.tool && (
                     <button
                       type="button"
@@ -127,6 +145,7 @@ export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => vo
                       <ArrowRight aria-hidden="true" className="size-4" />
                     </button>
                   )}
+                  </div>
                 </div>
               </details>
             ))}
