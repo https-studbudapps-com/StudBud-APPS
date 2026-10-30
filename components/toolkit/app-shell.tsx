@@ -1,8 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { Activity, BookOpen, CircuitBoard, GraduationCap, House, Palette, ScrollText, Sigma, Waves, Zap } from 'lucide-react'
+import { Activity, BookOpen, CircuitBoard, GraduationCap, House, ListChecks, Palette, ScrollText, Sigma, Waves, Zap } from 'lucide-react'
 import { ElectricalMath } from './electrical-math'
+import { StudyQuestions } from './study-questions'
 import { TextbookGuide } from './textbook-guide'
 import { ResidentialWiring } from './residential-wiring'
 import { CecReference } from './cec-reference'
@@ -23,6 +24,7 @@ const TOOLS = [
   { id: 'cec', label: 'CEC Reference', blurb: 'Canadian Electrical Code', icon: ScrollText, Component: CecReference },
   { id: 'formulas', label: 'Formula Sheet', blurb: 'Searchable reference', icon: BookOpen, Component: FormulaSheet },
   { id: 'textbook', label: 'Delmar Study Guide', blurb: 'Standard Textbook, Cdn. Ed.', icon: GraduationCap, Component: null },
+  { id: 'questions', label: 'Study Questions', blurb: 'Practice quiz for each course', icon: ListChecks, Component: StudyQuestions },
 ] as const
 
 type ToolId = (typeof TOOLS)[number]['id']
