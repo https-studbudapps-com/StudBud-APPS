@@ -1,0 +1,95 @@
+'use client'
+
+import { useState } from 'react'
+import { Activity, BookOpen, CircuitBoard, Palette, Waves, Zap } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { OhmsLaw } from './ohms-law'
+import { ResistorCode } from './resistor-code'
+import { SeriesParallel } from './series-parallel'
+import { AcCircuits } from './ac-circuits'
+import { FormulaSheet } from './formula-sheet'
+
+const TOOLS = [
+  { id: 'ohms', label: "Ohm's Law", blurb: 'Solve V, I, R and P', icon: Zap, Component: OhmsLaw },
+  { id: 'resistor', label: 'Colour Code', blurb: 'Decode resistor bands', icon: Palette, Component: ResistorCode },
+  { id: 'networks', label: 'Series & Parallel', blurb: 'R, C and L equivalents', icon: CircuitBoard, Component: SeriesParallel },
+  { id: 'ac', label: 'AC & Power', blurb: 'Reactance, τ, 3-phase', icon: Waves, Component: AcCircuits },
+  { id: 'formulas', label: 'Formula Sheet', blurb: 'Searchable reference', icon: BookOpen, Component: FormulaSheet },
+] as const
+
+type ToolId = (typeof TOOLS)[number]['id']
+
+export function AppShell() {
+  const [active, setActive] = useState<ToolId>('ohms')
+  const tool = TOOLS.find((t) => t.id === active) ?? TOOLS[0]
+  const ActiveTool = tool.Component
+
+  return (
+    <div className="min-h-dvh bg-background">
+      <header className="border-b bg-primary text-primary-foreground">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4 md:px-6">
+          <div className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+            <Activity aria-hidden="true" className="size-5" />
+          </div>
+          <div className="flex flex-col">
+            <span className="text-xs font-medium uppercase tracking-widest text-primary-foreground/60">Cambrian College</span>
+            <span className="text-lg font-semibold leading-tight tracking-tight">Electrical Engineering Technology Toolkit</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 md:flex-row md:gap-8 md:px-6 md:py-10">
+        <nav aria-label="Tools" className="md:w-60 md:shrink-0">
+          <div role="tablist" aria-orientation="vertical" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-col md:overflow-visible md:px-0">
+            {TOOLS.map((t) => {
+              const Icon = t.icon
+              const selected = t.id === active
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  id={`tab-${t.id}`}
+                  aria-selected={selected}
+                  aria-controls="tool-panel"
+                  onClick={() => setActive(t.id)}
+                  className={cn(
+                    'flex shrink-0 items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors',
+                    selected ? 'border-primary bg-card shadow-sm' : 'border-transparent hover:bg-muted',
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'flex size-8 shrink-0 items-center justify-center rounded-md',
+                      selected ? 'bg-accent text-accent-foreground' : 'bg-muted text-muted-foreground',
+                    )}
+                  >
+                    <Icon aria-hidden="true" className="size-4" />
+                  </span>
+                  <span className="flex flex-col">
+                    <span className="whitespace-nowrap text-sm font-medium">{t.label}</span>
+                    <span className="hidden text-xs text-muted-foreground md:block">{t.blurb}</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </nav>
+
+        <main id="tool-panel" role="tabpanel" aria-labelledby={`tab-${tool.id}`} className="min-w-0 flex-1">
+          <div className="mb-6">
+            <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">{tool.label}</h1>
+            <p className="mt-1 text-muted-foreground">{tool.blurb}</p>
+          </div>
+          <ActiveTool />
+        </main>
+      </div>
+
+      <footer className="border-t">
+        <p className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted-foreground md:px-6">
+          {'A study companion for EET students. Always verify results against your course notes and lab instructions.'}
+        </p>
+      </footer>
+    </div>
+  )
+}
