@@ -1,0 +1,301 @@
+export type ToolLink = 'ohms' | 'resistor' | 'networks' | 'ac' | 'residential' | 'cec' | 'formulas'
+
+export type StudyTopic = {
+  id: string
+  title: string
+  summary: string
+  concepts: string[]
+  formulas: string[]
+  tool?: ToolLink
+}
+
+export type StudyPart = {
+  id: string
+  title: string
+  topics: StudyTopic[]
+}
+
+export const STUDY_PARTS: StudyPart[] = [
+  {
+    id: 'fundamentals',
+    title: 'Basic Electricity & DC',
+    topics: [
+      {
+        id: 'safety',
+        title: 'Electrical Safety',
+        summary: 'Current through the body causes injury. Lockout and verifying a circuit is de-energized come before anything else.',
+        concepts: [
+          'Body current of roughly 0.1 A to 0.2 A across the chest can be fatal',
+          'Lockout/tagout: isolate, lock, tag, then test before touch',
+          'Ground-fault protection trips at about 5 mA of leakage',
+          'Use test equipment with the correct CAT rating for the circuit',
+        ],
+        formulas: ['I_body = V / R_body'],
+        tool: 'cec',
+      },
+      {
+        id: 'atomic',
+        title: 'Atomic Structure & Electrical Quantities',
+        summary: 'Free valence electrons let current flow. The basic quantities are charge, voltage, current, resistance and power.',
+        concepts: [
+          'Conductors have 1 to 3 valence electrons and insulators have 5 to 8',
+          '1 coulomb = 6.25 × 10¹⁸ electrons',
+          'Voltage is electrical pressure and current is the rate of charge flow',
+          'Electron flow and conventional current flow run in opposite directions',
+        ],
+        formulas: ['I = Q / t', 'W = P · t'],
+      },
+      {
+        id: 'ohms',
+        title: "Ohm's Law & Power",
+        summary: 'In a resistive circuit, voltage, current and resistance are related linearly. Power is the rate at which energy is used.',
+        concepts: [
+          'Current is directly proportional to voltage and inversely proportional to resistance',
+          'Any two known quantities give you the other two',
+          '1 hp ≈ 746 W',
+          'Efficiency = output ÷ input',
+        ],
+        formulas: ['E = I · R', 'P = E · I', 'P = I² · R', 'P = E² / R'],
+        tool: 'ohms',
+      },
+      {
+        id: 'static',
+        title: 'Static Electricity',
+        summary: 'Charge builds up when materials gain or lose electrons. Like charges repel and unlike charges attract.',
+        concepts: [
+          'Charging methods: friction, contact and induction',
+          'Electrostatic discharge (ESD) can damage semiconductors',
+          'Lightning is a large-scale static discharge',
+        ],
+        formulas: ['F = k · q₁q₂ / d²'],
+      },
+      {
+        id: 'resistors',
+        title: 'Resistors',
+        summary: 'Resistors are identified by their value, tolerance and power rating. Colour bands encode the value.',
+        concepts: [
+          'Fixed, variable (rheostat and potentiometer) and specialty types such as thermistors and LDRs',
+          'Standard E12 and E24 value series',
+          'Choose a power rating of at least 2 × the dissipated power',
+        ],
+        formulas: ['R = ρ · L / A'],
+        tool: 'resistor',
+      },
+      {
+        id: 'series',
+        title: 'Series Circuits',
+        summary: 'A series circuit has one path for current. Voltage divides across the loads in proportion to their resistance.',
+        concepts: [
+          'Current is the same everywhere in the circuit',
+          "Kirchhoff's voltage law: the voltage drops sum to the source voltage",
+          'Voltage-divider rule',
+        ],
+        formulas: ['R_T = R₁ + R₂ + …', 'E_x = E_T · R_x / R_T'],
+        tool: 'networks',
+      },
+      {
+        id: 'parallel',
+        title: 'Parallel Circuits',
+        summary: 'A parallel circuit has several paths. Every branch sees the same voltage and the branch currents add.',
+        concepts: [
+          "Kirchhoff's current law: the current in equals the current out",
+          'Total resistance is always less than the smallest branch',
+          'Current-divider rule',
+        ],
+        formulas: ['1/R_T = 1/R₁ + 1/R₂ + …', 'R_T = (R₁ · R₂) / (R₁ + R₂)'],
+        tool: 'networks',
+      },
+      {
+        id: 'combination',
+        title: 'Combination Circuits & Network Theorems',
+        summary: 'Simplify step by step into series and parallel blocks, then work back out to find each branch value.',
+        concepts: [
+          'Reduce the circuit to one equivalent resistance, then expand again',
+          'Thevenin, Norton and superposition',
+          'Bridge circuits and the balanced Wheatstone bridge',
+        ],
+        formulas: ['R_x = R₃ · (R₂ / R₁)  (balanced bridge)'],
+        tool: 'networks',
+      },
+      {
+        id: 'meters',
+        title: 'Measuring Instruments',
+        summary: 'Connect a voltmeter in parallel and an ammeter in series. Measure resistance only with the circuit de-energized.',
+        concepts: [
+          'DMMs, clamp-on ammeters and megohmmeters (insulation testers)',
+          'Meter loading and input impedance',
+          'Shunts for ammeters and multipliers for voltmeters',
+        ],
+        formulas: ['R_shunt = (I_m · R_m) / (I_T − I_m)'],
+      },
+      {
+        id: 'batteries',
+        title: 'Cells & Batteries',
+        summary: 'Cells turn chemical energy into electrical energy. Series connection adds voltage and parallel connection adds capacity.',
+        concepts: [
+          'Primary cells are not rechargeable, secondary cells are',
+          'Capacity is rated in amp-hours (Ah)',
+          'Internal resistance lowers the terminal voltage under load',
+        ],
+        formulas: ['V_terminal = E − I · r_internal'],
+      },
+    ],
+  },
+  {
+    id: 'magnetism',
+    title: 'Magnetism & Induction',
+    topics: [
+      {
+        id: 'magnetism',
+        title: 'Magnetism & Electromagnetism',
+        summary: 'Current produces a magnetic field. Coils with iron cores concentrate the field.',
+        concepts: [
+          'Left-hand rule for electron flow (right-hand rule for conventional current)',
+          'Flux, flux density, permeability and reluctance',
+          'Saturation and hysteresis',
+        ],
+        formulas: ['F_m = N · I  (ampere-turns)', 'B = Φ / A'],
+      },
+      {
+        id: 'induction',
+        title: 'Magnetic Induction',
+        summary: 'A changing magnetic field induces a voltage. The polarity always opposes the change that caused it (Lenz’s law).',
+        concepts: [
+          "Faraday's law: induced voltage depends on turns and the rate of change of flux",
+          'Factors: number of turns, field strength and speed',
+          'Basis of generators and transformers',
+        ],
+        formulas: ['e = N · ΔΦ / Δt'],
+      },
+    ],
+  },
+  {
+    id: 'ac',
+    title: 'Alternating Current',
+    topics: [
+      {
+        id: 'ac-basics',
+        title: 'AC Fundamentals',
+        summary: 'A sine wave is described by its peak, peak-to-peak, RMS and average values plus its frequency. Canada uses 60 Hz.',
+        concepts: [
+          'RMS is the value that does the same work as DC',
+          'Period and frequency are reciprocals',
+          'Phase angle and phasor diagrams',
+        ],
+        formulas: ['V_rms = 0.707 · V_peak', 'V_avg = 0.637 · V_peak', 'f = 1 / T'],
+        tool: 'ac',
+      },
+      {
+        id: 'inductance',
+        title: 'Inductance & Inductive Reactance',
+        summary: 'Inductors oppose a change in current. In a pure inductor, current lags voltage by 90°.',
+        concepts: [
+          'The RL time constant sets the rise and decay time',
+          'The circuit is fully charged or discharged after about 5 τ',
+          'Q (quality factor) of a coil',
+        ],
+        formulas: ['X_L = 2πfL', 'τ = L / R', 'Q = X_L / R'],
+        tool: 'ac',
+      },
+      {
+        id: 'capacitance',
+        title: 'Capacitance & Capacitive Reactance',
+        summary: 'Capacitors store charge and oppose a change in voltage. In a pure capacitor, current leads voltage by 90°.',
+        concepts: [
+          'Capacitance depends on plate area, plate spacing and the dielectric',
+          'Series capacitors combine like parallel resistors',
+          'Remember ELI the ICE man',
+        ],
+        formulas: ['X_C = 1 / (2πfC)', 'τ = R · C', 'Q = C · V'],
+        tool: 'ac',
+      },
+      {
+        id: 'rlc',
+        title: 'RL, RC & RLC Circuits',
+        summary: 'Impedance combines resistance and net reactance as vectors. At resonance, X_L = X_C.',
+        concepts: [
+          'Impedance triangle and power triangle',
+          'True power (W), reactive power (VAR) and apparent power (VA)',
+          'Power-factor correction with capacitors',
+        ],
+        formulas: ['Z = √(R² + (X_L − X_C)²)', 'PF = cos θ = P / S', 'f_r = 1 / (2π√(LC))'],
+        tool: 'ac',
+      },
+    ],
+  },
+  {
+    id: 'power',
+    title: 'Power Systems & Machines',
+    topics: [
+      {
+        id: 'transformers',
+        title: 'Single-Phase Transformers',
+        summary: 'Transformers step voltage up or down by the turns ratio while keeping VA about constant.',
+        concepts: [
+          'Isolation, step-up, step-down and autotransformers',
+          'Losses: copper (I²R), eddy current and hysteresis',
+          'Polarity markings and parallel connections',
+        ],
+        formulas: ['E_p / E_s = N_p / N_s = I_s / I_p'],
+        tool: 'ac',
+      },
+      {
+        id: 'three-phase',
+        title: 'Three-Phase Circuits',
+        summary: 'Three voltages are 120° apart. Wye and delta connections relate line and phase values differently.',
+        concepts: [
+          'Wye: line voltage = √3 × phase voltage, and line current = phase current',
+          'Delta: line current = √3 × phase current, and line voltage = phase voltage',
+          '600 V and 347/600 V systems are common in Canadian industry',
+        ],
+        formulas: ['P = √3 · E_L · I_L · PF'],
+        tool: 'ac',
+      },
+      {
+        id: 'three-phase-xfmr',
+        title: 'Three-Phase Transformers',
+        summary: 'Banks connected Δ-Δ, Y-Y, Δ-Y or Y-Δ serve different distribution needs.',
+        concepts: [
+          'Open-delta carries 57.7% of the full bank rating',
+          'A Δ-Y step-down bank gives you a neutral',
+          'Phase shift in Δ-Y connections',
+        ],
+        formulas: ['Open-Δ kVA = 0.577 · (3 × single-unit kVA)'],
+      },
+      {
+        id: 'dc-machines',
+        title: 'DC Generators & Motors',
+        summary: 'A commutator turns rotating AC into DC. Field connection sets the speed–torque characteristics.',
+        concepts: [
+          'Series, shunt and compound field connections',
+          'Counter-EMF limits armature current at speed',
+          'Armature reaction and interpoles',
+        ],
+        formulas: ['I_a = (E_applied − CEMF) / R_a'],
+      },
+      {
+        id: 'ac-motors',
+        title: 'Three-Phase & Single-Phase Motors',
+        summary: 'A rotating magnetic field drives induction motors. Slip is the difference between synchronous speed and rotor speed.',
+        concepts: [
+          'Squirrel-cage, wound-rotor and synchronous motors',
+          'Single-phase starting: split-phase, capacitor-start and shaded-pole',
+          'Size motor branch circuits and overloads using the CEC rules',
+        ],
+        formulas: ['n_s = 120 · f / P', 'Slip = (n_s − n_r) / n_s'],
+        tool: 'cec',
+      },
+      {
+        id: 'semiconductors',
+        title: 'Semiconductors & Control',
+        summary: 'Doped silicon forms diodes, transistors and thyristors, which are used for rectification and control.',
+        concepts: [
+          'PN junction forward and reverse bias, with about 0.7 V drop for silicon',
+          'Half-wave, full-wave and bridge rectifiers',
+          'SCRs and TRIACs for AC phase control',
+        ],
+        formulas: ['V_dc ≈ 0.9 · V_rms  (full-wave)'],
+      },
+    ],
+  },
+]
