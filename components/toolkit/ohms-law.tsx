@@ -41,7 +41,8 @@ export function OhmsLaw() {
         title="Ohm's Law & Power Solver"
         description="Enter any two values and the other two are solved. Engineering prefixes work: 4.7k, 250m, 10u, 1M."
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {/* Password-manager extensions (e.g. Proton Pass) inject data-* attributes on input groups before hydration. */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2" suppressHydrationWarning>
           {FIELDS.map((f) => (
             <EngInput
               key={f.key}
