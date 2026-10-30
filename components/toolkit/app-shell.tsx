@@ -1,7 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { Activity, BookOpen, CircuitBoard, Palette, Waves, Zap } from 'lucide-react'
+import { Activity, BookOpen, CircuitBoard, GraduationCap, House, ListChecks, Palette, ScrollText, Sigma, Waves, Zap } from 'lucide-react'
+import { ElectricalMath } from './electrical-math'
+import { StudyQuestions } from './study-questions'
+import { TextbookGuide } from './textbook-guide'
+import { ResidentialWiring } from './residential-wiring'
+import { CecReference } from './cec-reference'
 import { cn } from '@/lib/utils'
 import { OhmsLaw } from './ohms-law'
 import { ResistorCode } from './resistor-code'
@@ -11,10 +16,15 @@ import { FormulaSheet } from './formula-sheet'
 
 const TOOLS = [
   { id: 'ohms', label: "Ohm's Law", blurb: 'Solve V, I, R and P', icon: Zap, Component: OhmsLaw },
+  { id: 'math', label: 'Electrical Math', blurb: 'Scientific calc, phasors, dB', icon: Sigma, Component: ElectricalMath },
   { id: 'resistor', label: 'Colour Code', blurb: 'Decode resistor bands', icon: Palette, Component: ResistorCode },
   { id: 'networks', label: 'Series & Parallel', blurb: 'R, C and L equivalents', icon: CircuitBoard, Component: SeriesParallel },
   { id: 'ac', label: 'AC & Power', blurb: 'Reactance, τ, 3-phase', icon: Waves, Component: AcCircuits },
+  { id: 'residential', label: 'Residential Wiring', blurb: 'Service load, box fill, Vd', icon: House, Component: ResidentialWiring },
+  { id: 'cec', label: 'CEC Reference', blurb: 'Canadian Electrical Code', icon: ScrollText, Component: CecReference },
   { id: 'formulas', label: 'Formula Sheet', blurb: 'Searchable reference', icon: BookOpen, Component: FormulaSheet },
+  { id: 'textbook', label: 'Delmar Study Guide', blurb: 'Standard Textbook, Cdn. Ed.', icon: GraduationCap, Component: null },
+  { id: 'questions', label: 'Study Questions', blurb: 'Practice quiz for each course', icon: ListChecks, Component: StudyQuestions },
 ] as const
 
 type ToolId = (typeof TOOLS)[number]['id']
@@ -81,7 +91,7 @@ export function AppShell() {
             <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">{tool.label}</h1>
             <p className="mt-1 text-muted-foreground">{tool.blurb}</p>
           </div>
-          <ActiveTool />
+          {ActiveTool ? <ActiveTool /> : <TextbookGuide onOpenTool={setActive} />}
         </main>
       </div>
 
