@@ -13,6 +13,7 @@ import { ResistorCode } from './resistor-code'
 import { SeriesParallel } from './series-parallel'
 import { AcCircuits } from './ac-circuits'
 import { FormulaSheet } from './formula-sheet'
+import { InstallApp } from './install-app'
 
 const TOOLS = [
   { id: 'ohms', label: "Ohm's Law", blurb: 'Solve V, I, R and P', icon: Zap, Component: OhmsLaw },
@@ -45,6 +46,7 @@ export function AppShell() {
             <span className="text-xs font-medium uppercase tracking-widest text-primary-foreground/60">Cambrian College</span>
             <span className="text-lg font-semibold leading-tight tracking-tight">Electrical Engineering Technology Toolkit</span>
           </div>
+          <InstallApp />
         </div>
       </header>
 
