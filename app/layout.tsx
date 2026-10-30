@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   description:
     "Study toolkit for Cambrian College Electrical Engineering Technology students: Ohm's law solver, resistor colour codes, series/parallel, AC, three-phase power and a formula sheet.",
   generator: 'v0.app',
+  applicationName: 'EET Toolkit',
+  appleWebApp: { capable: true, title: 'EET Toolkit', statusBarStyle: 'default' },
   icons: {
     icon: [
       {
