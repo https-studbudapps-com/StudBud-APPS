@@ -139,7 +139,8 @@ export function AppShell() {
           <ToolNav active={tool.id} />
         </aside>
 
-        <main className="min-w-0 flex-1">
+        {/* suppressHydrationWarning: password-manager extensions (e.g. Proton Pass) inject data-* attributes on form containers before hydration */}
+        <main className="min-w-0 flex-1" suppressHydrationWarning>
           <div className="mb-6 flex items-stretch overflow-hidden rounded-xl border bg-card">
             <div className="hidden w-24 shrink-0 items-center justify-center border-r bg-background text-primary [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:8px_8px] sm:flex">
               <ToolSymbol className="size-14" />
