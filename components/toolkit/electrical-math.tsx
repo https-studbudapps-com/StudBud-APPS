@@ -6,6 +6,7 @@ import { formatEng, parseEng } from '@/lib/electrical'
 import { EngInput, Formula, Panel, Readout } from './primitives'
 import { ScientificCalculator } from './scientific-calculator'
 import { ElectricalUnits } from './electrical-units'
+import { DecimalMovement } from './decimal-movement'
 
 const DEG = Math.PI / 180
 
@@ -322,6 +323,7 @@ export function ElectricalMath() {
     <div className="flex flex-col gap-6">
       <ScientificCalculator />
       <NotationConverter />
+      <DecimalMovement />
       <ElectricalUnits />
       <div className="grid gap-6 lg:grid-cols-2">
         <RectPolar />
