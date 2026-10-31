@@ -71,7 +71,7 @@ export function Readout({ label, value, emphasis }: { label: string; value: stri
   return (
     <div
       className={cn(
-        'flex flex-col gap-1 rounded-lg border px-4 py-3',
+        'flex min-w-0 flex-col gap-1 rounded-lg border px-4 py-3',
         emphasis ? 'border-primary bg-primary text-primary-foreground' : 'bg-muted/50',
       )}
     >
@@ -83,7 +83,7 @@ export function Readout({ label, value, emphasis }: { label: string; value: stri
       >
         {label}
       </span>
-      <output className="font-mono text-lg font-semibold tabular-nums">{value}</output>
+      <output className="font-mono text-lg font-semibold tabular-nums [overflow-wrap:anywhere]">{value}</output>
     </div>
   )
 }

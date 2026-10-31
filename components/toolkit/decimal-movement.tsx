@@ -36,7 +36,7 @@ const plainFormatter = new Intl.NumberFormat('en-US', {
   maximumSignificantDigits: 6,
 })
 
-function analyze(value: number, mode: Mode, customExp: number) {
+export function analyze(value: number, mode: Mode, customExp: number) {
   const abs = Number(Math.abs(value).toPrecision(6))
   const sciExp = Number(abs.toExponential(5).split('e')[1])
   const targetExp = mode === 'sci' ? sciExp : mode === 'eng' ? 3 * Math.floor(sciExp / 3) : customExp
@@ -63,7 +63,7 @@ function analyze(value: number, mode: Mode, customExp: number) {
   return { digits, origIdx, newIdx, moves: targetExp, mantissa, plain: `${value < 0 ? '−' : ''}${plain}` }
 }
 
-function DigitStrip({ digits, origIdx, newIdx }: { digits: string[]; origIdx: number; newIdx: number }) {
+export function DigitStrip({ digits, origIdx, newIdx }: { digits: string[]; origIdx: number; newIdx: number }) {
   const lo = Math.min(origIdx, newIdx)
   const hi = Math.max(origIdx, newIdx)
 

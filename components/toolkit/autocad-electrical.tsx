@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Panel } from './primitives'
+import { StepVisual } from './autocad-step-visual'
 
 type ExampleLine = { kind: 'prompt' | 'input' | 'result'; text: string }
 type WorkflowStep = {
@@ -315,14 +316,25 @@ function QuickStartTabs() {
           <p className="text-sm leading-relaxed text-muted-foreground">{current.detail}</p>
         </div>
 
-        <figure className="flex flex-col gap-2">
-          <figcaption className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Example</figcaption>
-          <div className="flex flex-col gap-1 rounded-md border bg-background p-3 font-mono text-xs leading-relaxed sm:text-sm">
-            {current.example.map((line, i) => (
-              <ExampleRow key={i} line={line} />
-            ))}
-          </div>
-        </figure>
+        <div className="grid min-w-0 gap-4 xl:grid-cols-2">
+          <figure className="flex min-w-0 flex-col gap-2">
+            <figcaption className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Visual example
+            </figcaption>
+            <StepVisual index={active} />
+          </figure>
+
+          <figure className="flex min-w-0 flex-col gap-2">
+            <figcaption className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Command line
+            </figcaption>
+            <div className="flex flex-1 flex-col gap-1 rounded-md border bg-background p-3 font-mono text-xs leading-relaxed sm:text-sm">
+              {current.example.map((line, i) => (
+                <ExampleRow key={i} line={line} />
+              ))}
+            </div>
+          </figure>
+        </div>
 
         <div className="flex gap-2 rounded-md border border-primary/30 bg-primary/5 p-3 text-sm leading-relaxed">
           <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
