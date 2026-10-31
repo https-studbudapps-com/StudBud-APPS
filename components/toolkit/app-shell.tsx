@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { Activity, BookOpen, CircuitBoard, GraduationCap, House, ListChecks, Palette, ScrollText, Sigma, Waves, Zap } from 'lucide-react'
+import { AutocadElectrical } from './autocad-electrical'
+import { Activity, ArrowUp, BookOpen, CircuitBoard, DraftingCompass, GraduationCap, House, ListChecks, Palette, Scale, ScrollText, Sigma, Waves, Zap } from 'lucide-react'
+import { Habits } from './habits'
 import { ElectricalMath } from './electrical-math'
 import { StudyQuestions } from './study-questions'
 import { TextbookGuide } from './textbook-guide'
@@ -17,7 +19,7 @@ import { InstallApp } from './install-app'
 
 const TOOLS = [
   { id: 'ohms', label: "Ohm's Law", blurb: 'Solve V, I, R and P', icon: Zap, Component: OhmsLaw },
-  { id: 'math', label: 'Electrical Math', blurb: 'Scientific calc, phasors, dB', icon: Sigma, Component: ElectricalMath },
+  { id: 'math', label: 'Electrical Math', blurb: 'Scientific calc, phasors, dB', title: 'Electrical Math', subtitle: 'Educational reference only. Do NOT rely on AI.', icon: Sigma, Component: ElectricalMath },
   { id: 'resistor', label: 'Colour Code', blurb: 'Decode resistor bands', icon: Palette, Component: ResistorCode },
   { id: 'networks', label: 'Series & Parallel', blurb: 'R, C and L equivalents', icon: CircuitBoard, Component: SeriesParallel },
   { id: 'ac', label: 'AC & Power', blurb: 'Reactance, τ, 3-phase', icon: Waves, Component: AcCircuits },
@@ -25,6 +27,8 @@ const TOOLS = [
   { id: 'cec', label: 'CEC Reference', blurb: 'Canadian Electrical Code', icon: ScrollText, Component: CecReference },
   { id: 'formulas', label: 'Formula Sheet', blurb: 'Searchable reference', icon: BookOpen, Component: FormulaSheet },
   { id: 'textbook', label: 'Delmar Study Guide', blurb: 'Standard Textbook, Cdn. Ed.', icon: GraduationCap, Component: null },
+  { id: 'autocad', label: 'AutoCAD Electrical 2027', blurb: 'Quick guide and shortcut keys for the 2027 release', icon: DraftingCompass, Component: AutocadElectrical },
+  { id: 'habits', label: 'Good & Bad Habits', blurb: 'Safety, lab, math and study habits', icon: Scale, Component: Habits },
   { id: 'questions', label: 'Study Questions', blurb: 'Practice quiz for each course', icon: ListChecks, Component: StudyQuestions },
 ] as const
 
@@ -36,15 +40,25 @@ export function AppShell() {
   const ActiveTool = tool.Component
 
   return (
-    <div className="min-h-dvh bg-background">
+    <div id="top" className="min-h-dvh scroll-mt-0 bg-background">
       <header className="border-b bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4 md:px-6">
           <div className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
             <Activity aria-hidden="true" className="size-5" />
           </div>
-          <div className="flex flex-col">
-            <span className="text-xs font-medium uppercase tracking-widest text-primary-foreground/60">Cambrian College</span>
-            <span className="text-lg font-semibold leading-tight tracking-tight">Electrical Engineering Technology Toolkit</span>
+          <div className="flex min-w-0 flex-col">
+            <h1 className="text-pretty text-lg font-semibold leading-tight tracking-tight">
+              Electrical Engineering ToolKit
+              <sup className="ml-0.5 align-super text-[10px] font-medium">
+                <abbr title="Trademark" className="no-underline">
+                  {'™'}
+                </abbr>
+              </sup>
+            </h1>
+            <span className="text-xs text-primary-foreground/80">Designed by Brad MacINTYRE</span>
+            <small className="mt-1 text-[11px] leading-snug text-primary-foreground/60">
+              For electrical understanding only. Always reference your course professors.
+            </small>
           </div>
           <InstallApp />
         </div>
@@ -90,17 +104,36 @@ export function AppShell() {
 
         <main id="tool-panel" role="tabpanel" aria-labelledby={`tab-${tool.id}`} className="min-w-0 flex-1">
           <div className="mb-6">
-            <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">{tool.label}</h1>
-            <p className="mt-1 text-muted-foreground">{tool.blurb}</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">{'title' in tool ? tool.title : tool.label}</h1>
+            <p className="mt-1 text-muted-foreground">{'subtitle' in tool ? tool.subtitle : tool.blurb}</p>
           </div>
           {ActiveTool ? <ActiveTool /> : <TextbookGuide onOpenTool={setActive} />}
+          <div className="mt-10 flex justify-center border-t pt-6">
+            <a
+              href="#top"
+              className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ArrowUp aria-hidden="true" className="size-4" />
+              Back to Top
+            </a>
+          </div>
         </main>
       </div>
 
       <footer className="border-t">
-        <p className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted-foreground md:px-6">
-          {'A study companion for EET students. Always verify results against your course notes and lab instructions.'}
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs leading-relaxed text-muted-foreground md:px-6">
+          <p>
+            {'A study companion for EET students. Always verify results against your course notes and lab instructions.'}
+          </p>
+          <p className="font-medium text-foreground">
+            {`© ${new Date().getFullYear()} Brad MacINTYRE. All rights reserved.`}
+          </p>
+          <p>
+            {
+              'Electrical Engineering ToolKit™ and its logo are trademarks of Brad MacINTYRE. No part of this application may be copied, reproduced or redistributed without written permission. Other product names, such as AutoCAD® Electrical, are trademarks of their respective owners.'
+            }
+          </p>
+        </div>
       </footer>
     </div>
   )

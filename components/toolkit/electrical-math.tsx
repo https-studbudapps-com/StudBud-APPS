@@ -5,6 +5,9 @@ import { cn } from '@/lib/utils'
 import { formatEng, parseEng } from '@/lib/electrical'
 import { EngInput, Formula, Panel, Readout } from './primitives'
 import { ScientificCalculator } from './scientific-calculator'
+import { ElectricalUnits } from './electrical-units'
+import { DecimalMovement } from './decimal-movement'
+import { PrefixLadder } from './prefix-ladder'
 
 const DEG = Math.PI / 180
 
@@ -14,6 +17,19 @@ function fmt(n: number | null, digits = 4) {
   const abs = Math.abs(n)
   if (abs >= 1e6 || abs < 1e-3) return n.toExponential(digits - 1)
   return String(Number(n.toPrecision(digits)))
+}
+
+const prefixValueFormatter = new Intl.NumberFormat('en-CA', { maximumSignificantDigits: 5 })
+
+function fmtPrefixValue(n: number) {
+  if (!Number.isFinite(n)) return '—'
+  if (n === 0) return '0'
+  const abs = Math.abs(n)
+  if (abs >= 1e9 || abs < 1e-6) {
+    const [mantissa, exp] = n.toExponential(3).split('e')
+    return `${Number(mantissa)} × 10^${Number(exp)}`
+  }
+  return prefixValueFormatter.format(n)
 }
 
 function Toggle<T extends string>({
@@ -92,8 +108,8 @@ function NotationConverter() {
                   <span className="text-muted-foreground">{row.name}</span>
                 </td>
                 <td className="px-4 py-2 font-mono text-muted-foreground">{`10^${row.exp}`}</td>
-                <td className="px-4 py-2 text-right font-mono tabular-nums">
-                  {value === null ? '—' : `${fmt(value / 10 ** row.exp, 5)} ${row.prefix}`}
+                <td className="px-4 py-2 text-right font-mono tabular-nums whitespace-nowrap">
+                  {value === null ? '—' : `${fmtPrefixValue(value / 10 ** row.exp)} ${row.prefix}`}
                 </td>
               </tr>
             ))}
@@ -321,6 +337,9 @@ export function ElectricalMath() {
     <div className="flex flex-col gap-6">
       <ScientificCalculator />
       <NotationConverter />
+      <DecimalMovement />
+      <PrefixLadder />
+      <ElectricalUnits />
       <div className="grid gap-6 lg:grid-cols-2">
         <RectPolar />
         <Decibels />
