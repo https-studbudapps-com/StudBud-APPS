@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Activity, BookOpen, CircuitBoard, GraduationCap, House, ListChecks, Palette, ScrollText, Sigma, Waves, Zap } from 'lucide-react'
+import { AutocadElectrical } from './autocad-electrical'
+import { Activity, BookOpen, CircuitBoard, DraftingCompass, GraduationCap, House, ListChecks, Palette, ScrollText, Sigma, Waves, Zap } from 'lucide-react'
 import { ElectricalMath } from './electrical-math'
 import { StudyQuestions } from './study-questions'
 import { TextbookGuide } from './textbook-guide'
@@ -26,6 +27,7 @@ const TOOLS = [
   { id: 'formulas', label: 'Formula Sheet', blurb: 'Searchable reference', icon: BookOpen, Component: FormulaSheet },
   { id: 'textbook', label: 'Delmar Study Guide', blurb: 'Standard Textbook, Cdn. Ed.', icon: GraduationCap, Component: null },
   { id: 'questions', label: 'Study Questions', blurb: 'Practice quiz for each course', icon: ListChecks, Component: StudyQuestions },
+  { id: 'autocad', label: 'AutoCAD Electrical', blurb: 'Quick guide and shortcut keys', icon: DraftingCompass, Component: AutocadElectrical },
 ] as const
 
 type ToolId = (typeof TOOLS)[number]['id']
