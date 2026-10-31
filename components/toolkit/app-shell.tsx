@@ -26,8 +26,8 @@ const TOOLS = [
   { id: 'cec', label: 'CEC Reference', blurb: 'Canadian Electrical Code', icon: ScrollText, Component: CecReference },
   { id: 'formulas', label: 'Formula Sheet', blurb: 'Searchable reference', icon: BookOpen, Component: FormulaSheet },
   { id: 'textbook', label: 'Delmar Study Guide', blurb: 'Standard Textbook, Cdn. Ed.', icon: GraduationCap, Component: null },
-  { id: 'questions', label: 'Study Questions', blurb: 'Practice quiz for each course', icon: ListChecks, Component: StudyQuestions },
   { id: 'autocad', label: 'AutoCAD Electrical', blurb: 'Quick guide and shortcut keys', icon: DraftingCompass, Component: AutocadElectrical },
+  { id: 'questions', label: 'Study Questions', blurb: 'Practice quiz for each course', icon: ListChecks, Component: StudyQuestions },
 ] as const
 
 type ToolId = (typeof TOOLS)[number]['id']
