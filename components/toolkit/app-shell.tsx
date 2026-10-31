@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { AutocadElectrical } from './autocad-electrical'
-import { Activity, BookOpen, CircuitBoard, DraftingCompass, GraduationCap, House, ListChecks, Palette, ScrollText, Sigma, Waves, Zap } from 'lucide-react'
+import { Activity, ArrowUp, BookOpen, CircuitBoard, DraftingCompass, GraduationCap, House, ListChecks, Palette, ScrollText, Sigma, Waves, Zap } from 'lucide-react'
 import { ElectricalMath } from './electrical-math'
 import { StudyQuestions } from './study-questions'
 import { TextbookGuide } from './textbook-guide'
@@ -38,7 +38,7 @@ export function AppShell() {
   const ActiveTool = tool.Component
 
   return (
-    <div className="min-h-dvh bg-background">
+    <div id="top" className="min-h-dvh scroll-mt-0 bg-background">
       <header className="border-b bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4 md:px-6">
           <div className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
@@ -100,6 +100,15 @@ export function AppShell() {
             <p className="mt-1 text-muted-foreground">{'subtitle' in tool ? tool.subtitle : tool.blurb}</p>
           </div>
           {ActiveTool ? <ActiveTool /> : <TextbookGuide onOpenTool={setActive} />}
+          <div className="mt-10 flex justify-center border-t pt-6">
+            <a
+              href="#top"
+              className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ArrowUp aria-hidden="true" className="size-4" />
+              Back to Top
+            </a>
+          </div>
         </main>
       </div>
 
