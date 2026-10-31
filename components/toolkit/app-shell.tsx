@@ -17,7 +17,7 @@ import { InstallApp } from './install-app'
 
 const TOOLS = [
   { id: 'ohms', label: "Ohm's Law", blurb: 'Solve V, I, R and P', icon: Zap, Component: OhmsLaw },
-  { id: 'math', label: 'Electrical Math', blurb: 'Scientific calc, phasors, dB', icon: Sigma, Component: ElectricalMath },
+  { id: 'math', label: 'Electrical Math', blurb: 'Scientific calc, phasors, dB', title: "Marc Rousseau's Electrical Math", subtitle: 'Boom!', icon: Sigma, Component: ElectricalMath },
   { id: 'resistor', label: 'Colour Code', blurb: 'Decode resistor bands', icon: Palette, Component: ResistorCode },
   { id: 'networks', label: 'Series & Parallel', blurb: 'R, C and L equivalents', icon: CircuitBoard, Component: SeriesParallel },
   { id: 'ac', label: 'AC & Power', blurb: 'Reactance, τ, 3-phase', icon: Waves, Component: AcCircuits },
@@ -90,8 +90,8 @@ export function AppShell() {
 
         <main id="tool-panel" role="tabpanel" aria-labelledby={`tab-${tool.id}`} className="min-w-0 flex-1">
           <div className="mb-6">
-            <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">{tool.label}</h1>
-            <p className="mt-1 text-muted-foreground">{tool.blurb}</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">{'title' in tool ? tool.title : tool.label}</h1>
+            <p className="mt-1 text-muted-foreground">{'subtitle' in tool ? tool.subtitle : tool.blurb}</p>
           </div>
           {ActiveTool ? <ActiveTool /> : <TextbookGuide onOpenTool={setActive} />}
         </main>

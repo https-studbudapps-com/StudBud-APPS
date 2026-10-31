@@ -134,8 +134,8 @@ export function DecimalMovement() {
       title="Moving the decimal point"
       description="See exactly how many places the decimal jumps, and which way, when a number is rewritten in scientific or engineering notation."
     >
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="flex flex-col gap-4">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="flex min-w-0 flex-col gap-4">
           <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
             <EngInput id="dm-value" label="Number" unit="" value={raw} onChange={setRaw} placeholder="0.000047" />
             {mode === 'custom' && (
@@ -234,7 +234,7 @@ export function DecimalMovement() {
           )}
         </div>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <div className="rounded-lg border p-4">
             <h3 className="text-sm font-semibold">The rules</h3>
             <ul className="mt-3 flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground">
