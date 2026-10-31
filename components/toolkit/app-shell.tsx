@@ -42,9 +42,13 @@ export function AppShell() {
           <div className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
             <Activity aria-hidden="true" className="size-5" />
           </div>
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <span className="text-xs font-medium uppercase tracking-widest text-primary-foreground/60">Cambrian College</span>
-            <span className="text-lg font-semibold leading-tight tracking-tight">Electrical Engineering Technology Toolkit</span>
+            <h1 className="text-pretty text-lg font-semibold leading-tight tracking-tight">Electrical Engineering ToolKit</h1>
+            <span className="text-xs text-primary-foreground/80">Designed by Brad MacINTYRE</span>
+            <small className="mt-1 text-[11px] leading-snug text-primary-foreground/60">
+              For electrical understanding only. Always reference your course professors.
+            </small>
           </div>
           <InstallApp />
         </div>

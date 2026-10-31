@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'EET Toolkit | Cambrian College',
-    short_name: 'EET Toolkit',
+    name: 'Cambrian College: Electrical Engineering ToolKit',
+    short_name: 'EE ToolKit',
     description:
       'Study toolkit for Cambrian College Electrical Engineering Technology students.',
     id: '/',
