@@ -19,7 +19,7 @@ import { InstallApp } from './install-app'
 
 const TOOLS = [
   { id: 'ohms', label: "Ohm's Law", blurb: 'Solve V, I, R and P', icon: Zap, Component: OhmsLaw },
-  { id: 'math', label: 'Electrical Math', blurb: 'Scientific calc, phasors, dB', title: "Marc Rousseau's Electrical Math", subtitle: 'Educational reference only. Do NOT rely on AI.', icon: Sigma, Component: ElectricalMath },
+  { id: 'math', label: 'Electrical Math', blurb: 'Scientific calc, phasors, dB', title: 'Electrical Math', subtitle: 'Educational reference only. Do NOT rely on AI.', icon: Sigma, Component: ElectricalMath },
   { id: 'resistor', label: 'Colour Code', blurb: 'Decode resistor bands', icon: Palette, Component: ResistorCode },
   { id: 'networks', label: 'Series & Parallel', blurb: 'R, C and L equivalents', icon: CircuitBoard, Component: SeriesParallel },
   { id: 'ac', label: 'AC & Power', blurb: 'Reactance, τ, 3-phase', icon: Waves, Component: AcCircuits },
