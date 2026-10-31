@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { AutocadElectrical } from './autocad-electrical'
-import { Activity, ArrowUp, BookOpen, CircuitBoard, DraftingCompass, GraduationCap, House, ListChecks, Palette, ScrollText, Sigma, Waves, Zap } from 'lucide-react'
+import { Activity, ArrowUp, BookOpen, CircuitBoard, DraftingCompass, GraduationCap, House, ListChecks, Palette, Scale, ScrollText, Sigma, Waves, Zap } from 'lucide-react'
+import { Habits } from './habits'
 import { ElectricalMath } from './electrical-math'
 import { StudyQuestions } from './study-questions'
 import { TextbookGuide } from './textbook-guide'
@@ -27,6 +28,7 @@ const TOOLS = [
   { id: 'formulas', label: 'Formula Sheet', blurb: 'Searchable reference', icon: BookOpen, Component: FormulaSheet },
   { id: 'textbook', label: 'Delmar Study Guide', blurb: 'Standard Textbook, Cdn. Ed.', icon: GraduationCap, Component: null },
   { id: 'autocad', label: 'AutoCAD Electrical 2027', blurb: 'Quick guide and shortcut keys for the 2027 release', icon: DraftingCompass, Component: AutocadElectrical },
+  { id: 'habits', label: 'Good & Bad Habits', blurb: 'Safety, lab, math and study habits', icon: Scale, Component: Habits },
   { id: 'questions', label: 'Study Questions', blurb: 'Practice quiz for each course', icon: ListChecks, Component: StudyQuestions },
 ] as const
 
