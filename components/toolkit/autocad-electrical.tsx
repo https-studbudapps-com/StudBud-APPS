@@ -5,6 +5,7 @@ import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Search } from '
 import { cn } from '@/lib/utils'
 import { Panel } from './primitives'
 import { StepVisual } from './autocad-step-visual'
+import { TitleBlockGuide } from './title-block-guide'
 
 type ExampleLine = { kind: 'prompt' | 'input' | 'result'; text: string }
 type WorkflowStep = {
@@ -405,6 +406,13 @@ export function AutocadElectrical() {
         description="The basic order of work for a control schematic in AutoCAD Electrical 2027. Type a command at the command line and press Enter."
       >
         <QuickStartTabs />
+      </Panel>
+
+      <Panel
+        title="How to create a title block"
+        description="Build a reusable title block with attributes, then let AutoCAD Electrical 2027 fill it in from your project and drawing properties."
+      >
+        <TitleBlockGuide />
       </Panel>
 
       <Panel title="Important quick keys and commands" description="Search by key or by what you want to do, for example “wire” or “zoom”.">

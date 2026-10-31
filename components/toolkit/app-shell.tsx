@@ -47,8 +47,14 @@ export function AppShell() {
             <Activity aria-hidden="true" className="size-5" />
           </div>
           <div className="flex min-w-0 flex-col">
-            <span className="text-xs font-medium uppercase tracking-widest text-primary-foreground/60">Cambrian College</span>
-            <h1 className="text-pretty text-lg font-semibold leading-tight tracking-tight">Electrical Engineering ToolKit</h1>
+            <h1 className="text-pretty text-lg font-semibold leading-tight tracking-tight">
+              Electrical Engineering ToolKit
+              <sup className="ml-0.5 align-super text-[10px] font-medium">
+                <abbr title="Trademark" className="no-underline">
+                  {'™'}
+                </abbr>
+              </sup>
+            </h1>
             <span className="text-xs text-primary-foreground/80">Designed by Brad MacINTYRE</span>
             <small className="mt-1 text-[11px] leading-snug text-primary-foreground/60">
               For electrical understanding only. Always reference your course professors.
@@ -115,9 +121,19 @@ export function AppShell() {
       </div>
 
       <footer className="border-t">
-        <p className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted-foreground md:px-6">
-          {'A study companion for EET students. Always verify results against your course notes and lab instructions.'}
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs leading-relaxed text-muted-foreground md:px-6">
+          <p>
+            {'A study companion for EET students. Always verify results against your course notes and lab instructions.'}
+          </p>
+          <p className="font-medium text-foreground">
+            {`© ${new Date().getFullYear()} Brad MacINTYRE. All rights reserved.`}
+          </p>
+          <p>
+            {
+              'Electrical Engineering ToolKit™ and its logo are trademarks of Brad MacINTYRE. No part of this application may be copied, reproduced or redistributed without written permission. Other product names, such as AutoCAD® Electrical, are trademarks of their respective owners.'
+            }
+          </p>
+        </div>
       </footer>
     </div>
   )
