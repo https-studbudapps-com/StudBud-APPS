@@ -390,7 +390,7 @@ export function AutocadElectrical() {
     <div className="flex flex-col gap-6">
       <Panel
         title="Quick start: your first schematic"
-        description="The basic order of work for a control schematic. Type a command at the command line and press Enter."
+        description="The basic order of work for a control schematic in AutoCAD Electrical 2027. Type a command at the command line and press Enter."
       >
         <QuickStartTabs />
       </Panel>
