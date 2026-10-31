@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils'
 import { TOOL_GROUPS, TOOLS, type ToolId } from '@/lib/tools'
 
 export function toolHref(id: ToolId) {
-  return `#/${id}`
+  return `#${id}`
 }
 
 export function ToolNav({ active }: { active: ToolId }) {
