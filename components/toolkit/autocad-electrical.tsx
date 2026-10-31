@@ -1,50 +1,149 @@
 'use client'
 
-import { useState } from 'react'
-import { AlertTriangle, Search } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Panel } from './primitives'
 
-const WORKFLOW = [
+type ExampleLine = { kind: 'prompt' | 'input' | 'result'; text: string }
+type WorkflowStep = {
+  step: string
+  detail: string
+  command: string
+  example: ExampleLine[]
+  outcome: string
+}
+
+const WORKFLOW: WorkflowStep[] = [
   {
     step: 'Create a project',
     detail: 'Open Project Manager (AEPROJECT) and choose New Project. This creates a .wdp file that holds your drawing list and project settings.',
     command: 'AEPROJECT',
+    example: [
+      { kind: 'prompt', text: 'Command:' },
+      { kind: 'input', text: 'AEPROJECT' },
+      { kind: 'result', text: 'Project Manager opens. Click the New Project icon.' },
+      { kind: 'prompt', text: 'Name:' },
+      { kind: 'input', text: 'LAB3_MOTOR_START' },
+      { kind: 'prompt', text: 'Location:' },
+      { kind: 'input', text: 'Documents\\AcadE\\Projects' },
+      { kind: 'result', text: 'Click OK.' },
+    ],
+    outcome: 'LAB3_MOTOR_START.wdp shows in bold in Project Manager. Bold means it is the active project.',
   },
   {
     step: 'Add a drawing',
     detail: 'Right-click the project and choose New Drawing. Pick the template your professor provides, then fill in the description and sheet number.',
     command: 'AEPROJECT',
+    example: [
+      { kind: 'result', text: 'Right-click LAB3_MOTOR_START, then choose New Drawing.' },
+      { kind: 'prompt', text: 'Name:' },
+      { kind: 'input', text: '001_CONTROL' },
+      { kind: 'prompt', text: 'Template:' },
+      { kind: 'input', text: 'ACAD_ELECTRICAL.dwt (or the course template)' },
+      { kind: 'prompt', text: 'Description 1:' },
+      { kind: 'input', text: 'Motor start / stop control' },
+      { kind: 'prompt', text: 'Sheet:' },
+      { kind: 'input', text: '1' },
+    ],
+    outcome: '001_CONTROL.dwg opens and appears under the project in the drawing list.',
   },
   {
     step: 'Set drawing properties',
     detail: 'Check the ladder reference numbers, wire-number format and component tag format before you start drawing.',
     command: 'AEPROPERTIES',
+    example: [
+      { kind: 'prompt', text: 'Command:' },
+      { kind: 'input', text: 'AEPROPERTIES' },
+      { kind: 'result', text: 'Open the Drawing Format tab.' },
+      { kind: 'prompt', text: 'Ladder references:' },
+      { kind: 'input', text: 'Reference numbers, start at 100' },
+      { kind: 'result', text: 'Open the Components tab.' },
+      { kind: 'prompt', text: 'Tag format:' },
+      { kind: 'input', text: '%F%N' },
+    ],
+    outcome: 'A coil on rung 102 is tagged CR102. The tag tells you which rung it sits on.',
   },
   {
     step: 'Insert a ladder',
     detail: 'Set the rung spacing, the number of rungs and the starting reference number. Rails act as L1 and L2 for the control circuit.',
     command: 'AELADDER',
+    example: [
+      { kind: 'prompt', text: 'Command:' },
+      { kind: 'input', text: 'AELADDER' },
+      { kind: 'prompt', text: 'Width:' },
+      { kind: 'input', text: '6.000' },
+      { kind: 'prompt', text: 'Spacing:' },
+      { kind: 'input', text: '0.500' },
+      { kind: 'prompt', text: '1st Reference:' },
+      { kind: 'input', text: '100' },
+      { kind: 'prompt', text: 'Rungs:' },
+      { kind: 'input', text: '10' },
+      { kind: 'result', text: 'Choose 1 Phase, click OK, then pick the start point.' },
+    ],
+    outcome: 'A ladder with rungs 100 to 109 between the L1 and L2 rails.',
   },
   {
     step: 'Place components',
     detail: 'Use the Icon Menu to insert push buttons, relays, coils, contacts and motors. Components break wires automatically and get tagged.',
     command: 'AECOMPONENT',
+    example: [
+      { kind: 'prompt', text: 'Command:' },
+      { kind: 'input', text: 'AECOMPONENT' },
+      { kind: 'result', text: 'Icon Menu opens. Choose Push Buttons, then NC Push Button.' },
+      { kind: 'prompt', text: 'Insertion point:' },
+      { kind: 'input', text: 'Click on rung 101, near L1' },
+      { kind: 'prompt', text: 'Description 1:' },
+      { kind: 'input', text: 'STOP' },
+      { kind: 'result', text: 'Repeat: NO push button "START", then Motor Starter coil M.' },
+    ],
+    outcome: 'Rung 101 reads L1, then PB101 (STOP), PB102 (START), M101 coil, then L2. The wire breaks around each symbol.',
   },
   {
     step: 'Draw wires',
     detail: 'Draw wires between component connection points. Use Multiple Bus when you need several parallel wires, for example three-phase power.',
     command: 'AEWIRE',
+    example: [
+      { kind: 'prompt', text: 'Toggle:' },
+      { kind: 'input', text: 'F8 (Ortho ON)' },
+      { kind: 'prompt', text: 'Command:' },
+      { kind: 'input', text: 'AEWIRE' },
+      { kind: 'prompt', text: 'Start wire at:' },
+      { kind: 'input', text: 'Click the right side of the START button' },
+      { kind: 'prompt', text: 'To point:' },
+      { kind: 'input', text: 'Drop down to rung 102, click the M seal-in contact' },
+      { kind: 'result', text: 'Press Enter to finish.' },
+    ],
+    outcome: 'A seal-in branch around the START button. Each end shows a small X where it connects.',
   },
   {
     step: 'Number the wires',
     detail: 'Run Wire Numbers on the drawing or the whole project so every conductor gets a unique number.',
     command: 'AEWIRENO',
+    example: [
+      { kind: 'prompt', text: 'Command:' },
+      { kind: 'input', text: 'AEWIRENO' },
+      { kind: 'prompt', text: 'Wire Tagging:' },
+      { kind: 'input', text: 'Tag new / un-numbered only' },
+      { kind: 'result', text: 'Click Drawing-wide.' },
+    ],
+    outcome: 'Wires are numbered by rung, for example 101, 101A, 102. Re-run the command after adding wires.',
   },
   {
     step: 'Audit and report',
     detail: 'Run Electrical Audit to catch unconnected wires and duplicate tags. Then generate a Bill of Materials or wire-list report.',
     command: 'AEAUDIT',
+    example: [
+      { kind: 'prompt', text: 'Command:' },
+      { kind: 'input', text: 'AEAUDIT' },
+      { kind: 'result', text: 'Choose Active drawing. Dangling wire found on rung 103.' },
+      { kind: 'result', text: 'Fix the wire, then run AEAUDIT again until it finds 0 errors.' },
+      { kind: 'prompt', text: 'Command:' },
+      { kind: 'input', text: 'AEREPORT' },
+      { kind: 'prompt', text: 'Report:' },
+      { kind: 'input', text: 'Bill of Materials, Project' },
+    ],
+    outcome: 'A clean audit and a BOM listing PB101, PB102 and M101 with their catalog numbers.',
   },
 ]
 
@@ -128,6 +227,154 @@ const TIPS = [
   'Save often with Ctrl + S. Keep project drawings in the project folder so Project Manager can find them.',
 ]
 
+function QuickStartTabs() {
+  const [active, setActive] = useState(0)
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const current = WORKFLOW[active]
+  const last = WORKFLOW.length - 1
+
+  const select = (index: number, focus = false) => {
+    setActive(index)
+    if (focus) tabRefs.current[index]?.focus()
+  }
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const keyMap: Record<string, number> = {
+      ArrowRight: active === last ? 0 : active + 1,
+      ArrowDown: active === last ? 0 : active + 1,
+      ArrowLeft: active === 0 ? last : active - 1,
+      ArrowUp: active === 0 ? last : active - 1,
+      Home: 0,
+      End: last,
+    }
+    if (e.key in keyMap) {
+      e.preventDefault()
+      select(keyMap[e.key], true)
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-4 lg:flex-row">
+      <div
+        role="tablist"
+        aria-label="Quick start steps"
+        aria-orientation="vertical"
+        className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:flex lg:w-60 lg:shrink-0 lg:flex-col"
+      >
+        {WORKFLOW.map((w, i) => {
+          const selected = i === active
+          return (
+            <button
+              key={w.step}
+              ref={(el) => {
+                tabRefs.current[i] = el
+              }}
+              id={`qs-tab-${i}`}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              aria-controls="qs-panel"
+              tabIndex={selected ? 0 : -1}
+              onClick={() => select(i)}
+              onKeyDown={onKeyDown}
+              className={cn(
+                'flex min-w-0 items-center gap-2 rounded-lg border p-2 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:text-sm',
+                selected ? 'border-primary bg-primary/10 text-foreground' : 'bg-muted/30 text-muted-foreground hover:bg-muted',
+              )}
+            >
+              <span
+                className={cn(
+                  'flex size-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-semibold',
+                  selected ? 'bg-primary text-primary-foreground' : 'bg-background text-muted-foreground',
+                )}
+              >
+                {i + 1}
+              </span>
+              <span className="min-w-0 leading-tight text-pretty">{w.step}</span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div
+        id="qs-panel"
+        role="tabpanel"
+        aria-labelledby={`qs-tab-${active}`}
+        tabIndex={0}
+        className="flex min-w-0 flex-1 flex-col gap-4 rounded-lg border bg-muted/20 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      >
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h3 className="text-base font-semibold">
+              Step {active + 1}: {current.step}
+            </h3>
+            <kbd className="rounded border bg-background px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+              {current.command}
+            </kbd>
+          </div>
+          <p className="text-sm leading-relaxed text-muted-foreground">{current.detail}</p>
+        </div>
+
+        <figure className="flex flex-col gap-2">
+          <figcaption className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Example</figcaption>
+          <div className="flex flex-col gap-1 rounded-md border bg-background p-3 font-mono text-xs leading-relaxed sm:text-sm">
+            {current.example.map((line, i) => (
+              <ExampleRow key={i} line={line} />
+            ))}
+          </div>
+        </figure>
+
+        <div className="flex gap-2 rounded-md border border-primary/30 bg-primary/5 p-3 text-sm leading-relaxed">
+          <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+          <p>
+            <span className="font-semibold">Result: </span>
+            {current.outcome}
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => select(active - 1)}
+            disabled={active === 0}
+            className="inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40"
+          >
+            <ChevronLeft aria-hidden="true" className="size-4" />
+            Previous
+          </button>
+          <span className="font-mono text-xs text-muted-foreground">
+            {active + 1} / {WORKFLOW.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => select(active + 1)}
+            disabled={active === last}
+            className="inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40"
+          >
+            Next
+            <ChevronRight aria-hidden="true" className="size-4" />
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ExampleRow({ line }: { line: ExampleLine }) {
+  if (line.kind === 'prompt') {
+    return <span className="text-muted-foreground">{line.text}</span>
+  }
+  if (line.kind === 'input') {
+    return (
+      <span className="break-words pl-4 font-semibold text-primary">
+        <span aria-hidden="true">{'> '}</span>
+        {line.text}
+      </span>
+    )
+  }
+  return <span className="break-words font-sans text-foreground/80 italic">{line.text}</span>
+}
+
 export function AutocadElectrical() {
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState<Group | 'All'>('All')
@@ -145,24 +392,7 @@ export function AutocadElectrical() {
         title="Quick start: your first schematic"
         description="The basic order of work for a control schematic. Type a command at the command line and press Enter."
       >
-        <ol className="flex flex-col gap-3">
-          {WORKFLOW.map((w, i) => (
-            <li key={w.step} className="flex gap-3 rounded-lg border bg-muted/30 p-3">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary font-mono text-xs font-semibold text-primary-foreground">
-                {i + 1}
-              </span>
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="text-sm font-semibold">{w.step}</span>
-                  <kbd className="rounded border bg-background px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                    {w.command}
-                  </kbd>
-                </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">{w.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <QuickStartTabs />
       </Panel>
 
       <Panel title="Important quick keys and commands" description="Search by key or by what you want to do, for example “wire” or “zoom”.">
