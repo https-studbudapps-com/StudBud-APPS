@@ -86,7 +86,7 @@ export const ToolSearch = forwardRef<ToolSearchHandle, { active: ToolId; onSelec
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+              className="flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
             >
               <X aria-hidden="true" className="size-4" />
               <span className="sr-only">Close</span>
