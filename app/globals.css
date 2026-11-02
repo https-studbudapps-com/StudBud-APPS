@@ -91,7 +91,29 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
   body {
     @apply bg-background text-foreground;
+  }
+  button,
+  a,
+  summary,
+  [role='tab'] {
+    touch-action: manipulation;
+  }
+}
+
+/* Windows Contrast themes repaint backgrounds, so selected states need an outline to stay visible. */
+@media (forced-colors: active) {
+  [aria-selected='true'],
+  [aria-pressed='true'],
+  [aria-current='page'],
+  [aria-checked='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }
