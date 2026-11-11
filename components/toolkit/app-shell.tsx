@@ -86,11 +86,11 @@ export function AppShell() {
             className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
           >
             <ResistorSymbol className="size-8" strokeWidth={2} />
-            <span className="sr-only">Electrical Engineering ToolKit home</span>
+            <span className="sr-only">Electrical ToolKit home</span>
           </a>
           <div className="flex min-w-0 flex-1 flex-col">
             <p className="text-pretty text-lg font-semibold leading-tight tracking-tight">
-              Electrical Engineering ToolKit
+              Electrical ToolKit
               <sup className="ml-0.5 align-super text-[10px] font-medium">
                 <abbr title="Trademark" className="no-underline">
                   {'™'}
@@ -197,7 +197,7 @@ export function AppShell() {
           </p>
           <p>
             {
-              'Electrical Engineering ToolKit™ and its logo are trademarks of Big Mac Quack Apps. No part of this application may be copied, reproduced or redistributed without written permission. Other product names, such as AutoCAD® Electrical, are trademarks of their respective owners.'
+              'Electrical ToolKit™ and its logo are trademarks of Big Mac Quack Apps. No part of this application may be copied, reproduced or redistributed without written permission. Other product names, such as AutoCAD® Electrical, are trademarks of their respective owners.'
             }
           </p>
         </div>
