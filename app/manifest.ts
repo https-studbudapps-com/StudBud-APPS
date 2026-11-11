@@ -1,7 +1,12 @@
 import type { MetadataRoute } from 'next'
 
-export default function manifest(): MetadataRoute.Manifest {
+type ManifestWithEdge = MetadataRoute.Manifest & {
+  edge_side_panel?: { preferred_width?: number }
+}
+
+export default function manifest(): ManifestWithEdge {
   return {
+    edge_side_panel: { preferred_width: 400 },
     name: 'Electrical Kit™',
     short_name: 'Elec Kit',
     description:
