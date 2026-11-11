@@ -1,8 +1,25 @@
 'use client'
 
 import { useRef } from 'react'
-import { Monitor, Moon, Settings, Sun, X } from 'lucide-react'
-import { setThemePreference, useThemePreference, type ThemePreference } from '@/lib/theme'
+import { Check, Monitor, Moon, Settings, Sun, X } from 'lucide-react'
+import { OhmBoltLogo } from './brand-logo'
+import {
+  setHeaderColor,
+  setThemePreference,
+  useHeaderColor,
+  useThemePreference,
+  type HeaderColor,
+  type ThemePreference,
+} from '@/lib/theme'
+
+const HEADER_OPTIONS: { value: HeaderColor; label: string }[] = [
+  { value: 'navy', label: 'Navy' },
+  { value: 'charcoal', label: 'Charcoal' },
+  { value: 'copper', label: 'Copper' },
+  { value: 'forest', label: 'Forest' },
+  { value: 'crimson', label: 'Crimson' },
+  { value: 'surface', label: 'Match page' },
+]
 
 const OPTIONS: { value: ThemePreference; label: string; hint: string; Icon: typeof Sun }[] = [
   { value: 'system', label: 'System', hint: 'Match this device', Icon: Monitor },
@@ -13,6 +30,7 @@ const OPTIONS: { value: ThemePreference; label: string; hint: string; Icon: type
 export function SettingsMenu() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const preference = useThemePreference()
+  const headerColor = useHeaderColor()
 
   return (
     <>
@@ -75,10 +93,47 @@ export function SettingsMenu() {
                 )
               })}
             </div>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              {'Your choice is saved on this device.'}
-            </p>
           </fieldset>
+
+          <fieldset className="flex flex-col gap-3">
+            <legend className="mb-3 text-sm font-medium">Header colour</legend>
+            <div className="grid grid-cols-3 gap-2">
+              {HEADER_OPTIONS.map(({ value, label }) => {
+                const selected = headerColor === value
+                return (
+                  <label
+                    key={value}
+                    className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border p-2.5 text-center transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring ${
+                      selected ? 'border-primary bg-primary/10' : 'bg-background hover:border-primary/50'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="header-color"
+                      value={value}
+                      checked={selected}
+                      onChange={() => setHeaderColor(value)}
+                      className="sr-only"
+                    />
+                    <span
+                      data-header={value === 'navy' ? undefined : value}
+                      aria-hidden="true"
+                      className="flex h-8 w-full items-center gap-1.5 rounded-md border border-border bg-[var(--header)] px-2 text-[var(--header-foreground)]"
+                    >
+                      <OhmBoltLogo className="size-4" strokeWidth={3} />
+                      <span className="h-1 flex-1 rounded-full bg-current opacity-60" />
+                      {selected ? <Check className="size-3.5" /> : null}
+                    </span>
+                    <span className="text-xs font-medium">{label}</span>
+                  </label>
+                )
+              })}
+            </div>
+          </fieldset>
+
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {'Your choices are saved on this device.'}
+          </p>
         </div>
       </dialog>
     </>

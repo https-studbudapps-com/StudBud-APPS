@@ -41,10 +41,10 @@ export function InstallApp() {
     <button
       type="button"
       onClick={install}
-      className="ml-auto flex shrink-0 items-center gap-2 rounded-lg bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
-    >
-      <Download aria-hidden="true" className="size-4" />
-      <span>Install app</span>
+  className="flex size-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 sm:size-auto sm:px-3 sm:py-2"
+  >
+  <Download aria-hidden="true" className="size-4" />
+  <span className="sr-only sm:not-sr-only">Install app</span>
     </button>
   )
 }

@@ -1,7 +1,9 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { THEME_STORAGE_KEY } from './theme-script'
+import { HEADER_COLORS, HEADER_STORAGE_KEY, THEME_STORAGE_KEY, type HeaderColor } from './theme-script'
+
+export type { HeaderColor }
 
 export type ThemePreference = 'system' | 'light' | 'dark'
 
@@ -59,4 +61,48 @@ function subscribe(callback: () => void) {
 
 export function useThemePreference() {
   return useSyncExternalStore(subscribe, readPreference, () => 'system' as ThemePreference)
+}
+
+const HEADER_EVENT = 'elec-kit-header-change'
+
+function readHeaderColor(): HeaderColor {
+  try {
+    const value = localStorage.getItem(HEADER_STORAGE_KEY)
+    return HEADER_COLORS.includes(value as HeaderColor) ? (value as HeaderColor) : 'navy'
+  } catch {
+    return 'navy'
+  }
+}
+
+function applyHeaderColor(color: HeaderColor) {
+  const root = document.documentElement
+  if (color === 'navy') delete root.dataset.header
+  else root.dataset.header = color
+}
+
+export function setHeaderColor(color: HeaderColor) {
+  try {
+    if (color === 'navy') localStorage.removeItem(HEADER_STORAGE_KEY)
+    else localStorage.setItem(HEADER_STORAGE_KEY, color)
+  } catch {}
+  applyHeaderColor(color)
+  window.dispatchEvent(new Event(HEADER_EVENT))
+}
+
+function subscribeHeader(callback: () => void) {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key !== HEADER_STORAGE_KEY) return
+    applyHeaderColor(readHeaderColor())
+    callback()
+  }
+  window.addEventListener('storage', onStorage)
+  window.addEventListener(HEADER_EVENT, callback)
+  return () => {
+    window.removeEventListener('storage', onStorage)
+    window.removeEventListener(HEADER_EVENT, callback)
+  }
+}
+
+export function useHeaderColor() {
+  return useSyncExternalStore(subscribeHeader, readHeaderColor, () => 'navy' as HeaderColor)
 }
