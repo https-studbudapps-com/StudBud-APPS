@@ -1,9 +1,11 @@
 'use client'
 
-import { useState } from 'react'
-import { Check, RotateCcw, Shuffle, X } from 'lucide-react'
-import { COURSES, type StudyQuestion } from '@/lib/questions'
+import { useRef, useState } from 'react'
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ListTree, RotateCcw, Shuffle, X } from 'lucide-react'
+import type { Course, StudyQuestion } from '@/lib/questions'
+import { ALL_TOPICS, QUESTION_CATEGORIES, courseLabel } from '@/lib/question-categories'
 import { cn } from '@/lib/utils'
+import { TopicBrowser } from './topic-browser'
 
 function shuffled<T>(items: T[]): T[] {
   const copy = [...items]
@@ -94,21 +96,48 @@ function QuestionCard({
   )
 }
 
+const MIX_SIZE = 20
+
+function buildMix(categoryId: string | null): Course {
+  const category = QUESTION_CATEGORIES.find((c) => c.id === categoryId)
+  const pool = (category ? category.courses : ALL_TOPICS).flatMap((c) => c.questions)
+  return {
+    id: category ? `mix-${category.id}` : 'mix-all',
+    title: category ? `Mixed review: ${category.label}` : 'Mixed review: all topics',
+    description: `${Math.min(MIX_SIZE, pool.length)} random questions drawn from ${pool.length}. Shuffle for a new set.`,
+    questions: shuffled(pool).slice(0, MIX_SIZE),
+  }
+}
+
 export function StudyQuestions() {
-  const [courseId, setCourseId] = useState(COURSES[0].id)
-  const course = COURSES.find((c) => c.id === courseId) ?? COURSES[0]
-  const [order, setOrder] = useState<StudyQuestion[]>(course.questions)
+  const [course, setCourse] = useState<Course>(ALL_TOPICS[0])
+  const [order, setOrder] = useState<StudyQuestion[]>(ALL_TOPICS[0].questions)
   const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [topicsOpen, setTopicsOpen] = useState(false)
+  const quizTop = useRef<HTMLDivElement>(null)
 
   const answeredCount = order.filter((q) => answers[q.id] !== undefined).length
   const correctCount = order.filter((q) => answers[q.id] === q.answer).length
   const total = order.length
 
-  function selectCourse(id: string) {
-    const next = COURSES.find((c) => c.id === id)
-    if (!next) return
-    setCourseId(id)
+  const topicIndex = ALL_TOPICS.findIndex((c) => c.id === course.id)
+  const prevTopic = topicIndex > 0 ? ALL_TOPICS[topicIndex - 1] : undefined
+  const nextTopic = topicIndex >= 0 && topicIndex < ALL_TOPICS.length - 1 ? ALL_TOPICS[topicIndex + 1] : undefined
+  const category = QUESTION_CATEGORIES.find((cat) => cat.courses.some((c) => c.id === course.id))
+
+  const answeredFor = (id: string) =>
+    ALL_TOPICS.find((c) => c.id === id)?.questions.filter((q) => answers[q.id] !== undefined).length ?? 0
+
+  function open(next: Course) {
+    setCourse(next)
     setOrder(next.questions)
+    setTopicsOpen(false)
+    requestAnimationFrame(() => quizTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
+
+  function selectCourse(id: string) {
+    const next = ALL_TOPICS.find((c) => c.id === id)
+    if (next) open(next)
   }
 
   function reset() {
@@ -121,38 +150,49 @@ export function StudyQuestions() {
 
   function shuffle() {
     reset()
-    setOrder(shuffled(course.questions))
+    if (course.id.startsWith('mix-')) {
+      const mix = buildMix(course.id === 'mix-all' ? null : course.id.slice(4))
+      setCourse(mix)
+      setOrder(mix.questions)
+    } else {
+      setOrder(shuffled(course.questions))
+    }
   }
 
+  const browser = (
+    <TopicBrowser activeId={course.id} answeredFor={answeredFor} onSelect={selectCourse} onMix={(id) => open(buildMix(id))} />
+  )
+
   return (
-    <div className="flex flex-col gap-6">
-      <div role="group" aria-label="Course" className="flex flex-wrap gap-2">
-        {COURSES.map((c) => {
-          const done = c.questions.filter((q) => answers[q.id] !== undefined).length
-          return (
-            <button
-              key={c.id}
-              type="button"
-              aria-pressed={c.id === courseId}
-              onClick={() => selectCourse(c.id)}
-              className={cn(
-                'flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm transition-colors',
-                c.id === courseId ? 'border-primary bg-primary text-primary-foreground' : 'hover:bg-muted',
-              )}
-            >
-              {c.title}
-              <span className={cn('font-mono text-xs', c.id === courseId ? 'opacity-70' : 'text-muted-foreground')}>
-                {`${done}/${c.questions.length}`}
-              </span>
-            </button>
-          )
-        })}
+    <div className="flex flex-col gap-6 xl:grid xl:grid-cols-[18rem_minmax(0,1fr)] xl:items-start xl:gap-8">
+      <aside aria-label="Question topics" className="hidden xl:sticky xl:top-6 xl:flex xl:max-h-[calc(100dvh-3rem)] xl:flex-col xl:overflow-y-auto xl:pb-2">
+        {browser}
+      </aside>
+
+      <div className="flex flex-col gap-6 xl:hidden">
+        <button
+          type="button"
+          aria-expanded={topicsOpen}
+          aria-controls="mobile-topics"
+          onClick={() => setTopicsOpen((v) => !v)}
+          className="flex items-center gap-3 rounded-xl border bg-card px-4 py-3 text-left shadow-sm"
+        >
+          <ListTree aria-hidden="true" className="size-5 shrink-0 text-primary" />
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="text-xs text-muted-foreground">{topicsOpen ? 'Choose a topic' : 'Topics'}</span>
+            <span className="truncate text-sm font-medium">{courseLabel(course)}</span>
+          </span>
+          <ChevronDown aria-hidden="true" className={cn('size-4 shrink-0 transition-transform', topicsOpen && 'rotate-180')} />
+        </button>
+        {topicsOpen && <div id="mobile-topics">{browser}</div>}
       </div>
 
-      <section className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div ref={quizTop} className="flex scroll-mt-20 flex-col gap-6">
+      <div className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-1">
-          <h2 className="text-lg font-semibold tracking-tight">{course.title}</h2>
-          <p className="text-sm text-muted-foreground">{course.description}</p>
+          {category && <p className="text-xs font-medium uppercase tracking-wide text-primary">{category.label}</p>}
+          <h2 className="text-balance text-lg font-semibold tracking-tight">{courseLabel(course)}</h2>
+          <p className="text-pretty text-sm text-muted-foreground">{course.description}</p>
         </div>
         <div className="flex items-center gap-4">
           <div className="flex flex-col items-end">
@@ -182,7 +222,7 @@ export function StudyQuestions() {
             </button>
           </div>
         </div>
-      </section>
+      </div>
 
       <div className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden="true">
         <div className="h-full bg-accent transition-all" style={{ width: `${(answeredCount / total) * 100}%` }} />
@@ -206,6 +246,40 @@ export function StudyQuestions() {
           {correctCount === total ? 'Nice work.' : 'Review the explanations above, then shuffle and try again.'}
         </p>
       )}
+
+      {topicIndex >= 0 && (
+        <nav aria-label="Topic navigation" className="grid grid-cols-2 gap-3">
+          {prevTopic ? (
+            <button
+              type="button"
+              onClick={() => open(prevTopic)}
+              className="flex items-center gap-2 rounded-xl border bg-card p-4 text-left hover:bg-muted"
+            >
+              <ChevronLeft aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+              <span className="flex min-w-0 flex-col">
+                <span className="text-xs text-muted-foreground">Previous topic</span>
+                <span className="truncate text-sm font-medium">{courseLabel(prevTopic)}</span>
+              </span>
+            </button>
+          ) : (
+            <span />
+          )}
+          {nextTopic && (
+            <button
+              type="button"
+              onClick={() => open(nextTopic)}
+              className="flex items-center justify-end gap-2 rounded-xl border bg-card p-4 text-right hover:bg-muted"
+            >
+              <span className="flex min-w-0 flex-col">
+                <span className="text-xs text-muted-foreground">Next topic</span>
+                <span className="truncate text-sm font-medium">{courseLabel(nextTopic)}</span>
+              </span>
+              <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+            </button>
+          )}
+        </nav>
+      )}
+      </div>
     </div>
   )
 }
