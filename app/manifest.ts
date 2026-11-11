@@ -1,7 +1,12 @@
 import type { MetadataRoute } from 'next'
 
-export default function manifest(): MetadataRoute.Manifest {
+type ManifestWithEdge = MetadataRoute.Manifest & {
+  edge_side_panel?: { preferred_width?: number }
+}
+
+export default function manifest(): ManifestWithEdge {
   return {
+    edge_side_panel: { preferred_width: 400 },
     name: 'Electrical Kit™',
     short_name: 'Elec Kit',
     description:
@@ -10,6 +15,9 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: '/',
     scope: '/',
     display: 'standalone',
+    display_override: ['standalone', 'minimal-ui'],
+    prefer_related_applications: false,
+    dir: 'ltr',
     orientation: 'any',
     categories: ['education', 'utilities', 'productivity'],
     lang: 'en-CA',
