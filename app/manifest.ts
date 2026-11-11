@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Electrical Engineering ToolKit™',
     short_name: 'EE ToolKit',
     description:
-      'Study toolkit for Electrical Engineering Technology students. © Brad MacINTYRE.',
+      'Study toolkit for Electrical Engineering Technology students. © Big Mac Quack Apps.',
     id: '/',
     start_url: '/',
     scope: '/',

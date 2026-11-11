@@ -96,7 +96,7 @@ export function AppShell() {
               </sup>
             </p>
             <span className="text-xs text-primary-foreground/80">
-            {`© ${new Date().getFullYear()} Brad MacINTYRE. All rights reserved.`}
+            {`© ${new Date().getFullYear()} Big Mac Quack Apps. All rights reserved.`}
   </span>
   </div>
           <button
@@ -186,11 +186,11 @@ export function AppShell() {
             {'A study companion for EET students. Always verify results against your course notes and lab instructions.'}
           </p>
           <p className="font-medium text-foreground">
-            {`© ${new Date().getFullYear()} Brad MacINTYRE. All rights reserved.`}
+            {`© ${new Date().getFullYear()} Big Mac Quack Apps. All rights reserved.`}
           </p>
           <p>
             {
-              'Electrical Engineering ToolKit™ and its logo are trademarks of Brad MacINTYRE. No part of this application may be copied, reproduced or redistributed without written permission. Other product names, such as AutoCAD® Electrical, are trademarks of their respective owners.'
+              'Electrical Engineering ToolKit™ and its logo are trademarks of Big Mac Quack Apps. No part of this application may be copied, reproduced or redistributed without written permission. Other product names, such as AutoCAD® Electrical, are trademarks of their respective owners.'
             }
           </p>
         </div>

@@ -7,15 +7,15 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Electrical Engineering ToolKit™ by Brad MacINTYRE',
+  title: 'Electrical Engineering ToolKit™ by Big Mac Quack Apps',
   description:
     "Study toolkit for Electrical Engineering Technology students: Ohm's law solver, resistor colour codes, series/parallel, AC, three-phase power and a formula sheet.",
   generator: 'v0.app',
   applicationName: 'Electrical Engineering ToolKit',
   authors: [{ name: 'Brad MacINTYRE' }],
   creator: 'Brad MacINTYRE',
-  publisher: 'Brad MacINTYRE',
-  other: { copyright: `© ${new Date().getFullYear()} Brad MacINTYRE. All rights reserved.` },
+  publisher: 'Big Mac Quack Apps',
+  other: { copyright: `© ${new Date().getFullYear()} Big Mac Quack Apps. All rights reserved.` },
   appleWebApp: { capable: true, title: 'EE ToolKit', statusBarStyle: 'default' },
   icons: {
     icon: [
