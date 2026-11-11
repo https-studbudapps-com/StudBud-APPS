@@ -22,11 +22,24 @@ function systemPrefersDark() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches
 }
 
+/** Matches the browser/OS chrome (status bar, title bar) to the header. Mirrors the boot script. */
+function syncThemeColor() {
+  const bar = document.querySelector('.brand-bar')
+  const meta = document.querySelector('meta[name="theme-color"]')
+  const ctx = document.createElement('canvas').getContext('2d')
+  if (!bar || !meta || !ctx) return
+  ctx.fillStyle = getComputedStyle(bar).backgroundColor
+  ctx.fillRect(0, 0, 1, 1)
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
+  meta.setAttribute('content', `rgb(${r},${g},${b})`)
+}
+
 function applyTheme(preference: ThemePreference) {
   const dark = preference === 'dark' || (preference === 'system' && systemPrefersDark())
   const root = document.documentElement
   root.classList.toggle('dark', dark)
   root.style.colorScheme = dark ? 'dark' : 'light'
+  syncThemeColor()
 }
 
 export function setThemePreference(preference: ThemePreference) {
@@ -78,6 +91,7 @@ function applyHeaderColor(color: HeaderColor) {
   const root = document.documentElement
   if (color === 'navy') delete root.dataset.header
   else root.dataset.header = color
+  syncThemeColor()
 }
 
 export function setHeaderColor(color: HeaderColor) {

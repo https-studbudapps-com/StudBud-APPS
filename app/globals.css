@@ -180,6 +180,15 @@
   }
 }
 
+/* iOS Safari zooms the page when a focused field is under 16px; keep touch inputs at 16px+. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
 /* Windows Contrast themes repaint backgrounds, so selected states need an outline to stay visible. */
 @media (forced-colors: active) {
   [aria-selected='true'],
