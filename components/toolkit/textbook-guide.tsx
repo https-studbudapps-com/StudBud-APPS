@@ -101,7 +101,7 @@ export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => vo
           </h2>
           <div className="flex flex-col gap-2">
             {part.topics.map((topic) => (
-              <details key={topic.id} id={`topic-${topic.id}`} className="group scroll-mt-4 rounded-xl border bg-card open:shadow-sm">
+              <details key={topic.id} id={`topic-${topic.id}`} data-section-title={topic.title} className="group scroll-mt-4 rounded-xl border bg-card open:shadow-sm">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-4 [&::-webkit-details-marker]:hidden">
                   <span className="flex flex-col gap-1">
                     <span className="font-medium">{topic.title}</span>

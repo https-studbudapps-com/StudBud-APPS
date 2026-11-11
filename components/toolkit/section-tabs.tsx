@@ -23,9 +23,17 @@ function stickyOffset() {
 }
 
 function findSections(container: HTMLElement, prefix: string): SectionLink[] {
-  const headings = container.querySelectorAll<HTMLHeadingElement>('section > header > h3')
+  const targets = container.querySelectorAll<HTMLElement>('section > header > h3, [data-section-title]')
   const links: SectionLink[] = []
-  headings.forEach((heading) => {
+  targets.forEach((target) => {
+    const explicitTitle = target.dataset.sectionTitle
+    if (explicitTitle) {
+      if (target.getClientRects().length === 0) return
+      if (!target.id) target.id = `${prefix}-section-${links.length + 1}`
+      links.push({ id: target.id, title: explicitTitle })
+      return
+    }
+    const heading = target
     const section = heading.closest('section')
     if (!section) return
     // Only top-level panels that are currently visible (skip panels nested in other panels or hidden tab content).
@@ -117,6 +125,7 @@ export function useSectionNav(toolId: string, containerRef: RefObject<HTMLElemen
   const jumpTo = useCallback((id: string) => {
     const el = document.getElementById(id)
     if (!el) return
+    if (el instanceof HTMLDetailsElement) el.open = true
     el.style.scrollMarginTop = `${stickyOffset()}px`
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (pendingJump.current) window.clearTimeout(pendingJump.current.timer)
