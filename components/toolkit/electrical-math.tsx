@@ -8,6 +8,7 @@ import { ScientificCalculator } from './scientific-calculator'
 import { ElectricalUnits } from './electrical-units'
 import { DecimalMovement } from './decimal-movement'
 import { PrefixLadder } from './prefix-ladder'
+import { UsSiUnits } from './us-si-units'
 
 const DEG = Math.PI / 180
 
@@ -340,6 +341,7 @@ export function ElectricalMath() {
       <DecimalMovement />
       <PrefixLadder />
       <ElectricalUnits />
+      <UsSiUnits />
       <div className="grid gap-6 lg:grid-cols-2">
         <RectPolar />
         <Decibels />

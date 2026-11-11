@@ -1363,7 +1363,7 @@ export const STUDY_PARTS: StudyPart[] = [
       {
         id: 'glossary-a',
         title: 'Glossary · A',
-        summary: 'Delmar glossary terms beginning with A, covering chemistry (acids and alkalies), motor starting, magnetic circuits, AC generation, wire sizing and current measurement.',
+        summary: 'Glossary terms beginning with A, covering chemistry (acids and alkalies), motor starting, magnetic circuits, AC generation, wire sizing and current measurement.',
         concepts: [
           'Acids: any of a large group of substances with a pH less than 7',
           'Across-the-line: a motor-starting method that connects the motor directly to the supply line for starting and running. Also called full-voltage starting',

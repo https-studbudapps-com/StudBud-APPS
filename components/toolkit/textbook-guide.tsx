@@ -55,7 +55,7 @@ export function TextbookGuide({ onOpenTool }: { onOpenTool: (id: ToolLink) => vo
     <div className="flex flex-col gap-6">
       <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
         {
-          "A topic-by-topic companion to Delmar's Standard Textbook of Electricity (Canadian Edition). Each card has short, original review notes, key formulas and a link to the matching calculator. Use it with your textbook. It does not replace the textbook."
+          "A topic-by-topic companion to the Standard Textbook of Electricity (Canadian Edition). Each card has short, original review notes, key formulas and a link to the matching calculator. Use it with your textbook. It does not replace the textbook."
         }
       </div>
 
