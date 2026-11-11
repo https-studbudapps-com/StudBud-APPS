@@ -1,5 +1,5 @@
-const CACHE = 'eet-toolkit-v1'
-const PRECACHE = ['/', '/icon-192.png', '/icon-512.png', '/app-icon.png']
+const CACHE = 'elec-kit-v2'
+const PRECACHE = ['/', '/privacy', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/app-icon.png']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)))

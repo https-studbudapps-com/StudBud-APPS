@@ -182,9 +182,14 @@ export function AppShell() {
           <p>
             {'A study companion for EET students. Always verify results against your course notes and lab instructions.'}
           </p>
-          <p className="font-medium text-foreground">
-            {`© ${new Date().getFullYear()} STUDBUD Apps. All rights reserved.`}
-          </p>
+  <p className="font-medium text-foreground">
+  {`© ${new Date().getFullYear()} STUDBUD Apps. All rights reserved.`}
+  </p>
+  <p>
+  <a href="/privacy" className="font-medium text-primary underline underline-offset-4">
+  Privacy Policy
+  </a>
+  </p>
           <p>
             {
               'Electrical Kit™ and its logo are trademarks of STUDBUD Apps. No part of this application may be copied, reproduced or redistributed without written permission. Other product names, such as AutoCAD® Electrical, are trademarks of their respective owners.'
