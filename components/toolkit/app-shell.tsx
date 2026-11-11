@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUp, Search } from 'lucide-react'
 import { MobileTabBar } from './mobile-tab-bar'
 import { AutocadElectrical } from './autocad-electrical'
 import { Habits } from './habits'
+import { ElectricalSafety } from './electrical-safety'
 import { ElectricalMath } from './electrical-math'
 import { StudyQuestions } from './study-questions'
 import { TextbookGuide } from './textbook-guide'
@@ -36,6 +37,7 @@ const COMPONENTS: Record<Exclude<ToolId, 'textbook'>, () => React.ReactNode> = {
   autocad: AutocadElectrical,
   questions: StudyQuestions,
   habits: Habits,
+  safety: ElectricalSafety,
 }
 
 function subscribeToHash(callback: () => void) {

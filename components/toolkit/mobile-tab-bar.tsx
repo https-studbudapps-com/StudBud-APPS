@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { BookOpen, Calculator, Library, Search, X, type LucideIcon } from 'lucide-react'
+import { BookOpen, Calculator, Library, Search, ShieldAlert, X, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { TOOL_GROUPS, TOOLS, type ToolGroupId, type ToolId } from '@/lib/tools'
 import { toolHref } from './tool-nav'
@@ -10,6 +10,7 @@ const TAB_META: Record<ToolGroupId, { short: string; icon: LucideIcon }> = {
   calculators: { short: 'Calculators', icon: Calculator },
   reference: { short: 'Reference', icon: Library },
   study: { short: 'Study', icon: BookOpen },
+  safety: { short: 'Safety', icon: ShieldAlert },
 }
 
 export function MobileTabBar({ active, onSearch }: { active: ToolId; onSearch: () => void }) {
@@ -18,6 +19,11 @@ export function MobileTabBar({ active, onSearch }: { active: ToolId; onSearch: (
   const activeGroup = TOOLS.find((t) => t.id === active)?.group
 
   function openSheet(id: ToolGroupId) {
+    const groupTools = TOOLS.filter((t) => t.group === id)
+    if (groupTools.length === 1) {
+      window.location.hash = toolHref(groupTools[0].id)
+      return
+    }
     setOpenGroup(id)
     sheetRef.current?.showModal()
   }
@@ -35,7 +41,7 @@ export function MobileTabBar({ active, onSearch }: { active: ToolId; onSearch: (
         aria-label="Main"
         className="fixed inset-x-0 bottom-0 z-30 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       >
-        <ul className="mx-auto grid max-w-lg grid-cols-4">
+        <ul className="mx-auto grid max-w-lg grid-cols-5">
           {TOOL_GROUPS.map((g) => {
             const { short, icon: Icon } = TAB_META[g.id]
             const current = g.id === activeGroup

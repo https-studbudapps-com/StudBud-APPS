@@ -19,6 +19,7 @@ export const TOOL_GROUPS = [
   { id: 'calculators', label: 'Calculators' },
   { id: 'reference', label: 'Code & Reference' },
   { id: 'study', label: 'Study' },
+  { id: 'safety', label: 'Safety' },
 ] as const
 
 export type ToolGroupId = (typeof TOOL_GROUPS)[number]['id']
@@ -48,6 +49,7 @@ export const TOOLS = [
   { id: 'textbook', label: 'Electrical Study Guide', blurb: 'Standard Textbook, Cdn. Ed.', group: 'study', symbol: LampSymbol, keywords: 'textbook units chapters cue cards index' },
   { id: 'questions', label: 'Study Questions', blurb: 'Practice quiz for each course', group: 'study', symbol: FuseSymbol, keywords: 'quiz test exam practice' },
   { id: 'habits', label: 'Good & Bad Habits', blurb: 'Safety, lab, math and study habits', group: 'study', symbol: GroundSymbol, keywords: 'safety lab habits study' },
+  { id: 'safety', label: 'Electrical Safety', blurb: 'IHSA manual: PPE, arc flash, lockout', group: 'safety', symbol: BreakerSymbol, title: 'Electrical Safety', subtitle: 'Key points for electrical work from the IHSA Construction Health and Safety Manual.', keywords: 'ihsa ppe arc flash lockout tagging gfci powerline gloves ohsa ontario' },
 ] as const satisfies readonly ToolMeta[]
 
 export type ToolId = (typeof TOOLS)[number]['id']
