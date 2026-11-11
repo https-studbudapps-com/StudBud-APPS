@@ -20,7 +20,7 @@ type Category = Exclude<(typeof CATEGORIES)[number], 'All'>
 const ENTRIES: Entry[] = [
   { name: 'Battery / DC source', symbol: S.BatterySymbol, category: 'Sources', use: 'Multi-cell DC source. The long plate is positive (+).', note: 'A single long and short plate pair is one cell.' },
   { name: 'AC source', symbol: S.AcSourceSymbol, category: 'Sources', use: 'Alternating voltage source, such as a generator or the supply.' },
-  { name: 'Resistor (ANSI)', symbol: S.ResistorSymbol, category: 'Passive', use: 'Fixed resistance. Opposes current and turns energy into heat.', note: 'Zig-zag style used in the Delmar textbook.' },
+  { name: 'Resistor (ANSI)', symbol: S.ResistorSymbol, category: 'Passive', use: 'Fixed resistance. Opposes current and turns energy into heat.', note: 'Zig-zag style used in the course textbook.' },
   { name: 'Resistor (IEC)', symbol: S.ResistorIecSymbol, category: 'Passive', use: 'The same fixed resistor, drawn to IEC 60617.', note: 'Common on European and many CAD drawings.' },
   { name: 'Variable resistor', symbol: S.VariableResistorSymbol, category: 'Passive', use: 'Adjustable resistance, such as a rheostat or trimmer.' },
   { name: 'Capacitor', symbol: S.CapacitorSymbol, category: 'Passive', use: 'Stores energy in an electric field. Blocks DC and passes AC.' },
@@ -65,7 +65,7 @@ export function SymbolsReference() {
     <div className="flex flex-col gap-5">
       <p className="text-sm leading-relaxed text-muted-foreground">
         {
-          'Symbols are drawn in the ANSI/IEEE 315 style used in the Delmar textbook, with IEC 60617 versions where they differ. Your instructor or drawing standard always has the final word.'
+          'Symbols are drawn in the ANSI/IEEE 315 style used in the course textbook, with IEC 60617 versions where they differ. Your instructor or drawing standard always has the final word.'
         }
       </p>
 

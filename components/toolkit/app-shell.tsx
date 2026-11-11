@@ -1,9 +1,11 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUp, ChevronsUpDown, Search } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUp, Search } from 'lucide-react'
+import { MobileTabBar } from './mobile-tab-bar'
 import { AutocadElectrical } from './autocad-electrical'
 import { Habits } from './habits'
+import { ElectricalSafety } from './electrical-safety'
 import { ElectricalMath } from './electrical-math'
 import { StudyQuestions } from './study-questions'
 import { TextbookGuide } from './textbook-guide'
@@ -19,6 +21,7 @@ import { SymbolsReference } from './symbols-reference'
 import { ResistorSymbol } from './symbols'
 import { ToolNav, toolHref } from './tool-nav'
 import { ToolSearch, type ToolSearchHandle } from './tool-search'
+import { MobileSectionBar, useSectionNav } from './section-tabs'
 import { TOOL_GROUPS, TOOLS, getTool, type ToolId } from '@/lib/tools'
 
 const COMPONENTS: Record<Exclude<ToolId, 'textbook'>, () => React.ReactNode> = {
@@ -34,6 +37,7 @@ const COMPONENTS: Record<Exclude<ToolId, 'textbook'>, () => React.ReactNode> = {
   autocad: AutocadElectrical,
   questions: StudyQuestions,
   habits: Habits,
+  safety: ElectricalSafety,
 }
 
 function subscribeToHash(callback: () => void) {
@@ -49,6 +53,8 @@ export function AppShell() {
   const hash = useSyncExternalStore(subscribeToHash, readHash, () => '')
   const tool = getTool(hash)
   const searchRef = useRef<ToolSearchHandle>(null)
+  const toolRef = useRef<HTMLDivElement>(null)
+  const sectionNav = useSectionNav(tool.id, toolRef)
 
   const navigate = useCallback((id: ToolId) => {
     window.location.hash = toolHref(id)
@@ -76,30 +82,29 @@ export function AppShell() {
   const ToolSymbol = tool.symbol
 
   return (
-    <div className="min-h-dvh bg-background">
-      <header className="bg-primary text-primary-foreground">
+    <div className="min-h-dvh bg-background pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+      <header className="bg-primary pt-[env(safe-area-inset-top)] text-primary-foreground">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-4 md:px-6">
           <a
             href={toolHref('ohms')}
             className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
           >
             <ResistorSymbol className="size-8" strokeWidth={2} />
-            <span className="sr-only">Electrical Engineering ToolKit home</span>
+            <span className="sr-only">Electrical Kit home</span>
           </a>
           <div className="flex min-w-0 flex-1 flex-col">
             <p className="text-pretty text-lg font-semibold leading-tight tracking-tight">
-              Electrical Engineering ToolKit
+              Electrical Kit
               <sup className="ml-0.5 align-super text-[10px] font-medium">
                 <abbr title="Trademark" className="no-underline">
                   {'™'}
                 </abbr>
               </sup>
             </p>
-            <span className="text-xs text-primary-foreground/80">Designed by Brad MacINTYRE</span>
-            <small className="mt-1 text-[11px] leading-snug text-primary-foreground/60">
-              For electrical understanding only. Always reference your course professors.
-            </small>
-          </div>
+            <span className="text-xs text-primary-foreground/80">
+            {`© ${new Date().getFullYear()} STUDBUD Apps. All rights reserved.`}
+  </span>
+  </div>
           <button
             type="button"
             onClick={() => searchRef.current?.open()}
@@ -113,30 +118,9 @@ export function AppShell() {
         </div>
       </header>
 
-      <div className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur md:hidden">
-        <button
-          type="button"
-          onClick={() => searchRef.current?.open()}
-          aria-label={`Current tool: ${tool.label}. Change tool`}
-          className="flex w-full items-center gap-3 px-4 py-2.5 text-left"
-        >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-md border bg-card text-primary">
-            <ToolSymbol className="size-6" />
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{group?.label}</span>
-            <span className="truncate text-sm font-semibold">{tool.label}</span>
-          </span>
-          <span className="flex items-center gap-1 rounded-md border bg-card px-2.5 py-1.5 text-xs font-medium">
-            Tools
-            <ChevronsUpDown aria-hidden="true" className="size-3.5" />
-          </span>
-        </button>
-      </div>
-
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:flex-row md:gap-10 md:px-6 md:py-10">
         <aside className="hidden md:sticky md:top-6 md:block md:max-h-[calc(100dvh-3rem)] md:w-64 md:shrink-0 md:self-start md:overflow-y-auto md:pb-6">
-          <ToolNav active={tool.id} />
+          <ToolNav active={tool.id} sectionNav={sectionNav} />
         </aside>
 
         {/* suppressHydrationWarning: password-manager extensions (e.g. Proton Pass) inject data-* attributes on form containers before hydration */}
@@ -162,7 +146,12 @@ export function AppShell() {
             </div>
           </div>
 
-          <ActiveTool id={tool.id} onOpenTool={navigate} />
+            <MobileSectionBar nav={sectionNav} />
+
+            <div ref={toolRef}>
+              <ActiveTool id={tool.id} onOpenTool={navigate} />
+            </div>
+
 
           <nav aria-label="Previous and next tool" className="mt-10 grid grid-cols-2 gap-3 border-t pt-6">
             {prev ? <PagerLink tool={prev} direction="prev" /> : <span />}
@@ -187,17 +176,18 @@ export function AppShell() {
             {'A study companion for EET students. Always verify results against your course notes and lab instructions.'}
           </p>
           <p className="font-medium text-foreground">
-            {`© ${new Date().getFullYear()} Brad MacINTYRE. All rights reserved.`}
+            {`© ${new Date().getFullYear()} STUDBUD Apps. All rights reserved.`}
           </p>
           <p>
             {
-              'Electrical Engineering ToolKit™ and its logo are trademarks of Brad MacINTYRE. No part of this application may be copied, reproduced or redistributed without written permission. Other product names, such as AutoCAD® Electrical, are trademarks of their respective owners.'
+              'Electrical Kit™ and its logo are trademarks of STUDBUD Apps. No part of this application may be copied, reproduced or redistributed without written permission. Other product names, such as AutoCAD® Electrical, are trademarks of their respective owners.'
             }
           </p>
         </div>
       </footer>
 
       <ToolSearch ref={searchRef} active={tool.id} onSelect={navigate} />
+      <MobileTabBar active={tool.id} onSearch={() => searchRef.current?.open()} />
     </div>
   )
 }

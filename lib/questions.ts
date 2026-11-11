@@ -320,8 +320,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-1',
-    title: 'Unit 1 · Atomic Structure',
-    description: 'Delmar Unit 1: atoms, electrons, conductors and insulators, and AC versus DC.',
+    title: 'Atomic Structure',
+    description: 'Unit 1: atoms, electrons, conductors and insulators, and AC versus DC.',
     questions: [
       {
         id: 'u1-1',
@@ -397,8 +397,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-2',
-    title: "Unit 2 · Electrical Quantities & Ohm's Law",
-    description: "Delmar Unit 2: coulombs, amperes, volts, ohms, watts and using Ohm's law.",
+    title: "Electrical Quantities & Ohm's Law",
+    description: "Unit 2: coulombs, amperes, volts, ohms, watts and using Ohm's law.",
     questions: [
       {
         id: 'u2-1',
@@ -481,8 +481,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-3',
-    title: 'Unit 3 · Static Electricity',
-    description: 'Delmar Unit 3: positive and negative charges, electroscopes, lightning and practical uses of static electricity.',
+    title: 'Static Electricity',
+    description: 'Unit 3: positive and negative charges, electroscopes, lightning and practical uses of static electricity.',
     questions: [
       {
         id: 'u3-1',
@@ -558,8 +558,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-6',
-    title: 'Unit 6 · Series Circuits',
-    description: 'Delmar Unit 6: current, resistance, voltage drop and power in series circuits.',
+    title: 'Series Circuits',
+    description: 'Unit 6: current, resistance, voltage drop and power in series circuits.',
     questions: [
       {
         id: 'u6-1',
@@ -635,8 +635,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-7',
-    title: 'Unit 7 · Parallel Circuits',
-    description: 'Delmar Unit 7: branch voltage, current dividers, total resistance and power in parallel circuits.',
+    title: 'Parallel Circuits',
+    description: 'Unit 7: branch voltage, current dividers, total resistance and power in parallel circuits.',
     questions: [
       {
         id: 'u7-1',
@@ -712,8 +712,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-8',
-    title: 'Unit 8 · Combination Circuits',
-    description: 'Delmar Unit 8: reducing series-parallel circuits, then using Ohm’s law to find voltage, current and power for each part.',
+    title: 'Combination Circuits',
+    description: 'Unit 8: reducing series-parallel circuits, then using Ohm’s law to find voltage, current and power for each part.',
     questions: [
       {
         id: 'u8-1',
@@ -789,8 +789,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-9',
-    title: 'Unit 9 · Kirchhoff, Thevenin, Norton & Superposition',
-    description: 'Delmar Unit 9: Kirchhoff’s voltage and current laws, Thevenin and Norton equivalents, and the superposition theorem.',
+    title: 'Kirchhoff, Thevenin, Norton & Superposition',
+    description: 'Unit 9: Kirchhoff’s voltage and current laws, Thevenin and Norton equivalents, and the superposition theorem.',
     questions: [
       {
         id: 'u9-1',
@@ -880,8 +880,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-10',
-    title: 'Unit 10 · Measuring Instruments',
-    description: 'Delmar Unit 10: analog and digital meters, shunts and multipliers, clamp-on ammeters, ohmmeters, meggers, bridges and oscilloscopes.',
+    title: 'Measuring Instruments',
+    description: 'Unit 10: analog and digital meters, shunts and multipliers, clamp-on ammeters, ohmmeters, meggers, bridges and oscilloscopes.',
     questions: [
       {
         id: 'u10-1',
@@ -971,8 +971,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-11',
-    title: 'Unit 11 · Wire Tables & Conductor Sizes',
-    description: 'Delmar Unit 11: ampacity tables, insulation ratings, temperature and raceway correction factors, megger testing, circular mils and voltage drop.',
+    title: 'Wire Tables & Conductor Sizes',
+    description: 'Unit 11: ampacity tables, insulation ratings, temperature and raceway correction factors, megger testing, circular mils and voltage drop.',
     questions: [
       {
         id: 'u11-1',
@@ -1062,8 +1062,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-12',
-    title: 'Unit 12 · Conduction in Liquids & Gases',
-    description: 'Delmar Unit 12: ions, electrolytes, electrolysis, electroplating, gas ionization, arcs and X-rays.',
+    title: 'Conduction in Liquids & Gases',
+    description: 'Unit 12: ions, electrolytes, electrolysis, electroplating, gas ionization, arcs and X-rays.',
     questions: [
       {
         id: 'u12-1',
@@ -1153,8 +1153,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-13',
-    title: 'Unit 13 · Batteries & Other Sources',
-    description: 'Delmar Unit 13: cells, primary and secondary batteries, capacity, series and parallel connections, solar cells, thermocouples and piezoelectricity.',
+    title: 'Batteries & Other Sources',
+    description: 'Unit 13: cells, primary and secondary batteries, capacity, series and parallel connections, solar cells, thermocouples and piezoelectricity.',
     questions: [
       {
         id: 'u13-1',
@@ -1265,8 +1265,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-14',
-    title: 'Unit 14 · Magnetic Induction',
-    description: 'Delmar Unit 14: induced voltage, Faraday’s and Lenz’s laws, self-inductance, voltage spikes, L/R time constants and the exponential curve.',
+    title: 'Magnetic Induction',
+    description: 'Unit 14: induced voltage, Faraday’s and Lenz’s laws, self-inductance, voltage spikes, L/R time constants and the exponential curve.',
     questions: [
       {
         id: 'u14-1',
@@ -1377,8 +1377,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-21',
-    title: 'Unit 21 · Capacitance in AC Circuits',
-    description: 'Delmar Unit 21: capacitive reactance, calculating capacitance, phase relationships, reactive power, Q and voltage ratings.',
+    title: 'Capacitance in AC Circuits',
+    description: 'Unit 21: capacitive reactance, calculating capacitance, phase relationships, reactive power, Q and voltage ratings.',
     questions: [
       {
         id: 'u21-1',
@@ -1468,8 +1468,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-20',
-    title: 'Unit 20 · Capacitors',
-    description: 'Delmar Unit 20: construction, dielectric, ratings, series and parallel capacitors and RC time constants.',
+    title: 'Capacitors',
+    description: 'Unit 20: construction, dielectric, ratings, series and parallel capacitors and RC time constants.',
     questions: [
       {
         id: 'u20-1',
@@ -1559,8 +1559,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-22',
-    title: 'Unit 22 · Resistive-Capacitive Series Circuits',
-    description: 'Delmar Unit 22: impedance, current, voltage drops, true, reactive and apparent power, and power factor in RC series circuits.',
+    title: 'Resistive-Capacitive Series Circuits',
+    description: 'Unit 22: impedance, current, voltage drops, true, reactive and apparent power, and power factor in RC series circuits.',
     questions: [
       {
         id: 'u22-1',
@@ -1650,8 +1650,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-23',
-    title: 'Unit 23 · Resistive-Capacitive Parallel Circuits',
-    description: 'Delmar Unit 23: branch currents, total current, impedance, power and phase angle in RC parallel circuits.',
+    title: 'Resistive-Capacitive Parallel Circuits',
+    description: 'Unit 23: branch currents, total current, impedance, power and phase angle in RC parallel circuits.',
     questions: [
       {
         id: 'u23-1',
@@ -1741,8 +1741,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-24',
-    title: 'Unit 24 · Resistive-Inductive-Capacitive Series Circuits',
-    description: 'Delmar Unit 24: RLC series impedance, voltage vectors, power, power factor, resonance and bandwidth.',
+    title: 'Resistive-Inductive-Capacitive Series Circuits',
+    description: 'Unit 24: RLC series impedance, voltage vectors, power, power factor, resonance and bandwidth.',
     questions: [
       {
         id: 'u24-1',
@@ -1832,8 +1832,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-25',
-    title: 'Unit 25 · Resistive-Inductive-Capacitive Parallel Circuits',
-    description: 'Delmar Unit 25: RLC parallel currents, impedance, power, tank circuits, parallel resonance and power factor correction.',
+    title: 'Resistive-Inductive-Capacitive Parallel Circuits',
+    description: 'Unit 25: RLC parallel currents, impedance, power, tank circuits, parallel resonance and power factor correction.',
     questions: [
       {
         id: 'u25-1',
@@ -1930,8 +1930,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-26',
-    title: 'Unit 26 · Surge, Spike, and Lightning Protection',
-    description: 'Delmar Unit 26: surges vs spikes, capacitor and inductor filtering, isolation transformers, electrical noise, MOVs, joule ratings and lightning arresters.',
+    title: 'Surge, Spike, and Lightning Protection',
+    description: 'Unit 26: surges vs spikes, capacitor and inductor filtering, isolation transformers, electrical noise, MOVs, joule ratings and lightning arresters.',
     questions: [
       {
         id: 'u26-1',
@@ -2053,8 +2053,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-18',
-    title: 'Unit 18 · Resistive-Inductive Series Circuits',
-    description: 'Delmar Unit 18: R-L series impedance, vector voltages, true, reactive and apparent power, power factor and phase angle.',
+    title: 'Resistive-Inductive Series Circuits',
+    description: 'Unit 18: R-L series impedance, vector voltages, true, reactive and apparent power, power factor and phase angle.',
     questions: [
       {
         id: 'u18-1',
@@ -2130,8 +2130,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-17',
-    title: 'Unit 17 · Inductance in AC Circuits',
-    description: 'Delmar Unit 17: inductance, inductive reactance, inductors in series and parallel, current lag, VARs and Q.',
+    title: 'Inductance in AC Circuits',
+    description: 'Unit 17: inductance, inductive reactance, inductors in series and parallel, current lag, VARs and Q.',
     questions: [
       {
         id: 'u17-1',
@@ -2207,8 +2207,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-16',
-    title: 'Unit 16 · Alternating Current',
-    description: 'Delmar Unit 16: sine waves, peak, RMS and average values, frequency, period, resistive AC circuits, skin effect and eddy currents.',
+    title: 'Alternating Current',
+    description: 'Unit 16: sine waves, peak, RMS and average values, frequency, period, resistive AC circuits, skin effect and eddy currents.',
     questions: [
       {
         id: 'u16-1',
@@ -2315,8 +2315,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-15',
-    title: 'Unit 15 · Basic Trigonometry & Vectors',
-    description: 'Delmar Unit 15: phase relationships, right triangles, the Pythagorean theorem, sine, cosine, tangent and vector addition.',
+    title: 'Basic Trigonometry & Vectors',
+    description: 'Unit 15: phase relationships, right triangles, the Pythagorean theorem, sine, cosine, tangent and vector addition.',
     questions: [
       {
         id: 'u15-1',
@@ -2427,8 +2427,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-29',
-    title: 'Unit 29 · Three-Phase Transformers',
-    description: 'Delmar Unit 29: three-phase transformers vs banks, phase-value calculations, delta–wye and wye–delta, open-delta, T and Scott connections, harmonics, installation and testing.',
+    title: 'Three-Phase Transformers',
+    description: 'Unit 29: three-phase transformers vs banks, phase-value calculations, delta–wye and wye–delta, open-delta, T and Scott connections, harmonics, installation and testing.',
     questions: [
       {
         id: 'u29-1',
@@ -2504,8 +2504,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-30',
-    title: 'Unit 30 · DC Generators',
-    description: 'Delmar Unit 30: induced voltage, armature and commutator, brushes and neutral plane, armature reaction and interpoles, series, shunt and compound generators, and voltage regulation.',
+    title: 'DC Generators',
+    description: 'Unit 30: induced voltage, armature and commutator, brushes and neutral plane, armature reaction and interpoles, series, shunt and compound generators, and voltage regulation.',
     questions: [
       {
         id: 'u30-1',
@@ -2591,8 +2591,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-28',
-    title: 'Unit 28 · Single-Phase Transformers',
-    description: 'Delmar Unit 28: transformer types, turns ratio, volts per turn, VA rating, inrush and excitation current, cores, polarity, protection and testing.',
+    title: 'Single-Phase Transformers',
+    description: 'Unit 28: transformer types, turns ratio, volts per turn, VA rating, inrush and excitation current, cores, polarity, protection and testing.',
     questions: [
       {
         id: 'u28-1',
@@ -2682,8 +2682,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-27',
-    title: 'Unit 27 · Three-Phase Circuits',
-    description: 'Delmar Unit 27: three-phase generation, wye and delta connections, line and phase values, three-phase power and power factor correction.',
+    title: 'Three-Phase Circuits',
+    description: 'Unit 27: three-phase generation, wye and delta connections, line and phase values, three-phase power and power factor correction.',
     questions: [
       {
         id: 'u27-1',
@@ -2778,8 +2778,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-31',
-    title: 'Unit 31 · DC Motors',
-    description: 'Delmar Unit 31: torque and CEMF, series, shunt and compound motors, speed control, reversing, permanent magnet, brushless and disc servo motors.',
+    title: 'DC Motors',
+    description: 'Unit 31: torque and CEMF, series, shunt and compound motors, speed control, reversing, permanent magnet, brushless and disc servo motors.',
     questions: [
       {
         id: 'u31-1',
@@ -2875,8 +2875,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-32',
-    title: 'Unit 32 · Three-Phase Alternators',
-    description: 'Delmar Unit 32: revolving-field and revolving-armature alternators, rotors, brushless exciters, cooling, frequency, voltage control and paralleling.',
+    title: 'Three-Phase Alternators',
+    description: 'Unit 32: revolving-field and revolving-armature alternators, rotors, brushless exciters, cooling, frequency, voltage control and paralleling.',
     questions: [
       {
         id: 'u32-1',
@@ -2987,8 +2987,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-33',
-    title: 'Unit 33 · Three-Phase Motors',
-    description: 'Delmar Unit 33: rotating magnetic fields, squirrel-cage, wound-rotor and synchronous motors, slip, code letters, dual-voltage connections and selsyns.',
+    title: 'Three-Phase Motors',
+    description: 'Unit 33: rotating magnetic fields, squirrel-cage, wound-rotor and synchronous motors, slip, code letters, dual-voltage connections and selsyns.',
     questions: [
       {
         id: 'u33-1',
@@ -3089,8 +3089,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-34',
-    title: 'Unit 34 · Single-Phase Motors',
-    description: 'Delmar Unit 34: split-phase, capacitor, shaded-pole, universal, repulsion, synchronous and stepping motors.',
+    title: 'Single-Phase Motors',
+    description: 'Unit 34: split-phase, capacitor, shaded-pole, universal, repulsion, synchronous and stepping motors.',
     questions: [
       {
         id: 'u34-1',
@@ -3205,8 +3205,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-35',
-    title: 'Unit 35 · Motor Installation',
-    description: 'Delmar Unit 35: motor FLC, conductor sizing, termination temperature, overloads, starters and overcurrent protection under the CEC.',
+    title: 'Motor Installation',
+    description: 'Unit 35: motor FLC, conductor sizing, termination temperature, overloads, starters and overcurrent protection under the CEC.',
     questions: [
       {
         id: 'u35-1',
@@ -3282,8 +3282,8 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-36',
-    title: 'Unit 36 · Harmonics',
-    description: 'Delmar Unit 36: harmonic frequencies, nonlinear loads, harmonic sequence, triplens, detecting harmonics and fixing harmonic problems.',
+    title: 'Harmonics',
+    description: 'Unit 36: harmonic frequencies, nonlinear loads, harmonic sequence, triplens, detecting harmonics and fixing harmonic problems.',
     questions: [
       {
         id: 'u36-1',
@@ -3374,7 +3374,7 @@ export const COURSES: Course[] = [
   {
     id: 'appendix-b',
     title: 'Appendix B · AC Formulas',
-    description: 'Delmar Appendix B: instantaneous values, peak/RMS/average conversions and core AC circuit formulas.',
+    description: 'Appendix B: instantaneous values, peak/RMS/average conversions and core AC circuit formulas.',
     questions: [
       {
         id: 'apb-1',
@@ -3437,7 +3437,7 @@ export const COURSES: Course[] = [
   {
     id: 'appendix-c',
     title: 'Appendix C · Greek Alphabet',
-    description: 'Delmar Appendix C: Greek letters and the electrical quantities they stand for.',
+    description: 'Appendix C: Greek letters and the electrical quantities they stand for.',
     questions: [
       {
         id: 'apc-1',
@@ -3500,7 +3500,7 @@ export const COURSES: Course[] = [
   {
     id: 'appendix-a',
     title: 'Appendix A · Wye Dual-Voltage Motor Leads',
-    description: 'Delmar Appendix A: standard T1–T9 markings, 240 V and 480 V connections and identifying lost leads on a wye-connected motor.',
+    description: 'Appendix A: standard T1–T9 markings, 240 V and 480 V connections and identifying lost leads on a wye-connected motor.',
     questions: [
       {
         id: 'apa-1',
@@ -3570,7 +3570,7 @@ export const COURSES: Course[] = [
   {
     id: 'appendix-d',
     title: 'Appendix D · Metals',
-    description: 'Delmar Appendix D: conductivity, resistivity and properties of common metals.',
+    description: 'Appendix D: conductivity, resistivity and properties of common metals.',
     questions: [
       {
         id: 'apd-1',
@@ -3633,7 +3633,7 @@ export const COURSES: Course[] = [
   {
     id: 'appendix-e',
     title: 'Appendix E · Scientific Notation',
-    description: 'Delmar Appendix E: writing numbers with powers of 10 and calculating with them.',
+    description: 'Appendix E: writing numbers with powers of 10 and calculating with them.',
     questions: [
       {
         id: 'ape-1',
@@ -3696,7 +3696,7 @@ export const COURSES: Course[] = [
   {
     id: 'glossary-a',
     title: 'Glossary · A',
-    description: 'Delmar glossary terms beginning with A, from acids to ammeter shunts.',
+    description: 'Glossary terms beginning with A, from acids to ammeter shunts.',
     questions: [
       {
         id: 'gla-1',

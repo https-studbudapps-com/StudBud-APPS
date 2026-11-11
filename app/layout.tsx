@@ -7,16 +7,16 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Electrical Engineering ToolKit™ by Brad MacINTYRE',
+  title: 'Electrical Kit™ by STUDBUD Apps',
   description:
-    "Study toolkit for Electrical Engineering Technology students: Ohm's law solver, resistor colour codes, series/parallel, AC, three-phase power and a formula sheet.",
+    "Study kit for electrical students: Ohm's law solver, resistor colour codes, series/parallel, AC, three-phase power and a formula sheet.",
   generator: 'v0.app',
-  applicationName: 'Electrical Engineering ToolKit',
+  applicationName: 'Electrical Kit',
   authors: [{ name: 'Brad MacINTYRE' }],
   creator: 'Brad MacINTYRE',
-  publisher: 'Brad MacINTYRE',
-  other: { copyright: `© ${new Date().getFullYear()} Brad MacINTYRE. All rights reserved.` },
-  appleWebApp: { capable: true, title: 'EE ToolKit', statusBarStyle: 'default' },
+  publisher: 'STUDBUD Apps',
+  other: { copyright: `© ${new Date().getFullYear()} STUDBUD Apps. All rights reserved.` },
+  appleWebApp: { capable: true, title: 'Elec Kit', statusBarStyle: 'default' },
   icons: {
     icon: [
       {
@@ -38,6 +38,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
+  viewportFit: 'cover',
   themeColor: '#1e2a44',
 }
 

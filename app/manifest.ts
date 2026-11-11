@@ -2,10 +2,10 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Electrical Engineering ToolKit™',
-    short_name: 'EE ToolKit',
+    name: 'Electrical Kit™',
+    short_name: 'Elec Kit',
     description:
-      'Study toolkit for Electrical Engineering Technology students. © Brad MacINTYRE.',
+      'Study kit for electrical students. © STUDBUD Apps.',
     id: '/',
     start_url: '/',
     scope: '/',
