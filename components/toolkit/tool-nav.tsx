@@ -62,9 +62,11 @@ export function ToolNav({ active, sectionNav }: { active: ToolId; sectionNav?: S
   const activeGroup = TOOLS.find((t) => t.id === active)?.group
   const [collapsed, setCollapsed] = useState<Set<GroupId>>(() => new Set())
   const [lastActive, setLastActive] = useState(active)
+  const [sectionsOpen, setSectionsOpen] = useState(true)
 
   if (active !== lastActive) {
     setLastActive(active)
+    setSectionsOpen(true)
     if (activeGroup && collapsed.has(activeGroup)) {
       const next = new Set(collapsed)
       next.delete(activeGroup)
@@ -129,6 +131,8 @@ export function ToolNav({ active, sectionNav }: { active: ToolId; sectionNav?: S
               {tools.map((t) => {
                 const Symbol = t.symbol
                 const selected = t.id === active
+                const hasSections = selected && !!sectionNav && sectionNav.sections.length > 0
+                const subListId = `nav-sections-${t.id}`
                 return (
                   <li key={t.id} className="relative">
                     <span
@@ -141,19 +145,37 @@ export function ToolNav({ active, sectionNav }: { active: ToolId; sectionNav?: S
                     <a
                       href={toolHref(t.id)}
                       aria-current={selected ? 'page' : undefined}
+                      aria-expanded={hasSections ? sectionsOpen : undefined}
+                      aria-controls={hasSections ? subListId : undefined}
+                      onClick={(e) => {
+                        if (!hasSections) return
+                        e.preventDefault()
+                        setSectionsOpen((open) => !open)
+                      }}
                       className={cn(
                         'ml-3 flex items-center gap-3 rounded-lg px-2.5 py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                         selected ? 'bg-card text-foreground shadow-sm ring-1 ring-border' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                       )}
                     >
                       <Symbol className={cn('size-6 shrink-0', selected ? 'text-primary' : 'text-current')} />
-                      <span className="flex min-w-0 flex-col">
+                      <span className="flex min-w-0 flex-1 flex-col">
                         <span className="truncate text-sm font-medium">{t.label}</span>
                         <span className="truncate text-xs text-muted-foreground">{t.blurb}</span>
                       </span>
+                      {hasSections && (
+                        <ChevronDown
+                          aria-hidden="true"
+                          className={cn(
+                            'size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none',
+                            !sectionsOpen && '-rotate-90',
+                          )}
+                        />
+                      )}
                     </a>
-                    {selected && sectionNav && sectionNav.sections.length > 0 && (
-                      <SubSectionList nav={sectionNav} toolLabel={t.label} />
+                    {hasSections && sectionsOpen && sectionNav && (
+                      <div id={subListId}>
+                        <SubSectionList nav={sectionNav} toolLabel={t.label} />
+                      </div>
                     )}
                   </li>
                 )
