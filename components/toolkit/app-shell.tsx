@@ -185,11 +185,17 @@ export function AppShell() {
   <p className="font-medium text-foreground">
   {`© ${new Date().getFullYear()} STUDBUD Apps. All rights reserved.`}
   </p>
-  <p>
+  <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-2">
   <a href="/privacy" className="font-medium text-primary underline underline-offset-4">
   Privacy Policy
   </a>
-  </p>
+  <a href="/terms" className="font-medium text-primary underline underline-offset-4">
+  Terms of Use
+  </a>
+  <a href="/support" className="font-medium text-primary underline underline-offset-4">
+  Support
+  </a>
+  </nav>
           <p>
             {
               'Electrical Kit™ and its logo are trademarks of STUDBUD Apps. No part of this application may be copied, reproduced or redistributed without written permission. Other product names, such as AutoCAD® Electrical, are trademarks of their respective owners.'
