@@ -17,8 +17,9 @@ import { SeriesParallel } from './series-parallel'
 import { AcCircuits } from './ac-circuits'
 import { FormulaSheet } from './formula-sheet'
 import { InstallApp } from './install-app'
+import { SettingsMenu } from './settings-menu'
 import { SymbolsReference } from './symbols-reference'
-import { ResistorSymbol } from './symbols'
+import { OhmBoltLogo } from './brand-logo'
 import { ToolNav, toolHref } from './tool-nav'
 import { ToolSearch, type ToolSearchHandle } from './tool-search'
 import { MobileSectionBar, useSectionNav } from './section-tabs'
@@ -83,38 +84,44 @@ export function AppShell() {
 
   return (
     <div className="min-h-dvh bg-background pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
-      <header className="bg-primary pt-[env(safe-area-inset-top)] text-primary-foreground">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-4 md:px-6">
+      <header className="brand-bar border-b border-primary-foreground/10 bg-primary pt-[env(safe-area-inset-top)] text-primary-foreground">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 md:h-[4.5rem] md:gap-6 md:px-6">
           <a
             href={toolHref('ohms')}
-            className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+            className="group flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
           >
-            <ResistorSymbol className="size-8" strokeWidth={2} />
-            <span className="sr-only">Electrical Kit home</span>
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground shadow-sm ring-1 ring-inset ring-accent-foreground/10 transition-transform group-hover:-rotate-6 md:size-11">
+              <OhmBoltLogo className="size-7 md:size-8" />
+            </span>
+            <span className="flex min-w-0 flex-col">
+              <span className="truncate text-lg font-semibold leading-tight tracking-tight">
+                Electrical Kit
+                <sup className="ml-0.5 align-super text-[10px] font-medium">
+                  <abbr title="Trademark" className="no-underline">
+                    {'™'}
+                  </abbr>
+                </sup>
+              </span>
+              <span className="truncate text-[11px] leading-tight text-primary-foreground/70">
+                {`© ${new Date().getFullYear()} STUDBUD Apps. All rights reserved.`}
+              </span>
+            </span>
           </a>
-          <div className="flex min-w-0 flex-1 flex-col">
-            <p className="text-pretty text-lg font-semibold leading-tight tracking-tight">
-              Electrical Kit
-              <sup className="ml-0.5 align-super text-[10px] font-medium">
-                <abbr title="Trademark" className="no-underline">
-                  {'™'}
-                </abbr>
-              </sup>
-            </p>
-            <span className="text-xs text-primary-foreground/80">
-            {`© ${new Date().getFullYear()} STUDBUD Apps. All rights reserved.`}
-  </span>
-  </div>
+
           <button
             type="button"
             onClick={() => searchRef.current?.open()}
-            className="hidden shrink-0 items-center gap-3 rounded-lg border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-2 text-sm text-primary-foreground/80 transition-colors hover:bg-primary-foreground/15 md:flex"
+            className="mx-auto hidden h-10 w-full max-w-md items-center gap-3 rounded-full border border-primary-foreground/15 bg-primary-foreground/10 px-4 text-sm text-primary-foreground/75 transition-colors hover:bg-primary-foreground/15 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:flex"
           >
-            <Search aria-hidden="true" className="size-4" />
-            <span>Find a tool</span>
-            <kbd className="rounded border border-primary-foreground/25 px-1.5 font-mono text-[11px]">{'Ctrl K'}</kbd>
+            <Search aria-hidden="true" className="size-4 shrink-0" />
+            <span className="flex-1 truncate text-left">Find a tool, formula or topic</span>
+            <kbd className="rounded-md border border-primary-foreground/20 px-1.5 py-0.5 font-mono text-[11px]">{'Ctrl K'}</kbd>
           </button>
-          <InstallApp />
+
+          <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
+            <InstallApp />
+            <SettingsMenu />
+          </div>
         </div>
       </header>
 
