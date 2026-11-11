@@ -19,7 +19,7 @@ import { SymbolsReference } from './symbols-reference'
 import { ResistorSymbol } from './symbols'
 import { ToolNav, toolHref } from './tool-nav'
 import { ToolSearch, type ToolSearchHandle } from './tool-search'
-import { SectionTabs } from './section-tabs'
+import { MobileSectionBar, useSectionNav } from './section-tabs'
 import { TOOL_GROUPS, TOOLS, getTool, type ToolId } from '@/lib/tools'
 
 const COMPONENTS: Record<Exclude<ToolId, 'textbook'>, () => React.ReactNode> = {
@@ -51,6 +51,7 @@ export function AppShell() {
   const tool = getTool(hash)
   const searchRef = useRef<ToolSearchHandle>(null)
   const toolRef = useRef<HTMLDivElement>(null)
+  const sectionNav = useSectionNav(tool.id, toolRef)
 
   const navigate = useCallback((id: ToolId) => {
     window.location.hash = toolHref(id)
@@ -137,7 +138,7 @@ export function AppShell() {
 
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:flex-row md:gap-10 md:px-6 md:py-10">
         <aside className="hidden md:sticky md:top-6 md:block md:max-h-[calc(100dvh-3rem)] md:w-64 md:shrink-0 md:self-start md:overflow-y-auto md:pb-6">
-          <ToolNav active={tool.id} />
+          <ToolNav active={tool.id} sectionNav={sectionNav} />
         </aside>
 
         {/* suppressHydrationWarning: password-manager extensions (e.g. Proton Pass) inject data-* attributes on form containers before hydration */}
@@ -163,7 +164,7 @@ export function AppShell() {
             </div>
           </div>
 
-            <SectionTabs key={tool.id} toolId={tool.id} containerRef={toolRef} />
+            <MobileSectionBar nav={sectionNav} />
 
             <div ref={toolRef}>
               <ActiveTool id={tool.id} onOpenTool={navigate} />

@@ -1,16 +1,25 @@
 'use client'
 
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { cn } from '@/lib/utils'
 
-type SectionLink = { id: string; title: string }
+export type SectionLink = { id: string; title: string }
+
+export type SectionNav = {
+  sections: SectionLink[]
+  activeId: string | null
+  jumpTo: (id: string) => void
+}
 
 const GAP_BELOW_BAR = 16
+const DESKTOP_OFFSET = 24
+const MOBILE_BAR_SELECTOR = '[data-mobile-section-bar]'
 
-function stickyOffset(nav: HTMLElement | null) {
-  if (!nav) return 128
-  const top = parseFloat(getComputedStyle(nav).top) || 0
-  return top + nav.offsetHeight + GAP_BELOW_BAR
+function stickyOffset() {
+  const bar = document.querySelector<HTMLElement>(MOBILE_BAR_SELECTOR)
+  if (!bar || bar.getClientRects().length === 0) return DESKTOP_OFFSET
+  const top = parseFloat(getComputedStyle(bar).top) || 0
+  return top + bar.offsetHeight + GAP_BELOW_BAR
 }
 
 function findSections(container: HTMLElement, prefix: string): SectionLink[] {
@@ -28,11 +37,23 @@ function findSections(container: HTMLElement, prefix: string): SectionLink[] {
   return links
 }
 
-export function SectionTabs({ toolId, containerRef }: { toolId: string; containerRef: RefObject<HTMLElement | null> }) {
+export function useSectionNav(toolId: string, containerRef: RefObject<HTMLElement | null>): SectionNav {
   const [sections, setSections] = useState<SectionLink[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
-  const barRef = useRef<HTMLDivElement>(null)
-  const navRef = useRef<HTMLElement>(null)
+  const pendingJump = useRef<{ id: string; timer: number } | null>(null)
+
+  useEffect(() => {
+    const release = () => {
+      if (!pendingJump.current) return
+      window.clearTimeout(pendingJump.current.timer)
+      pendingJump.current = null
+    }
+    window.addEventListener('scrollend', release)
+    return () => {
+      window.removeEventListener('scrollend', release)
+      release()
+    }
+  }, [])
 
   useEffect(() => {
     const container = containerRef.current
@@ -72,7 +93,8 @@ export function SectionTabs({ toolId, containerRef }: { toolId: string; containe
     const update = () => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
-        const offset = stickyOffset(navRef.current)
+        if (pendingJump.current) return
+        const offset = stickyOffset()
         let current = sections[0].id
         for (const { id } of sections) {
           const el = document.getElementById(id)
@@ -92,22 +114,17 @@ export function SectionTabs({ toolId, containerRef }: { toolId: string; containe
     }
   }, [sections])
 
-  useEffect(() => {
-    const bar = barRef.current
-    if (!bar || !activeId) return
-    const tab = bar.querySelector<HTMLElement>(`[data-section="${activeId}"]`)
-    if (!tab) return
-    const left = tab.offsetLeft - bar.clientWidth / 2 + tab.clientWidth / 2
-    bar.scrollTo({ left, behavior: 'smooth' })
-  }, [activeId])
-
-  if (sections.length < 2) return null
-
-  const jumpTo = (id: string) => {
+  const jumpTo = useCallback((id: string) => {
     const el = document.getElementById(id)
     if (!el) return
-    el.style.scrollMarginTop = `${stickyOffset(navRef.current)}px`
+    el.style.scrollMarginTop = `${stickyOffset()}px`
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (pendingJump.current) window.clearTimeout(pendingJump.current.timer)
+    // Fallback release for browsers without the scrollend event (e.g. older Safari).
+    const timer = window.setTimeout(() => {
+      pendingJump.current = null
+    }, 1200)
+    pendingJump.current = { id, timer }
     el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
     setActiveId(id)
     const focusTarget = el.querySelector<HTMLElement>('header h3')
@@ -115,15 +132,32 @@ export function SectionTabs({ toolId, containerRef }: { toolId: string; containe
       focusTarget.tabIndex = -1
       focusTarget.focus({ preventScroll: true })
     }
-  }
+  }, [])
+
+  return { sections: sections.length < 2 ? [] : sections, activeId, jumpTo }
+}
+
+export function MobileSectionBar({ nav }: { nav: SectionNav }) {
+  const { sections, activeId, jumpTo } = nav
+  const barRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const bar = barRef.current
+    if (!bar || !activeId || bar.getClientRects().length === 0) return
+    const tab = bar.querySelector<HTMLElement>(`[data-section="${activeId}"]`)
+    if (!tab) return
+    bar.scrollTo({ left: tab.offsetLeft - bar.clientWidth / 2 + tab.clientWidth / 2, behavior: 'smooth' })
+  }, [activeId])
+
+  if (sections.length === 0) return null
 
   return (
     <nav
-      ref={navRef}
+      data-mobile-section-bar
       aria-label="Sections on this page"
-      className="sticky top-14 z-10 -mx-4 mb-6 border-b bg-background/95 backdrop-blur md:top-0 md:mx-0 md:rounded-b-lg"
+      className="sticky top-14 z-10 -mx-4 mb-6 border-b bg-background/95 backdrop-blur md:hidden"
     >
-      <div ref={barRef} className="flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] md:px-0">
+      <div ref={barRef} className="flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none]">
         {sections.map((section) => {
           const active = section.id === activeId
           return (
@@ -134,11 +168,9 @@ export function SectionTabs({ toolId, containerRef }: { toolId: string; containe
               onClick={() => jumpTo(section.id)}
               aria-current={active ? 'location' : undefined}
               className={cn(
-                'shrink-0 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors pointer-coarse:py-2.5',
+                'shrink-0 rounded-md px-3 py-2.5 text-sm font-medium whitespace-nowrap transition-colors',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-                active
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
               )}
             >
               {section.title}

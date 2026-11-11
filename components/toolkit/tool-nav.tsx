@@ -1,8 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import type { SectionNav } from './section-tabs'
 import { TOOL_GROUPS, TOOLS, type ToolId } from '@/lib/tools'
 
 export function toolHref(id: ToolId) {
@@ -11,7 +12,53 @@ export function toolHref(id: ToolId) {
 
 type GroupId = (typeof TOOL_GROUPS)[number]['id']
 
-export function ToolNav({ active }: { active: ToolId }) {
+function SubSectionList({ nav, toolLabel }: { nav: SectionNav; toolLabel: string }) {
+  const { sections, activeId, jumpTo } = nav
+  const listRef = useRef<HTMLUListElement>(null)
+
+  useEffect(() => {
+    const list = listRef.current
+    const scroller = list?.closest('aside')
+    if (!list || !scroller || !activeId) return
+    const item = list.querySelector<HTMLElement>(`[data-section="${activeId}"]`)
+    if (!item) return
+    const itemTop = item.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop
+    const visibleTop = scroller.scrollTop
+    const visibleBottom = visibleTop + scroller.clientHeight
+    if (itemTop < visibleTop + 40 || itemTop + item.offsetHeight > visibleBottom - 40) {
+      scroller.scrollTo({ top: itemTop - scroller.clientHeight / 2, behavior: 'smooth' })
+    }
+  }, [activeId])
+
+  return (
+    <ul ref={listRef} aria-label={`${toolLabel} sections`} className="ml-8 mt-1 mb-2 flex flex-col border-l border-border">
+      {sections.map((section) => {
+        const current = section.id === activeId
+        return (
+          <li key={section.id}>
+            <button
+              type="button"
+              data-section={section.id}
+              onClick={() => jumpTo(section.id)}
+              aria-current={current ? 'location' : undefined}
+              className={cn(
+                '-ml-px flex w-full border-l-2 py-1.5 pr-2 pl-3 text-left text-[13px] leading-snug transition-colors pointer-coarse:py-2.5',
+                'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+                current
+                  ? 'border-accent font-medium text-foreground'
+                  : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground',
+              )}
+            >
+              <span className="text-pretty">{section.title}</span>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+export function ToolNav({ active, sectionNav }: { active: ToolId; sectionNav?: SectionNav }) {
   const activeGroup = TOOLS.find((t) => t.id === active)?.group
   const [collapsed, setCollapsed] = useState<Set<GroupId>>(() => new Set())
   const [lastActive, setLastActive] = useState(active)
@@ -105,6 +152,9 @@ export function ToolNav({ active }: { active: ToolId }) {
                         <span className="truncate text-xs text-muted-foreground">{t.blurb}</span>
                       </span>
                     </a>
+                    {selected && sectionNav && sectionNav.sections.length > 0 && (
+                      <SubSectionList nav={sectionNav} toolLabel={t.label} />
+                    )}
                   </li>
                 )
               })}
