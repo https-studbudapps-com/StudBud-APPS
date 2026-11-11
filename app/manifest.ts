@@ -11,7 +11,7 @@ export default function manifest(): ManifestWithEdge {
     short_name: 'Elec Kit',
     description:
       'Study kit for electrical students. © STUDBUD Apps.',
-    id: '/',
+    id: '/EKIT',
     start_url: '/',
     scope: '/',
     display: 'standalone',
