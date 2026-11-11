@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Electrical Kit™',
     short_name: 'Elec Kit',
     description:
-      'Study kit for electrical students. © Big Mac Quack Apps.',
+      'Study kit for electrical students. © STUDBUD Apps.',
     id: '/',
     start_url: '/',
     scope: '/',
