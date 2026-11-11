@@ -17,6 +17,7 @@ import { SeriesParallel } from './series-parallel'
 import { AcCircuits } from './ac-circuits'
 import { FormulaSheet } from './formula-sheet'
 import { InstallApp } from './install-app'
+import { SettingsMenu } from './settings-menu'
 import { SymbolsReference } from './symbols-reference'
 import { ResistorSymbol } from './symbols'
 import { ToolNav, toolHref } from './tool-nav'
@@ -83,7 +84,7 @@ export function AppShell() {
 
   return (
     <div className="min-h-dvh bg-background pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
-      <header className="bg-primary pt-[env(safe-area-inset-top)] text-primary-foreground">
+      <header className="brand-bar bg-primary pt-[env(safe-area-inset-top)] text-primary-foreground">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-4 md:px-6">
           <a
             href={toolHref('ohms')}
@@ -115,6 +116,7 @@ export function AppShell() {
             <kbd className="rounded border border-primary-foreground/25 px-1.5 font-mono text-[11px]">{'Ctrl K'}</kbd>
           </button>
           <InstallApp />
+          <SettingsMenu />
         </div>
       </header>
 
