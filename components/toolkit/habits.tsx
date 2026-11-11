@@ -133,7 +133,7 @@ const CATEGORIES: Category[] = [
         why: 'Writing the sheet yourself is studying, and it is ready when exams come.',
       },
       {
-        good: 'Check results from this toolkit against your course notes.',
+        good: 'Check results from this kit against your course notes.',
         bad: 'Copying a tool\u2019s answer without understanding the steps.',
         why: 'Tools are for checking. On exams and job sites, you are the calculator.',
       },

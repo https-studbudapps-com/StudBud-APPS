@@ -2,10 +2,10 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Electrical ToolKit™',
-    short_name: 'Elec ToolKit',
+    name: 'Electrical Kit™',
+    short_name: 'Elec Kit',
     description:
-      'Study toolkit for electrical students. © Big Mac Quack Apps.',
+      'Study kit for electrical students. © Big Mac Quack Apps.',
     id: '/',
     start_url: '/',
     scope: '/',
