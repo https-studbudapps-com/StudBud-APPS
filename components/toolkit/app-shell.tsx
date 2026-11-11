@@ -19,6 +19,7 @@ import { SymbolsReference } from './symbols-reference'
 import { ResistorSymbol } from './symbols'
 import { ToolNav, toolHref } from './tool-nav'
 import { ToolSearch, type ToolSearchHandle } from './tool-search'
+import { SectionTabs } from './section-tabs'
 import { TOOL_GROUPS, TOOLS, getTool, type ToolId } from '@/lib/tools'
 
 const COMPONENTS: Record<Exclude<ToolId, 'textbook'>, () => React.ReactNode> = {
@@ -49,6 +50,7 @@ export function AppShell() {
   const hash = useSyncExternalStore(subscribeToHash, readHash, () => '')
   const tool = getTool(hash)
   const searchRef = useRef<ToolSearchHandle>(null)
+  const toolRef = useRef<HTMLDivElement>(null)
 
   const navigate = useCallback((id: ToolId) => {
     window.location.hash = toolHref(id)
@@ -161,7 +163,12 @@ export function AppShell() {
             </div>
           </div>
 
-          <ActiveTool id={tool.id} onOpenTool={navigate} />
+            <SectionTabs key={tool.id} toolId={tool.id} containerRef={toolRef} />
+
+            <div ref={toolRef}>
+              <ActiveTool id={tool.id} onOpenTool={navigate} />
+            </div>
+
 
           <nav aria-label="Previous and next tool" className="mt-10 grid grid-cols-2 gap-3 border-t pt-6">
             {prev ? <PagerLink tool={prev} direction="prev" /> : <span />}
