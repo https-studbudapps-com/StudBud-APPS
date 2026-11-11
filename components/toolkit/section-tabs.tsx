@@ -155,7 +155,7 @@ export function MobileSectionBar({ nav }: { nav: SectionNav }) {
     <nav
       data-mobile-section-bar
       aria-label="Sections on this page"
-      className="sticky top-14 z-10 -mx-4 mb-6 border-b bg-background/95 backdrop-blur md:hidden"
+      className="sticky top-0 z-10 -mx-4 mb-6 border-b bg-background/95 backdrop-blur md:hidden"
     >
       <div ref={barRef} className="flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none]">
         {sections.map((section) => {

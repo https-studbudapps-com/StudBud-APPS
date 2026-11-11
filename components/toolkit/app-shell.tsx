@@ -1,7 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUp, ChevronsUpDown, Search } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUp, Search } from 'lucide-react'
+import { MobileTabBar } from './mobile-tab-bar'
 import { AutocadElectrical } from './autocad-electrical'
 import { Habits } from './habits'
 import { ElectricalMath } from './electrical-math'
@@ -79,8 +80,8 @@ export function AppShell() {
   const ToolSymbol = tool.symbol
 
   return (
-    <div className="min-h-dvh bg-background">
-      <header className="bg-primary text-primary-foreground">
+    <div className="min-h-dvh bg-background pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+      <header className="bg-primary pt-[env(safe-area-inset-top)] text-primary-foreground">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-4 md:px-6">
           <a
             href={toolHref('ohms')}
@@ -114,27 +115,6 @@ export function AppShell() {
           <InstallApp />
         </div>
       </header>
-
-      <div className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur md:hidden">
-        <button
-          type="button"
-          onClick={() => searchRef.current?.open()}
-          aria-label={`Current tool: ${tool.label}. Change tool`}
-          className="flex w-full items-center gap-3 px-4 py-2.5 text-left"
-        >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-md border bg-card text-primary">
-            <ToolSymbol className="size-6" />
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{group?.label}</span>
-            <span className="truncate text-sm font-semibold">{tool.label}</span>
-          </span>
-          <span className="flex items-center gap-1 rounded-md border bg-card px-2.5 py-1.5 text-xs font-medium">
-            Tools
-            <ChevronsUpDown aria-hidden="true" className="size-3.5" />
-          </span>
-        </button>
-      </div>
 
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:flex-row md:gap-10 md:px-6 md:py-10">
         <aside className="hidden md:sticky md:top-6 md:block md:max-h-[calc(100dvh-3rem)] md:w-64 md:shrink-0 md:self-start md:overflow-y-auto md:pb-6">
@@ -205,6 +185,7 @@ export function AppShell() {
       </footer>
 
       <ToolSearch ref={searchRef} active={tool.id} onSelect={navigate} />
+      <MobileTabBar active={tool.id} onSearch={() => searchRef.current?.open()} />
     </div>
   )
 }
