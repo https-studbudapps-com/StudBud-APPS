@@ -320,7 +320,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-1',
-    title: 'Unit 1 · Atomic Structure',
+    title: 'Atomic Structure',
     description: 'Unit 1: atoms, electrons, conductors and insulators, and AC versus DC.',
     questions: [
       {
@@ -397,7 +397,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-2',
-    title: "Unit 2 · Electrical Quantities & Ohm's Law",
+    title: "Electrical Quantities & Ohm's Law",
     description: "Unit 2: coulombs, amperes, volts, ohms, watts and using Ohm's law.",
     questions: [
       {
@@ -481,7 +481,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-3',
-    title: 'Unit 3 · Static Electricity',
+    title: 'Static Electricity',
     description: 'Unit 3: positive and negative charges, electroscopes, lightning and practical uses of static electricity.',
     questions: [
       {
@@ -558,7 +558,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-6',
-    title: 'Unit 6 · Series Circuits',
+    title: 'Series Circuits',
     description: 'Unit 6: current, resistance, voltage drop and power in series circuits.',
     questions: [
       {
@@ -635,7 +635,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-7',
-    title: 'Unit 7 · Parallel Circuits',
+    title: 'Parallel Circuits',
     description: 'Unit 7: branch voltage, current dividers, total resistance and power in parallel circuits.',
     questions: [
       {
@@ -712,7 +712,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-8',
-    title: 'Unit 8 · Combination Circuits',
+    title: 'Combination Circuits',
     description: 'Unit 8: reducing series-parallel circuits, then using Ohm’s law to find voltage, current and power for each part.',
     questions: [
       {
@@ -789,7 +789,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-9',
-    title: 'Unit 9 · Kirchhoff, Thevenin, Norton & Superposition',
+    title: 'Kirchhoff, Thevenin, Norton & Superposition',
     description: 'Unit 9: Kirchhoff’s voltage and current laws, Thevenin and Norton equivalents, and the superposition theorem.',
     questions: [
       {
@@ -880,7 +880,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-10',
-    title: 'Unit 10 · Measuring Instruments',
+    title: 'Measuring Instruments',
     description: 'Unit 10: analog and digital meters, shunts and multipliers, clamp-on ammeters, ohmmeters, meggers, bridges and oscilloscopes.',
     questions: [
       {
@@ -971,7 +971,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-11',
-    title: 'Unit 11 · Wire Tables & Conductor Sizes',
+    title: 'Wire Tables & Conductor Sizes',
     description: 'Unit 11: ampacity tables, insulation ratings, temperature and raceway correction factors, megger testing, circular mils and voltage drop.',
     questions: [
       {
@@ -1062,7 +1062,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-12',
-    title: 'Unit 12 · Conduction in Liquids & Gases',
+    title: 'Conduction in Liquids & Gases',
     description: 'Unit 12: ions, electrolytes, electrolysis, electroplating, gas ionization, arcs and X-rays.',
     questions: [
       {
@@ -1153,7 +1153,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-13',
-    title: 'Unit 13 · Batteries & Other Sources',
+    title: 'Batteries & Other Sources',
     description: 'Unit 13: cells, primary and secondary batteries, capacity, series and parallel connections, solar cells, thermocouples and piezoelectricity.',
     questions: [
       {
@@ -1265,7 +1265,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-14',
-    title: 'Unit 14 · Magnetic Induction',
+    title: 'Magnetic Induction',
     description: 'Unit 14: induced voltage, Faraday’s and Lenz’s laws, self-inductance, voltage spikes, L/R time constants and the exponential curve.',
     questions: [
       {
@@ -1377,7 +1377,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-21',
-    title: 'Unit 21 · Capacitance in AC Circuits',
+    title: 'Capacitance in AC Circuits',
     description: 'Unit 21: capacitive reactance, calculating capacitance, phase relationships, reactive power, Q and voltage ratings.',
     questions: [
       {
@@ -1468,7 +1468,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-20',
-    title: 'Unit 20 · Capacitors',
+    title: 'Capacitors',
     description: 'Unit 20: construction, dielectric, ratings, series and parallel capacitors and RC time constants.',
     questions: [
       {
@@ -1559,7 +1559,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-22',
-    title: 'Unit 22 · Resistive-Capacitive Series Circuits',
+    title: 'Resistive-Capacitive Series Circuits',
     description: 'Unit 22: impedance, current, voltage drops, true, reactive and apparent power, and power factor in RC series circuits.',
     questions: [
       {
@@ -1650,7 +1650,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-23',
-    title: 'Unit 23 · Resistive-Capacitive Parallel Circuits',
+    title: 'Resistive-Capacitive Parallel Circuits',
     description: 'Unit 23: branch currents, total current, impedance, power and phase angle in RC parallel circuits.',
     questions: [
       {
@@ -1741,7 +1741,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-24',
-    title: 'Unit 24 · Resistive-Inductive-Capacitive Series Circuits',
+    title: 'Resistive-Inductive-Capacitive Series Circuits',
     description: 'Unit 24: RLC series impedance, voltage vectors, power, power factor, resonance and bandwidth.',
     questions: [
       {
@@ -1832,7 +1832,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-25',
-    title: 'Unit 25 · Resistive-Inductive-Capacitive Parallel Circuits',
+    title: 'Resistive-Inductive-Capacitive Parallel Circuits',
     description: 'Unit 25: RLC parallel currents, impedance, power, tank circuits, parallel resonance and power factor correction.',
     questions: [
       {
@@ -1930,7 +1930,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-26',
-    title: 'Unit 26 · Surge, Spike, and Lightning Protection',
+    title: 'Surge, Spike, and Lightning Protection',
     description: 'Unit 26: surges vs spikes, capacitor and inductor filtering, isolation transformers, electrical noise, MOVs, joule ratings and lightning arresters.',
     questions: [
       {
@@ -2053,7 +2053,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-18',
-    title: 'Unit 18 · Resistive-Inductive Series Circuits',
+    title: 'Resistive-Inductive Series Circuits',
     description: 'Unit 18: R-L series impedance, vector voltages, true, reactive and apparent power, power factor and phase angle.',
     questions: [
       {
@@ -2130,7 +2130,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-17',
-    title: 'Unit 17 · Inductance in AC Circuits',
+    title: 'Inductance in AC Circuits',
     description: 'Unit 17: inductance, inductive reactance, inductors in series and parallel, current lag, VARs and Q.',
     questions: [
       {
@@ -2207,7 +2207,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-16',
-    title: 'Unit 16 · Alternating Current',
+    title: 'Alternating Current',
     description: 'Unit 16: sine waves, peak, RMS and average values, frequency, period, resistive AC circuits, skin effect and eddy currents.',
     questions: [
       {
@@ -2315,7 +2315,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-15',
-    title: 'Unit 15 · Basic Trigonometry & Vectors',
+    title: 'Basic Trigonometry & Vectors',
     description: 'Unit 15: phase relationships, right triangles, the Pythagorean theorem, sine, cosine, tangent and vector addition.',
     questions: [
       {
@@ -2427,7 +2427,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-29',
-    title: 'Unit 29 · Three-Phase Transformers',
+    title: 'Three-Phase Transformers',
     description: 'Unit 29: three-phase transformers vs banks, phase-value calculations, delta–wye and wye–delta, open-delta, T and Scott connections, harmonics, installation and testing.',
     questions: [
       {
@@ -2504,7 +2504,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-30',
-    title: 'Unit 30 · DC Generators',
+    title: 'DC Generators',
     description: 'Unit 30: induced voltage, armature and commutator, brushes and neutral plane, armature reaction and interpoles, series, shunt and compound generators, and voltage regulation.',
     questions: [
       {
@@ -2591,7 +2591,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-28',
-    title: 'Unit 28 · Single-Phase Transformers',
+    title: 'Single-Phase Transformers',
     description: 'Unit 28: transformer types, turns ratio, volts per turn, VA rating, inrush and excitation current, cores, polarity, protection and testing.',
     questions: [
       {
@@ -2682,7 +2682,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-27',
-    title: 'Unit 27 · Three-Phase Circuits',
+    title: 'Three-Phase Circuits',
     description: 'Unit 27: three-phase generation, wye and delta connections, line and phase values, three-phase power and power factor correction.',
     questions: [
       {
@@ -2778,7 +2778,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-31',
-    title: 'Unit 31 · DC Motors',
+    title: 'DC Motors',
     description: 'Unit 31: torque and CEMF, series, shunt and compound motors, speed control, reversing, permanent magnet, brushless and disc servo motors.',
     questions: [
       {
@@ -2875,7 +2875,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-32',
-    title: 'Unit 32 · Three-Phase Alternators',
+    title: 'Three-Phase Alternators',
     description: 'Unit 32: revolving-field and revolving-armature alternators, rotors, brushless exciters, cooling, frequency, voltage control and paralleling.',
     questions: [
       {
@@ -2987,7 +2987,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-33',
-    title: 'Unit 33 · Three-Phase Motors',
+    title: 'Three-Phase Motors',
     description: 'Unit 33: rotating magnetic fields, squirrel-cage, wound-rotor and synchronous motors, slip, code letters, dual-voltage connections and selsyns.',
     questions: [
       {
@@ -3089,7 +3089,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-34',
-    title: 'Unit 34 · Single-Phase Motors',
+    title: 'Single-Phase Motors',
     description: 'Unit 34: split-phase, capacitor, shaded-pole, universal, repulsion, synchronous and stepping motors.',
     questions: [
       {
@@ -3205,7 +3205,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-35',
-    title: 'Unit 35 · Motor Installation',
+    title: 'Motor Installation',
     description: 'Unit 35: motor FLC, conductor sizing, termination temperature, overloads, starters and overcurrent protection under the CEC.',
     questions: [
       {
@@ -3282,7 +3282,7 @@ export const COURSES: Course[] = [
   },
   {
     id: 'unit-36',
-    title: 'Unit 36 · Harmonics',
+    title: 'Harmonics',
     description: 'Unit 36: harmonic frequencies, nonlinear loads, harmonic sequence, triplens, detecting harmonics and fixing harmonic problems.',
     questions: [
       {

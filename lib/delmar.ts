@@ -35,7 +35,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'atomic',
-        title: 'Unit 1 · Atomic Structure',
+        title: 'Atomic Structure',
         summary: 'All matter is made of atoms, and every electrical quantity is based on the electron. Free valence electrons explain conductors, insulators, heating and the difference between AC and DC.',
         concepts: [
           'Why it matters: voltage, current and watts are all derived from measuring electrons, so electron flow removes the "mystery" of electricity',
@@ -55,7 +55,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'ohms',
-        title: "Unit 2 · Electrical Quantities & Ohm's Law",
+        title: "Electrical Quantities & Ohm's Law",
         summary: "Voltage is the force that pushes electrons. Current is the quantity of electrons flowing per second. Resistance opposes that flow, and watts measure the power used. Ohm's law ties them together.",
         concepts: [
           'Why it matters: every job uses these measuring terms to work with electric components and control devices',
@@ -74,7 +74,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'static',
-        title: 'Unit 3 · Static Electricity',
+        title: 'Static Electricity',
         summary: 'Static electricity is charge at rest. An object that gains electrons becomes negatively charged, and an object that loses electrons becomes positively charged. Like charges repel and unlike charges attract.',
         concepts: [
           'Why it matters: copy machines, laser printers, electronic air cleaners (precipitators) and electrostatic paint spraying all rely on static charges',
@@ -104,7 +104,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'series',
-        title: 'Unit 6 · Series Circuits',
+        title: 'Series Circuits',
         summary: 'A series circuit has one path for current. Voltage divides across the loads in proportion to their resistance. These rules are the foundation for analysing combination circuits.',
         concepts: [
           'Why it matters: series rules explain how parts of combination circuits relate to each other, and they appear in some street-lighting systems',
@@ -129,7 +129,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'parallel',
-        title: 'Unit 7 · Parallel Circuits',
+        title: 'Parallel Circuits',
         summary: 'A parallel circuit has more than one path for current. Every branch sees the same voltage, the branch currents add, and total resistance is less than the smallest branch.',
         concepts: [
           'Why it matters: more devices are connected in parallel than any other way, including almost every receptacle and lighting outlet in a home',
@@ -156,7 +156,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'combination',
-        title: 'Unit 8 · Combination Circuits',
+        title: 'Combination Circuits',
         summary: 'A combination circuit has some parts in series and some in parallel. Use series rules for the series parts and parallel rules for the parallel parts, then apply Ohm’s law.',
         concepts: [
           'Why it matters: knowing how voltage, current and resistance relate in combination circuits is the basis for troubleshooting real circuits',
@@ -179,7 +179,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'theorems',
-        title: 'Unit 9 · Kirchhoff’s Laws, Thevenin, Norton & Superposition',
+        title: 'Kirchhoff’s Laws, Thevenin, Norton & Superposition',
         summary: 'Some circuits are hard to solve with Ohm’s law alone, especially those with more than one power source. Kirchhoff’s laws and the Thevenin, Norton and superposition theorems turn them into simpler problems.',
         concepts: [
           'Why it matters: circuits with more than one source, or a load that keeps changing, are hard to solve by series-parallel reduction alone',
@@ -206,7 +206,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'meters',
-        title: 'Unit 10 · Measuring Instruments',
+        title: 'Measuring Instruments',
         summary: 'Measuring instruments are the electrician’s eyes. Knowing how each meter is built tells you how to connect it, how to read it and when its reading can be trusted.',
         concepts: [
           'Why it matters: meters let you find problems on the job and measure voltage, current, resistance, power and more',
@@ -235,7 +235,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'wire-tables',
-        title: 'Unit 11 · Wire Tables & Conductor Sizes',
+        title: 'Wire Tables & Conductor Sizes',
         summary: 'A conductor’s table ampacity is only the starting point. The right wire size also depends on insulation temperature rating, ambient temperature, the number of conductors in a raceway, terminal ratings and voltage drop over the run.',
         concepts: [
           'Why it matters: installation and maintenance electricians both have to pick a wire that is safe for the current and long enough runs that still deliver usable voltage',
@@ -266,7 +266,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'liquids-gases',
-        title: 'Unit 12 · Conduction in Liquids & Gases',
+        title: 'Conduction in Liquids & Gases',
         summary: 'Metals conduct by moving free electrons. Liquids and gases conduct by moving ions, which are atoms that have gained or lost electrons. This is how batteries, electroplating, fluorescent lamps, arcs and X-ray tubes work.',
         concepts: [
           'Why it matters: batteries, fluorescent and neon lighting, welding arcs, electroplating and X-ray equipment all depend on conduction through liquids or gases',
@@ -291,7 +291,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'batteries',
-        title: 'Unit 13 · Batteries & Other Sources of Electricity',
+        title: 'Batteries & Other Sources of Electricity',
         summary: 'Generators produce most electricity, but they are not the only source. Cells and batteries turn chemical energy into electrical energy. Solar cells, thermocouples and piezoelectric crystals produce electricity from light, heat and pressure.',
         concepts: [
           'Why it matters: batteries power tools, vehicles, UPS systems, emergency lighting and fire alarm panels. You need to know their voltage, their capacity and whether they can be recharged',
@@ -341,7 +341,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'induction',
-        title: 'Unit 14 · Magnetic Induction',
+        title: 'Magnetic Induction',
         summary: 'A changing magnetic field induces a voltage in a conductor. Generators, alternators, motors and transformers all depend on this. The induced voltage always opposes the change that caused it, so current in an inductor cannot rise or fall instantly. It changes along an exponential curve set by the L/R time constant.',
         concepts: [
           'Why it matters: generators, alternators, motors, transformers, relays and solenoids all work by magnetic induction. Induced voltage spikes can destroy electronic controls if you do not suppress them',
@@ -383,7 +383,7 @@ export const STUDY_PARTS: StudyPart[] = [
     topics: [
       {
         id: 'trig-vectors',
-        title: 'Unit 15 · Basic Trigonometry & Vectors',
+        title: 'Basic Trigonometry & Vectors',
         summary: 'In DC circuits, volts × amps always equals watts. In AC circuits, inductors and capacitors can push voltage and current out of phase. Right triangles, vectors and the Pythagorean theorem show the phase relationship and let you solve AC voltages, currents and power.',
         concepts: [
           'Why it matters: in AC circuits, E × I gives apparent power (VA), not true power (W). Unless voltage and current are in phase, you need trigonometry to find the real values',
@@ -417,7 +417,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'ac-basics',
-        title: 'Unit 16 · Alternating Current',
+        title: 'Alternating Current',
         summary: 'Most of the world’s electric power is AC, and electricians work with it about 99% of the time. This unit covers AC waveforms, the sine wave, peak, RMS and average values, frequency, and the in-phase relationship of voltage and current in a purely resistive circuit. Canada uses 60 Hz.',
         concepts: [
           'Why it matters: AC voltage can be transformed up or down with a transformer and DC cannot. This is the main reason AC is used for generation, transmission and distribution',
@@ -452,7 +452,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'inductance',
-        title: 'Unit 17 · Inductance in AC Circuits',
+        title: 'Inductance in AC Circuits',
         summary: 'Inductance is one of the three main types of AC load. An inductor opposes any change in current, so in a pure inductive circuit the current lags the voltage by 90°. This unit introduces inductive reactance, impedance, inductors in series and parallel, reactive power (VARs) and the quality factor Q of a coil.',
         concepts: [
           'Why it matters: in AC circuits, properties other than resistance limit current. Without inductance you cannot understand impedance, power factor, motors or transformers',
@@ -486,7 +486,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'rl-series',
-        title: 'Unit 18 · Resistive-Inductive Series Circuits',
+        title: 'Resistive-Inductive Series Circuits',
         summary: 'When resistance and inductance are connected in series, the current is the same everywhere but the voltages across R and L are 90° out of phase. Total voltage, impedance and apparent power are found by vector addition. The phase angle between total voltage and current sets the power factor. Motors and transformers act like R-L series loads, and their power factor can be corrected with capacitors.',
         concepts: [
           'Why it matters: AC motors and transformers contain wound coils, so they act like resistance and inductance in series. At no load they look very inductive. As load is added they convert more energy and look more resistive',
@@ -516,7 +516,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'capacitance',
-        title: 'Unit 20 · Capacitors',
+        title: 'Capacitors',
         summary: 'A capacitor is two metal plates separated by an insulator called the dielectric. It stores energy in an electrostatic field. Current flows only while the capacitor is charging or discharging. Capacitance is measured in farads, and the voltage rating must never be exceeded. Capacitors charge and discharge on an exponential curve set by the RC time constant.',
         concepts: [
           'Why it matters: capacitors are one of the major electric devices. They are used for motor starting and running, power-factor correction, filtering, timing circuits and surge protection',
@@ -551,7 +551,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'capacitance-ac',
-        title: 'Unit 21 · Capacitance in AC Circuits',
+        title: 'Capacitance in AC Circuits',
         summary: 'In an AC circuit a capacitor charges and discharges every half-cycle, so current appears to flow through it even though the dielectric is an insulator. Capacitive reactance (X_C) limits the current. X_C goes down as frequency or capacitance goes up. In a pure capacitive circuit, current leads voltage by 90° and the true power is zero.',
         concepts: [
           'Why it matters: capacitors are one of the three major types of AC load (resistive, inductive, capacitive). They are the opposite of inductors in almost every respect',
@@ -586,7 +586,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'rc-series',
-        title: 'Unit 22 · Resistive-Capacitive Series Circuits',
+        title: 'Resistive-Capacitive Series Circuits',
         summary: 'When resistance and capacitance are in series, the same current flows through both. Voltage across the resistor is in phase with that current, and voltage across the capacitor lags it by 90°. They add as vectors, not arithmetically. The circuit current leads the applied voltage by an angle between 0° and 90°, set by the ratio of R to X_C.',
         concepts: [
           'Why it matters: RC series circuits behave almost like RL series circuits, with one key difference. Current leads voltage instead of lagging it. The same right-triangle math applies',
@@ -627,7 +627,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'rc-parallel',
-        title: 'Unit 23 · Resistive-Capacitive Parallel Circuits',
+        title: 'Resistive-Capacitive Parallel Circuits',
         summary: 'When resistance and capacitance are in parallel, the same voltage is across both. Current through the resistor is in phase with that voltage, and current through the capacitor leads it by 90°. The branch currents add as vectors, so total current leads the applied voltage by an angle between 0° and 90°.',
         concepts: [
           'Why it matters: RC parallel circuits behave almost like RL parallel circuits, except that current leads instead of lags. They are a step toward understanding circuits that combine R, L and C',
@@ -667,7 +667,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'rlc-series',
-        title: 'Unit 24 · Resistive-Inductive-Capacitive Series Circuits',
+        title: 'Resistive-Inductive-Capacitive Series Circuits',
         summary: 'In an RLC series circuit the same current flows through R, L and C. The voltage across the inductor leads the current by 90° and the voltage across the capacitor lags it by 90°, so the two reactive voltages are 180° apart and subtract. The net reactance decides whether the circuit acts inductive (lagging) or capacitive (leading). At resonance X_L = X_C, they cancel, and only R limits current.',
         concepts: [
           'Why it matters: RLC series circuits are used in tuned and filter circuits. A series resonant circuit can produce a voltage across L or C much larger than the source voltage',
@@ -710,7 +710,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'rlc-parallel',
-        title: 'Unit 25 · Resistive-Inductive-Capacitive Parallel Circuits',
+        title: 'Resistive-Inductive-Capacitive Parallel Circuits',
         summary: 'In an RLC parallel circuit the same voltage is across R, L and C. Inductive current lags the voltage by 90° and capacitive current leads it by 90°, so I_L and I_C are 180° apart and cancel. The larger reactive current decides whether the circuit is inductive or capacitive. At resonance I_L = I_C, line current is at its minimum and the L-C "tank" circulates current between them. Adding capacitance to an inductive load is how power factor is corrected.',
         concepts: [
           'Why it matters: RLC parallel circuits are used as filters, in induction heating, for power factor correction of motors, and as tank circuits in proximity sensors that detect metal',
@@ -762,7 +762,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'surge-protection',
-        title: 'Unit 26 · Surge, Spike, and Lightning Protection',
+        title: 'Surge, Spike, and Lightning Protection',
         summary: 'Surge and spike protectors are filter circuits that keep sudden overvoltages on the power line away from sensitive electronics. They rely on three facts you already know: a capacitor opposes a change in voltage and has low reactance at high frequency, an inductor opposes a change in current and has high reactance at high frequency, and a metal-oxide varistor (MOV) clamps any voltage above its rating. Lightning arresters and isolation transformers add protection at the service and the equipment.',
         concepts: [
           'Why it matters: surges and spikes can destroy computers, TVs, HVAC control boards, PLCs and variable frequency drives',
@@ -819,7 +819,7 @@ export const STUDY_PARTS: StudyPart[] = [
     topics: [
       {
         id: 'transformers',
-        title: 'Unit 28 · Single-Phase Transformers',
+        title: 'Single-Phase Transformers',
         summary: 'A transformer moves energy from one winding to another by magnetic induction. It has no moving parts and works only on AC. The turns ratio sets the voltage and current change, and VA in is about equal to VA out. Transformers fall into three major types: isolation, autotransformers and current transformers. The nameplate rating, winding markings and inrush current tell you how to connect, protect and test them.',
         concepts: [
           'Why it matters: many AC motors work on the same principles, and every service, panel and control circuit depends on transformers',
@@ -865,7 +865,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'three-phase',
-        title: 'Unit 27 · Three-Phase Circuits',
+        title: 'Three-Phase Circuits',
         summary: 'Most of the power produced in the world is three-phase, and it runs almost all industry in Canada and the United States. Even residential power comes from a three-phase system. Three voltages 120° apart are produced by one alternator. Loads and sources are connected in wye (star) or delta, and each connection relates line and phase values differently. Electricians must be able to calculate those voltages, currents, power and power factor, and correct the power factor.',
         concepts: [
           'Why it matters: three-phase power runs industry, and residential single-phase power is derived from a three-phase system',
@@ -909,7 +909,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'three-phase-xfmr',
-        title: 'Unit 29 · Three-Phase Transformers',
+        title: 'Three-Phase Transformers',
         summary: 'Almost all power generated in Canada is three-phase. Transformers step the voltage up for transmission and back down for use in plants and commercial buildings. Three-phase transformation uses either a single three-phase transformer or a bank of three single-phase units. Primaries and secondaries can be connected in wye or delta. Each winding is calculated with its phase values, and the line values follow the wye or delta rules.',
         concepts: [
           'Why it matters: three-phase transformers are used throughout industry to step voltage up for transmission and down for distribution',
@@ -953,7 +953,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'dc-machines',
-        title: 'Unit 30 · DC Generators',
+        title: 'DC Generators',
         summary: 'A generator turns mechanical energy into electrical energy by moving conductors through a magnetic field. The armature always produces AC, and the commutator rectifies it to DC before it leaves the machine. How the fields are connected sets the voltage regulation.',
         concepts: [
           'Why it matters: DC machines are still used for variable speed and torque, and DC generator theory is the foundation for alternators',
@@ -992,7 +992,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'dc-motors',
-        title: 'Unit 31 · DC Motors',
+        title: 'DC Motors',
         summary: 'A DC motor is a DC generator run in reverse. Current through the armature conductors in a magnetic field produces torque. The way the field is connected to the armature (series, shunt or compound) sets the speed and torque characteristics.',
         concepts: [
           'Why it matters: DC motors give variable speed and high torque at low speed. They start vehicles, run power seats, windows and blowers, and brushless DC motors run many HVAC air handlers',
@@ -1031,7 +1031,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'three-phase-alternators',
-        title: 'Unit 32 · Three-Phase Alternators',
+        title: 'Three-Phase Alternators',
         summary: 'Alternators produce most of the electric power in the world. Small single-phase units power portable generators, but most alternators are three-phase. Output frequency is set by speed and number of poles, and output voltage is controlled by the DC field excitation. Alternators can be paralleled to supply more power when needed.',
         concepts: [
           'Why it matters: utility generating stations, standby generators and portable worksite generators are all alternators. Understanding them explains frequency, voltage control and how generators are safely paralleled',
@@ -1064,7 +1064,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'three-phase-motors',
-        title: 'Unit 33 · Three-Phase Motors',
+        title: 'Three-Phase Motors',
         summary: 'Three-phase motors are the backbone of industry, from fractional horsepower to several thousand horsepower. The three basic types are the squirrel-cage induction motor, the wound-rotor induction motor and the synchronous motor. All of them run on a rotating magnetic field set up in the stator.',
         concepts: [
           'Why it matters: you will connect, protect and troubleshoot three-phase motors on almost every industrial and commercial job. You need to know the types, how the leads are numbered, and how to connect them for the supply voltage',
@@ -1107,7 +1107,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'single-phase-motors',
-        title: 'Unit 34 · Single-Phase Motors',
+        title: 'Single-Phase Motors',
         summary: 'Single-phase motors run most residential loads and the fractional-horsepower loads in commercial and industrial buildings. There are many types, and they do not all work the same way. Some use a rotating magnetic field and others do not. Some are built to run at more than one speed.',
         concepts: [
           'Why it matters: you will meet single-phase motors in furnaces, fans, pumps, compressors, appliances and power tools. You need to know how each type starts and runs to pick the right motor and troubleshoot it',
@@ -1143,7 +1143,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'ac-motors',
-        title: 'Unit 35 · Motor Installation',
+        title: 'Motor Installation',
         summary: 'Electricians in industry often install electric motors. In Canada, motors are installed to the Canadian Electrical Code (CEC), Section 28. Each motor installation needs four things sized: the supply conductors, the fuse or breaker, the overloads and the motor starter.',
         concepts: [
           'Why it matters: an undersized conductor overheats, an oversized overload will not protect the motor, and an undersized fuse or breaker trips every time the motor starts. Each part must be sized to the correct rule',
@@ -1178,7 +1178,7 @@ export const STUDY_PARTS: StudyPart[] = [
       },
       {
         id: 'harmonics',
-        title: 'Unit 36 · Harmonics',
+        title: 'Harmonics',
         summary: 'Electronic loads switch on and off many times each cycle. These pulses distort the normal 60 Hz sine wave. Harmonics are the extra frequencies, at whole-number multiples of 60 Hz, that make up the distorted wave.',
         concepts: [
           'Why it matters: harmonics overheat neutrals, transformers and motors, trip breakers for no clear reason and make averaging meters read wrong. They are common anywhere there are computers, LED drivers or VFDs',

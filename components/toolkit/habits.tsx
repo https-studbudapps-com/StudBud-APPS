@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { AlertTriangle, Check, X } from 'lucide-react'
+import { Check, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Panel } from './primitives'
 
@@ -168,21 +168,6 @@ export function Habits() {
 
   return (
     <div className="flex flex-col gap-6">
-      <aside
-        role="note"
-        aria-label="Academic integrity warning"
-        className="flex items-start gap-3 rounded-lg border-2 border-destructive bg-destructive/10 p-4"
-      >
-        <AlertTriangle className="mt-0.5 size-6 shrink-0 text-destructive" aria-hidden="true" />
-        <div className="flex flex-col gap-1">
-          <p className="font-semibold text-foreground text-pretty">
-            Do not rely on AI or even this app.
-          </p>
-          <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-            You are only cheating yourself and will not pass when it comes time to write your tests and labs.
-          </p>
-        </div>
-      </aside>
       <div role="tablist" aria-label="Habit categories" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
         {CATEGORIES.map((c) => {
           const selected = c.id === active
