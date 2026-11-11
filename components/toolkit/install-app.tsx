@@ -13,7 +13,16 @@ export function InstallApp() {
 
   useEffect(() => {
     if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {})
+      navigator.serviceWorker
+        .register('/sw.js')
+        .then(() => navigator.serviceWorker.ready)
+        .then((registration) => {
+          const urls = performance.getEntriesByType('resource').map((entry) => entry.name)
+          registration.active?.postMessage({ type: 'CACHE_URLS', urls })
+        })
+        .catch(() => {})
+      // Asks Safari not to clear the offline copy after a stretch without use.
+      navigator.storage?.persist?.().catch(() => {})
     }
 
     const onPrompt = (e: Event) => {
