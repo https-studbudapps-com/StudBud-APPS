@@ -97,11 +97,8 @@ export function AppShell() {
             </p>
             <span className="text-xs text-primary-foreground/80">
             {`© ${new Date().getFullYear()} Brad MacINTYRE. All rights reserved.`}
-          </span>
-            <small className="mt-1 text-[11px] leading-snug text-primary-foreground/60">
-              For electrical understanding only. Always reference your course professors.
-            </small>
-          </div>
+  </span>
+  </div>
           <button
             type="button"
             onClick={() => searchRef.current?.open()}
