@@ -16,7 +16,7 @@ export default function manifest(): ManifestWithEdge {
     description:
       'Study kit for electrical students. © STUDBUD Apps.',
     id: APP_ID,
-    start_url: '/',
+    start_url: '/app',
     scope: '/',
     display: 'standalone',
     display_override: ['standalone', 'minimal-ui'],

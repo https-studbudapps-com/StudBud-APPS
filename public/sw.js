@@ -1,5 +1,5 @@
-const CACHE = 'elec-kit-v4'
-const PAGES = ['/', '/privacy', '/terms', '/support']
+const CACHE = 'elec-kit-v5'
+const PAGES = ['/app', '/', '/privacy', '/terms', '/support']
 const PRECACHE = [...PAGES, '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/app-icon.png', '/apple-icon.png']
 const STATIC_ASSET = /^\/_next\/static\/|\.(png|svg|jpg|jpeg|webp|ico|woff2?|css|js)$/
 
@@ -93,7 +93,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response
         })
-        .catch(async () => (await caches.match(url.pathname)) || (await caches.match('/'))),
+        .catch(async () => (await caches.match(url.pathname)) || (await caches.match('/app'))),
     )
     return
   }
