@@ -43,6 +43,7 @@ export const TOOLS = [
   { id: 'ac', label: 'AC & Power', blurb: 'Reactance, time constant, 3-phase', group: 'calculators', symbol: AcSourceSymbol, keywords: 'reactance impedance power factor three phase tau' },
   { id: 'residential', label: 'Residential Wiring', blurb: 'Service load, box fill, voltage drop', group: 'calculators', symbol: ReceptacleSymbol, keywords: 'house box fill service load voltage drop receptacle' },
   { id: 'cec', label: 'CEC Reference', blurb: 'Canadian Electrical Code', group: 'reference', symbol: BreakerSymbol, keywords: 'code rules sections tables canada' },
+  { id: 'nec', label: 'NEC Reference', blurb: 'US National Electrical Code', group: 'reference', symbol: FuseSymbol, keywords: 'nec nfpa 70 code articles tables united states usa america' },
   { id: 'formulas', label: 'Formula Sheet', blurb: 'Searchable reference', group: 'reference', symbol: InductorSymbol, keywords: 'equations formulas' },
   { id: 'symbols', label: 'Schematic Symbols', blurb: 'Read and draw circuit diagrams', group: 'reference', symbol: DiodeSymbol, keywords: 'symbol schematic diagram drawing legend ansi iec' },
   { id: 'autocad', label: 'AutoCAD Electrical 2027', blurb: 'Quick guide, title block, shortcuts', group: 'reference', symbol: SwitchSymbol, keywords: 'cad drawing title block shortcuts ladder' },

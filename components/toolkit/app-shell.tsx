@@ -11,6 +11,7 @@ import { StudyQuestions } from './study-questions'
 import { TextbookGuide } from './textbook-guide'
 import { ResidentialWiring } from './residential-wiring'
 import { CecReference } from './cec-reference'
+import { NecReference } from './nec-reference'
 import { OhmsLaw } from './ohms-law'
 import { ResistorCode } from './resistor-code'
 import { SeriesParallel } from './series-parallel'
@@ -33,6 +34,7 @@ const COMPONENTS: Record<Exclude<ToolId, 'textbook'>, () => React.ReactNode> = {
   ac: AcCircuits,
   residential: ResidentialWiring,
   cec: CecReference,
+  nec: NecReference,
   formulas: FormulaSheet,
   symbols: SymbolsReference,
   autocad: AutocadElectrical,
