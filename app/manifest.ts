@@ -1,7 +1,32 @@
 import type { MetadataRoute } from 'next'
+import { getAndroidPackageName } from '@/lib/store-links'
 
-type ManifestWithEdge = MetadataRoute.Manifest & {
+type RelatedApplication = { platform: string; url: string; id?: string }
+
+type ManifestWithEdge = Omit<MetadataRoute.Manifest, 'related_applications'> & {
   edge_side_panel?: { preferred_width?: number }
+  related_applications: RelatedApplication[]
+}
+
+function relatedApplications(): RelatedApplication[] {
+  const apps: RelatedApplication[] = []
+
+  const androidPackage = getAndroidPackageName()
+  if (androidPackage) {
+    apps.push({
+      platform: 'play',
+      url: `https://play.google.com/store/apps/details?id=${encodeURIComponent(androidPackage)}`,
+      id: androidPackage,
+    })
+  }
+
+  const microsoftUrl = process.env.MICROSOFT_STORE_URL?.trim()
+  if (microsoftUrl && /^https:\/\//.test(microsoftUrl)) {
+    const productId = microsoftUrl.match(/\/detail\/(?:[^/]+\/)?([a-z0-9]{12})(?:[/?#]|$)/i)?.[1]
+    apps.push({ platform: 'windows', url: microsoftUrl, ...(productId ? { id: productId } : {}) })
+  }
+
+  return apps
 }
 
 // Permanent app identity. Browsers, Google Play (TWA) and the Microsoft Store
@@ -21,6 +46,7 @@ export default function manifest(): ManifestWithEdge {
     display: 'standalone',
     display_override: ['standalone', 'minimal-ui'],
     prefer_related_applications: false,
+    related_applications: relatedApplications(),
     dir: 'ltr',
     orientation: 'any',
     categories: ['education', 'utilities', 'productivity'],
