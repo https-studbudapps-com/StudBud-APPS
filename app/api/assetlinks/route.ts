@@ -1,10 +1,12 @@
 // Served at /.well-known/assetlinks.json (see next.config.mjs rewrites).
 // Google Play's Trusted Web Activity checks this file to prove the Android app and
 // this website belong to the same owner, which hides the browser address bar.
+import { getAndroidPackageName } from '@/lib/store-links'
+
 export const dynamic = 'force-dynamic'
 
 export function GET() {
-  const packageName = process.env.ANDROID_PACKAGE_NAME?.trim()
+  const packageName = getAndroidPackageName()
   const fingerprints = (process.env.ANDROID_SHA256_CERT_FINGERPRINTS ?? '')
     .split(',')
     .map((value) => value.trim().toUpperCase())

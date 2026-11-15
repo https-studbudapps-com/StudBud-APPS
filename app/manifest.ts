@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { getAndroidPackageName } from '@/lib/store-links'
 
 type RelatedApplication = { platform: string; url: string; id?: string }
 
@@ -10,7 +11,7 @@ type ManifestWithEdge = Omit<MetadataRoute.Manifest, 'related_applications'> & {
 function relatedApplications(): RelatedApplication[] {
   const apps: RelatedApplication[] = []
 
-  const androidPackage = process.env.ANDROID_PACKAGE_NAME?.trim()
+  const androidPackage = getAndroidPackageName()
   if (androidPackage) {
     apps.push({
       platform: 'play',

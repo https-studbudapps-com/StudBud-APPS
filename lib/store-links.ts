@@ -11,10 +11,19 @@ const clean = (value?: string) => {
   return trimmed && /^https:\/\//.test(trimmed) ? trimmed : undefined
 }
 
+const ANDROID_PACKAGE_PATTERN = /^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/
+
+// Returns the Play package ID only when it has a valid Android format, so a
+// mistyped value (or a pasted secret) is never published in public files.
+export function getAndroidPackageName(): string | undefined {
+  const value = process.env.ANDROID_PACKAGE_NAME?.trim()
+  return value && ANDROID_PACKAGE_PATTERN.test(value) ? value : undefined
+}
+
 // Each badge becomes a live download link as soon as its listing URL is set in the
 // project's environment variables. Until then it shows as "Coming soon".
 export function getStoreLinks(): StoreLink[] {
-  const androidPackage = process.env.ANDROID_PACKAGE_NAME?.trim()
+  const androidPackage = getAndroidPackageName()
   const playFromPackage = androidPackage
     ? `https://play.google.com/store/apps/details?id=${encodeURIComponent(androidPackage)}`
     : undefined
