@@ -67,7 +67,8 @@ export function useSectionNav(toolId: string, containerRef: RefObject<HTMLElemen
     const container = containerRef.current
     if (!container) return
     let frame = 0
-    let signature = ''
+    // null (not '') so an empty scan on a new tool still clears the previous tool's sections.
+    let signature: string | null = null
 
     const scan = () => {
       cancelAnimationFrame(frame)
