@@ -33,6 +33,21 @@ function relatedApplications(): RelatedApplication[] {
 // key existing installs to this value; changing it orphans every installed copy.
 const APP_ID = '/EKIT' as const
 
+const PHONE_SCREENSHOTS = [
+  ['ohms', "Ohm's Law solver on a phone"],
+  ['math', 'Scientific calculator on a phone'],
+  ['resistor', 'Resistor colour code decoder on a phone'],
+  ['symbols', 'Schematic symbol reference on a phone'],
+  ['questions', 'Practice quiz on a phone'],
+  ['safety', 'Electrical safety key points on a phone'],
+] as const
+
+const TABLET_SCREENSHOTS = [
+  ['residential', 'Residential service load calculator on a tablet'],
+  ['symbols', 'Schematic symbols with sidebar on a tablet'],
+  ['questions', 'Study questions on a tablet'],
+] as const
+
 export default function manifest(): ManifestWithEdge {
   return {
     edge_side_panel: { preferred_width: 400 },
@@ -95,6 +110,20 @@ export default function manifest(): ManifestWithEdge {
         form_factor: 'wide',
         label: 'Settings for appearance and header colour',
       },
+      ...PHONE_SCREENSHOTS.map(([name, label]) => ({
+        src: `/screenshots/phone/${name}.png`,
+        sizes: '1080x1920',
+        type: 'image/png',
+        form_factor: 'narrow' as const,
+        label,
+      })),
+      ...TABLET_SCREENSHOTS.map(([name, label]) => ({
+        src: `/screenshots/tablet/${name}.png`,
+        sizes: '1920x1200',
+        type: 'image/png',
+        form_factor: 'wide' as const,
+        label,
+      })),
     ],
   }
 }
