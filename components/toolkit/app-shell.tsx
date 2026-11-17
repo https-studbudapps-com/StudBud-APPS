@@ -20,7 +20,6 @@ import { FormulaSheet } from './formula-sheet'
 import { InstallApp } from './install-app'
 import { SettingsMenu } from './settings-menu'
 import { SymbolsReference } from './symbols-reference'
-import { OhmBoltLogo } from './brand-logo'
 import { ToolNav, toolHref } from './tool-nav'
 import { ToolSearch, type ToolSearchHandle } from './tool-search'
 import { MobileSectionBar, useSectionNav } from './section-tabs'
@@ -92,9 +91,14 @@ export function AppShell() {
             href={toolHref('ohms')}
             className="group flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
           >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground shadow-sm ring-1 ring-inset ring-accent-foreground/10 transition-transform group-hover:-rotate-6 md:size-11">
-              <OhmBoltLogo className="size-7 md:size-8" />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static brand SVG */}
+            <img
+              src="/icon.svg"
+              alt=""
+              width={44}
+              height={44}
+              className="size-10 shrink-0 rounded-xl shadow-sm transition-transform group-hover:-rotate-6 md:size-11"
+            />
             <span className="flex min-w-0 flex-col">
               <span className="truncate text-lg font-semibold leading-tight tracking-tight">
                 Electrical Kit
