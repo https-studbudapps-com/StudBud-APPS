@@ -2,9 +2,8 @@ import type { Metadata } from 'next'
 import { HomeFeatures } from '@/components/home/home-features'
 import { HomeFooter, HomeHeader } from '@/components/home/home-chrome'
 import { HomeGallery } from '@/components/home/home-gallery'
+import { HomeGetIt } from '@/components/home/home-get-it'
 import { HomeHero } from '@/components/home/home-hero'
-import { StoreBadges } from '@/components/home/store-badges'
-import { APP_INFO } from '@/lib/app-info'
 import { getStoreLinks } from '@/lib/store-links'
 
 export const metadata: Metadata = {
@@ -28,15 +27,7 @@ export default function HomePage() {
         <HomeHero links={links} />
         <HomeFeatures />
         <HomeGallery />
-        <section aria-labelledby="get-it" className="border-t border-border">
-          <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-16 md:px-8 md:py-24">
-            <h2 id="get-it" className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-              Get Electrical Kit
-            </h2>
-            <p className="max-w-xl text-pretty leading-relaxed text-muted-foreground">{APP_INFO.pricing}</p>
-            <StoreBadges links={links} />
-          </div>
-        </section>
+        <HomeGetIt links={links} />
       </main>
       <HomeFooter />
     </>
