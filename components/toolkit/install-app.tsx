@@ -19,6 +19,12 @@ export function InstallApp() {
         .then((registration) => {
           const urls = performance.getEntriesByType('resource').map((entry) => entry.name)
           registration.active?.postMessage({ type: 'CACHE_URLS', urls })
+          const syncable = registration as ServiceWorkerRegistration & {
+            periodicSync?: { register: (tag: string, options: { minInterval: number }) => Promise<void> }
+            sync?: { register: (tag: string) => Promise<void> }
+          }
+          syncable.periodicSync?.register('refresh-content', { minInterval: 24 * 60 * 60 * 1000 }).catch(() => {})
+          syncable.sync?.register('refresh-content').catch(() => {})
         })
         .catch(() => {})
       // Asks Safari not to clear the offline copy after a stretch without use.
