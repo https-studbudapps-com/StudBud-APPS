@@ -11,6 +11,14 @@ const clean = (value?: string) => {
   return trimmed && /^https:\/\//.test(trimmed) ? trimmed : undefined
 }
 
+const DEFAULT_MICROSOFT_STORE_URL = 'https://apps.microsoft.com/detail/9PC8HDVQL5QB'
+
+// The public listing URL is the fallback so a blank or mistyped env value never
+// hides the Windows download.
+export function getMicrosoftStoreUrl(): string {
+  return clean(process.env.MICROSOFT_STORE_URL) ?? DEFAULT_MICROSOFT_STORE_URL
+}
+
 const ANDROID_PACKAGE_PATTERN = /^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/
 
 // Returns the Play package ID only when it has a valid Android format, so a
@@ -47,7 +55,7 @@ export function getStoreLinks(): StoreLink[] {
       id: 'microsoft-store',
       store: 'Microsoft Store',
       devices: 'Windows 11 and Windows 10 PCs',
-      href: clean(process.env.MICROSOFT_STORE_URL),
+      href: getMicrosoftStoreUrl(),
       badge: { src: '/badges/microsoft-store.svg', width: 161, height: 44, alt: 'Get it from Microsoft' },
     },
   ]
