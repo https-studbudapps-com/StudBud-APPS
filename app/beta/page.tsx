@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { LegalPage, type LegalSection } from '@/components/legal-page'
 import { APP_INFO } from '@/lib/app-info'
-import { getAndroidPackageName } from '@/lib/store-links'
+import { getAndroidPackageName, getMicrosoftStoreUrl } from '@/lib/store-links'
 
 export const metadata: Metadata = {
   title: `Join the beta · ${APP_INFO.name}`,
@@ -33,7 +33,7 @@ function getBetaChannels(): BetaChannel[] {
       id: 'windows',
       store: 'Microsoft Store',
       devices: 'Windows 11 and Windows 10 PCs',
-      href: httpsOnly(process.env.MICROSOFT_STORE_URL),
+      href: getMicrosoftStoreUrl(),
       action: 'Get the Windows build',
     },
     {

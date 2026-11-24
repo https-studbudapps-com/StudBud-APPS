@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getAndroidPackageName } from '@/lib/store-links'
+import { getAndroidPackageName, getMicrosoftStoreUrl } from '@/lib/store-links'
 
 type RelatedApplication = { platform: string; url: string; id?: string }
 
@@ -20,11 +20,9 @@ function relatedApplications(): RelatedApplication[] {
     })
   }
 
-  const microsoftUrl = process.env.MICROSOFT_STORE_URL?.trim()
-  if (microsoftUrl && /^https:\/\//.test(microsoftUrl)) {
-    const productId = microsoftUrl.match(/\/detail\/(?:[^/]+\/)?([a-z0-9]{12})(?:[/?#]|$)/i)?.[1]
-    apps.push({ platform: 'windows', url: microsoftUrl, ...(productId ? { id: productId } : {}) })
-  }
+  const microsoftUrl = getMicrosoftStoreUrl()
+  const productId = microsoftUrl.match(/\/detail\/(?:[^/]+\/)?([a-z0-9]{12})(?:[/?#]|$)/i)?.[1]
+  apps.push({ platform: 'windows', url: microsoftUrl, ...(productId ? { id: productId } : {}) })
 
   return apps
 }
