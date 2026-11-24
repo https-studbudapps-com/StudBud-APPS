@@ -6,6 +6,46 @@ type RelatedApplication = { platform: string; url: string; id?: string }
 type ManifestWithEdge = Omit<MetadataRoute.Manifest, 'related_applications'> & {
   edge_side_panel?: { preferred_width?: number }
   related_applications: RelatedApplication[]
+  widgets?: WindowsWidget[]
+}
+
+type WindowsWidget = {
+  name: string
+  short_name?: string
+  description: string
+  tag: string
+  template?: string
+  ms_ac_template: string
+  data?: string
+  type?: string
+  auth?: boolean
+  update?: number
+  multiple?: boolean
+  icons?: { src: string; sizes: string; type?: string }[]
+  screenshots: { src: string; sizes: string; type?: string; label?: string }[]
+}
+
+// Windows 11 widget board card (Win+W). Its tag must match the one the service worker updates.
+const QUICK_TOOLS_WIDGET: WindowsWidget = {
+  name: 'Electrical Kit™ quick tools',
+  short_name: 'Elec Kit',
+  description: 'Jump straight into Ohm’s Law, residential wiring, the formula sheet or study questions.',
+  tag: 'quick-tools',
+  ms_ac_template: '/widgets/quick-tools.json',
+  data: '/widgets/quick-tools-data.json',
+  type: 'application/json',
+  auth: false,
+  update: 86400,
+  multiple: false,
+  icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }],
+  screenshots: [
+    {
+      src: '/screenshots/ohms-law.jpg',
+      sizes: '1280x991',
+      type: 'image/jpeg',
+      label: 'Electrical Kit™ quick tools widget',
+    },
+  ],
 }
 
 function relatedApplications(): RelatedApplication[] {
@@ -60,6 +100,7 @@ export default function manifest(): ManifestWithEdge {
     display_override: ['standalone', 'minimal-ui'],
     prefer_related_applications: false,
     related_applications: relatedApplications(),
+    widgets: [QUICK_TOOLS_WIDGET],
     dir: 'ltr',
     orientation: 'any',
     categories: ['education', 'utilities', 'productivity'],
