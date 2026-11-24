@@ -2,9 +2,6 @@ import type { Metadata } from 'next'
 import { LegalPage, type LegalSection } from '@/components/legal-page'
 import { APP_INFO } from '@/lib/app-info'
 import { getAndroidPackageName } from '@/lib/store-links'
-import { hasBetaAccess, isBetaLoginConfigured } from '@/lib/beta-auth'
-import { BetaLoginForm } from '@/components/beta/beta-login-form'
-import { betaLogout } from './actions'
 
 export const metadata: Metadata = {
   title: `Join the beta · ${APP_INFO.name}`,
@@ -77,45 +74,7 @@ const sections: LegalSection[] = [
   },
 ]
 
-const requestAccess = `mailto:${APP_INFO.supportEmail}?subject=${encodeURIComponent(`${APP_INFO.name} beta access request`)}&body=${encodeURIComponent('Hi, I would like to test the app.\n\nDevice (Android / Windows / iPhone):\nGoogle or Microsoft account email for the tester list:\n')}`
-
-function BetaSignIn() {
-  return (
-    <LegalPage
-      title="Tester sign in"
-      intro={`Beta builds of ${APP_INFO.name} are only available to approved testers. Sign in with the username and password you were given.`}
-      sections={[]}
-    >
-      <section aria-labelledby="sign-in" className="flex flex-col gap-4 rounded-lg border bg-card p-5 text-card-foreground">
-        <h2 id="sign-in" className="text-lg font-semibold">
-          Sign in to download
-        </h2>
-        {isBetaLoginConfigured() ? (
-          <BetaLoginForm />
-        ) : (
-          <p className="leading-relaxed text-muted-foreground">Tester sign in is not open yet.</p>
-        )}
-      </section>
-
-      <section aria-labelledby="request" className="flex flex-col gap-3 rounded-lg border bg-card p-5 text-card-foreground">
-        <h2 id="request" className="text-lg font-semibold">
-          Want to be a tester?
-        </h2>
-        <p className="leading-relaxed">
-          {'Email '}
-          <a href={requestAccess} className={link}>
-            {APP_INFO.supportEmail}
-          </a>
-          {' with your device and the account email to add to the tester list. We will reply with your login.'}
-        </p>
-      </section>
-    </LegalPage>
-  )
-}
-
-export default async function BetaPage() {
-  if (!(await hasBetaAccess())) return <BetaSignIn />
-
+export default function BetaPage() {
   const channels = getBetaChannels()
 
   return (
@@ -167,12 +126,6 @@ export default async function BetaPage() {
           {' with your device, the tool you were using and what happened. Screenshots help.'}
         </p>
       </section>
-
-      <form action={betaLogout}>
-        <button type="submit" className="text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground">
-          Sign out
-        </button>
-      </form>
     </LegalPage>
   )
 }

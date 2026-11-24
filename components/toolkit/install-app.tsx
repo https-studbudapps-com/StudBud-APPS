@@ -8,8 +8,6 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
 }
 
-const ALLOW_WEB_INSTALL = false
-
 export function InstallApp() {
   const [promptEvent, setPromptEvent] = useState<InstallPromptEvent | null>(null)
 
@@ -40,10 +38,7 @@ export function InstallApp() {
     }
   }, [])
 
-  // Direct installs from the website are disabled; the app is distributed through
-  // the stores and the tester-only /beta page. The prompt is still captured above
-  // so browsers don't show their own install banner.
-  if (!promptEvent || !ALLOW_WEB_INSTALL) return null
+  if (!promptEvent) return null
 
   const install = async () => {
     await promptEvent.prompt()
