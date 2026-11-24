@@ -1,6 +1,7 @@
-const CACHE = 'elec-kit-v5'
+const CACHE = 'elec-kit-v6'
 const PAGES = ['/app', '/', '/privacy', '/terms', '/support']
-const PRECACHE = [...PAGES, '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/app-icon.png', '/apple-icon.png']
+const WIDGET_FILES = ['/widgets/quick-tools.json', '/widgets/quick-tools-data.json']
+const PRECACHE = [...PAGES, ...WIDGET_FILES, '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/app-icon.png', '/apple-icon.png']
 const STATIC_ASSET = /^\/_next\/static\/|\.(png|svg|jpg|jpeg|webp|ico|woff2?|css|js)$/
 
 const isCacheableAsset = (url) => url.origin === self.location.origin && STATIC_ASSET.test(url.pathname)
@@ -56,6 +57,51 @@ self.addEventListener('activate', (event) => {
       .keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
+  )
+})
+
+// Windows 11 widget board. These events only fire in the installed Store app.
+const WIDGET_TOOLS = new Set(['ohms', 'residential', 'formulas', 'questions'])
+
+async function widgetFile(href) {
+  try {
+    const response = await fetch(href, { cache: 'no-cache' })
+    if (response.ok) return await response.text()
+  } catch {}
+  const cached = await caches.match(href)
+  return cached ? cached.text() : null
+}
+
+async function renderWidget(widget) {
+  if (!self.widgets || !widget?.definition) return
+  const { tag, msAcTemplate, data } = widget.definition
+  const [template, payload] = await Promise.all([widgetFile(msAcTemplate), widgetFile(data)])
+  if (template && payload) await self.widgets.updateByTag(tag, { template, data: payload })
+}
+
+async function openApp(hash) {
+  const target = new URL(`/app${hash}`, self.location.origin).href
+  const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+  const existing = windows.find((client) => new URL(client.url).pathname === '/app')
+  if (existing) {
+    const focused = await existing.focus()
+    return focused.navigate ? focused.navigate(target) : focused
+  }
+  return self.clients.openWindow(target)
+}
+
+self.addEventListener('widgetinstall', (event) => event.waitUntil(renderWidget(event.widget)))
+self.addEventListener('widgetresume', (event) => event.waitUntil(renderWidget(event.widget)))
+
+self.addEventListener('widgetclick', (event) => {
+  const tool = typeof event.action === 'string' ? event.action.replace(/^open-/, '') : ''
+  event.waitUntil(openApp(WIDGET_TOOLS.has(tool) ? `#${tool}` : ''))
+})
+
+self.addEventListener('periodicsync', (event) => {
+  if (!self.widgets) return
+  event.waitUntil(
+    self.widgets.getByTag(event.tag).then((widget) => (widget ? renderWidget(widget) : undefined)),
   )
 })
 
