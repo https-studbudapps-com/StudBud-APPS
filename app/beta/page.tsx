@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Lock } from 'lucide-react'
 import { LegalPage, type LegalSection } from '@/components/legal-page'
 import { APP_INFO } from '@/lib/app-info'
 import { getAndroidPackageName } from '@/lib/store-links'
@@ -79,14 +80,57 @@ const sections: LegalSection[] = [
 
 const requestAccess = `mailto:${APP_INFO.supportEmail}?subject=${encodeURIComponent(`${APP_INFO.name} beta access request`)}&body=${encodeURIComponent('Hi, I would like to test the app.\n\nDevice (Android / Windows / iPhone):\nGoogle or Microsoft account email for the tester list:\n')}`
 
+const primaryButton =
+  'inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+
+function LockedChannels() {
+  const channels = getBetaChannels()
+  return (
+    <section aria-labelledby="downloads" className="flex flex-col gap-3">
+      <h2 id="downloads" className="text-lg font-semibold">
+        Tester downloads
+      </h2>
+      <p className="leading-relaxed text-muted-foreground">
+        {'A tester login is required to install. Email '}
+        <a href={requestAccess} className={link}>
+          {APP_INFO.supportEmail}
+        </a>
+        {' to request your username and password, then sign in below.'}
+      </p>
+      <ul className="flex flex-col gap-3">
+        {channels.map((channel) => (
+          <li
+            key={channel.id}
+            className="flex flex-col gap-3 rounded-lg border bg-card p-5 text-card-foreground sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="flex flex-col gap-1">
+              <p className="font-semibold">{channel.store}</p>
+              <p className="text-sm text-muted-foreground">{channel.devices}</p>
+            </div>
+            <div className="flex flex-col gap-1 sm:items-end">
+              <a href="#sign-in" className={primaryButton}>
+                <Lock aria-hidden="true" className="size-4" />
+                <span className="ml-2">{channel.action}</span>
+              </a>
+              <span className="text-xs text-muted-foreground">Login required</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function BetaSignIn() {
   return (
     <LegalPage
-      title="Tester sign in"
-      intro={`Beta builds of ${APP_INFO.name} are only available to approved testers. Sign in with the username and password you were given.`}
+      title="Join the beta"
+      intro={`Beta builds of ${APP_INFO.name} are only available to approved testers. Email support for your login credentials, then sign in to unlock the install links.`}
       sections={[]}
     >
-      <section aria-labelledby="sign-in" className="flex flex-col gap-4 rounded-lg border bg-card p-5 text-card-foreground">
+      <LockedChannels />
+
+      <section aria-labelledby="sign-in" className="flex scroll-mt-6 flex-col gap-4 rounded-lg border bg-card p-5 text-card-foreground">
         <h2 id="sign-in" className="text-lg font-semibold">
           Sign in to download
         </h2>
