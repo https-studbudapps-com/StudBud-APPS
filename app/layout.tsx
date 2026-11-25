@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site'
 import { THEME_BOOT_SCRIPT } from '@/lib/theme-script'
 import './globals.css'
 
@@ -9,9 +10,25 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Electrical Kit™ by STUDBUD Apps',
-  description:
-    "Study kit for electrical students: Ohm's law solver, resistor colour codes, series/parallel, AC, three-phase power and a formula sheet.",
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  category: 'education',
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    title: `${SITE_NAME}: ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+    locale: 'en_CA',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_NAME}: ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+  },
+  robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
+  formatDetection: { telephone: false },
   generator: 'v0.app',
   applicationName: 'Electrical Kit',
   authors: [{ name: 'STUDBUD Apps' }],

@@ -17,7 +17,7 @@ import { ResistorCode } from './resistor-code'
 import { SeriesParallel } from './series-parallel'
 import { AcCircuits } from './ac-circuits'
 import { FormulaSheet } from './formula-sheet'
-import { InstallApp } from './install-app'
+import { OfflineSupport } from './install-app'
 import { SettingsMenu } from './settings-menu'
 import { SymbolsReference } from './symbols-reference'
 import { ToolNav, toolHref } from './tool-nav'
@@ -125,7 +125,7 @@ export function AppShell() {
           </button>
 
           <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
-            <InstallApp />
+            <OfflineSupport />
             <SettingsMenu />
           </div>
         </div>

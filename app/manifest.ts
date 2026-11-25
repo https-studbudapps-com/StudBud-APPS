@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { SITE_DESCRIPTION } from '@/lib/site'
 import { getAndroidPackageName, getMicrosoftStoreUrl } from '@/lib/store-links'
 
 type RelatedApplication = { platform: string; url: string; id?: string }
@@ -86,13 +87,27 @@ const TABLET_SCREENSHOTS = [
   ['questions', 'Study questions on a tablet'],
 ] as const
 
+// Long-press the icon on Android, or right-click it on the Windows taskbar, to open these tools directly.
+const SHORTCUTS = [
+  ['ohms', "Ohm's Law", 'Solve voltage, current, resistance and power'],
+  ['resistor', 'Colour Code', 'Decode resistor bands'],
+  ['questions', 'Study Questions', 'Practice quiz for each course'],
+  ['formulas', 'Formula Sheet', 'Searchable formula reference'],
+].map(([id, name, description]) => ({
+  name,
+  short_name: name,
+  description,
+  url: `/app#${id}`,
+  icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }],
+}))
+
 export default function manifest(): ManifestWithEdge {
   return {
     edge_side_panel: { preferred_width: 400 },
     name: 'Electrical Kit™',
     short_name: 'Elec Kit',
-    description:
-      'For Electricians on the job or in the classroom. \n© STUDBUD APPS',
+    description: SITE_DESCRIPTION,
+    shortcuts: SHORTCUTS,
     id: APP_ID,
     start_url: '/app',
     scope: '/',
@@ -150,7 +165,7 @@ export default function manifest(): ManifestWithEdge {
         label: 'Settings for appearance and header colour',
       },
       ...PHONE_SCREENSHOTS.map(([name, label]) => ({
-        src: `/screenshots/phone/${name}.png`,
+        src: `/screenshots/phone/dark/${name}.png`,
         sizes: '1080x1920',
         type: 'image/png',
         form_factor: 'narrow' as const,
