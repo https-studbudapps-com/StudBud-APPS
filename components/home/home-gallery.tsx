@@ -1,13 +1,5 @@
 import Image from 'next/image'
-
-const PHONE_SHOTS = [
-  { src: '/screenshots/phone/ohms.png', caption: "Ohm's Law", alt: "Ohm's Law solver on a phone, solving 12 V and 250 mA" },
-  { src: '/screenshots/phone/math.png', caption: 'Electrical Math', alt: 'Scientific calculator with DEG and RAD modes on a phone' },
-  { src: '/screenshots/phone/resistor.png', caption: 'Colour Code', alt: 'Resistor colour code decoder showing yellow, violet and red bands on a phone' },
-  { src: '/screenshots/phone/symbols.png', caption: 'Schematic Symbols', alt: 'Searchable schematic symbol reference with category filters on a phone' },
-  { src: '/screenshots/phone/questions.png', caption: 'Study Questions', alt: 'Electrical safety practice quiz on a phone' },
-  { src: '/screenshots/phone/safety.png', caption: 'Electrical Safety', alt: 'Electrical hazards key points from the IHSA manual on a phone' },
-] as const
+import { PhoneThemeGallery } from '@/components/home/phone-theme-gallery'
 
 const TABLET_SHOTS = [
   { src: '/screenshots/tablet/residential.png', caption: 'Residential Wiring', alt: 'Single dwelling service load calculator under CEC Rule 8-200 on a tablet' },
@@ -29,26 +21,7 @@ export function HomeGallery() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-5">
-          <h3 className="font-mono text-xs uppercase tracking-widest text-accent">Phone</h3>
-          <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-6">
-            {PHONE_SHOTS.map((shot) => (
-              <li key={shot.src} className="flex w-44 shrink-0 snap-start flex-col gap-3 md:w-auto">
-                <div className="overflow-hidden rounded-3xl border-4 border-secondary bg-card shadow-lg shadow-primary/10">
-                  <Image
-                    src={shot.src}
-                    alt={shot.alt}
-                    width={1080}
-                    height={1920}
-                    sizes="(min-width: 1024px) 170px, (min-width: 768px) 30vw, 176px"
-                    className="h-auto w-full"
-                  />
-                </div>
-                <p className="text-sm text-muted-foreground">{shot.caption}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <PhoneThemeGallery />
 
         <div className="flex flex-col gap-5">
           <h3 className="font-mono text-xs uppercase tracking-widest text-accent">Tablet</h3>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function StudBuddAppsPage() {
   return (
-    <div className="dark min-h-dvh overflow-x-hidden bg-background text-foreground">
+    <div className="dark min-h-dvh overflow-x-hidden bg-hero text-hero-foreground">
       <main className="mx-auto flex max-w-6xl flex-col items-center gap-16 px-6 pt-16 pb-20 md:gap-20 md:pt-24">
         <header className="flex flex-col items-center gap-5 text-center">
           <div className="flex items-center gap-4 md:gap-6">
