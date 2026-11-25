@@ -42,8 +42,8 @@ export function HomeHeader() {
             href="/app"
             className="whitespace-nowrap rounded-md bg-accent px-3 py-2 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:px-4"
           >
-            <span className="sm:hidden">7 days free</span>
-            <span className="hidden sm:inline">Try free for 7 days</span>
+            <span className="sm:hidden">Try in browser</span>
+            <span className="hidden sm:inline">Try it in your browser</span>
           </Link>
         </nav>
       </div>
