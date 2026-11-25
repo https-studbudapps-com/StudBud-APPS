@@ -41,6 +41,7 @@ const sections: LegalSection[] = [
 export default function SupportPage() {
   return (
     <LegalPage
+      eyebrow="Help centre"
       title="Support"
       intro={`Need help with ${APP_INFO.name}? Contact us directly and a real person will reply.`}
       sections={sections}

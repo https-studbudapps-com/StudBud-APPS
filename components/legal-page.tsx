@@ -1,62 +1,58 @@
-import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { HomeFooter, HomeHeader } from '@/components/home/home-chrome'
 import { APP_INFO } from '@/lib/app-info'
 
 export type LegalSection = { title: string; points: ReactNode[] }
 
-const LEGAL_LINKS = [
-  { href: '/privacy', label: 'Privacy Policy' },
-  { href: '/terms', label: 'Terms of Use' },
-  { href: '/support', label: 'Support' },
-] as const
-
 export function LegalPage({
+  eyebrow = APP_INFO.name,
   title,
   intro,
   sections,
   children,
 }: {
+  eyebrow?: string
   title: string
   intro?: string
   sections: LegalSection[]
   children?: ReactNode
 }) {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col gap-8 px-4 py-10 md:px-6">
-      <header className="flex flex-col gap-2">
-        <Link href="/" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-          {`← Back to ${APP_INFO.name}`}
-        </Link>
-        <h1 className="text-balance text-3xl font-semibold tracking-tight">{title}</h1>
-        <p className="text-sm text-muted-foreground">
-          {`${APP_INFO.name} by ${APP_INFO.developer} · Last updated ${APP_INFO.legalUpdated}`}
-        </p>
-        {intro ? <p className="text-pretty leading-relaxed">{intro}</p> : null}
-      </header>
-
-      {children}
-
-      {sections.map((section) => (
-        <section key={section.title} className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold">{section.title}</h2>
-          <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed">
-            {section.points.map((point, i) => (
-              <li key={i}>{point}</li>
-            ))}
-          </ul>
+    <>
+      <HomeHeader />
+      <main className="flex flex-col">
+        <section className="bg-hero text-hero-foreground">
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-12 pb-14 md:px-8 md:pt-16 md:pb-20">
+            <p className="font-mono text-xs uppercase tracking-widest text-accent">{eyebrow}</p>
+            <h1 className="text-balance text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>
+            {intro ? (
+              <p className="max-w-2xl text-pretty text-lg leading-relaxed text-hero-muted">{intro}</p>
+            ) : null}
+            <p className="font-mono text-xs text-hero-muted">{`Last updated ${APP_INFO.legalUpdated}`}</p>
+          </div>
         </section>
-      ))}
 
-      <footer className="flex flex-col gap-3 border-t pt-6 text-xs text-muted-foreground">
-        <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-2">
-          {LEGAL_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="font-medium text-primary underline-offset-4 hover:underline">
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <p>{`© ${new Date().getFullYear()} ${APP_INFO.developer}. All rights reserved.`}</p>
-      </footer>
-    </main>
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-5 py-12 md:px-8 md:py-16">
+          {children ? <div className="flex max-w-3xl flex-col gap-4">{children}</div> : null}
+
+          <div className="flex max-w-3xl flex-col gap-10">
+            {sections.map((section) => (
+              <section key={section.title} className="flex flex-col gap-4 border-t border-border pt-8 first:border-t-0 first:pt-0">
+                <h2 className="text-xl font-semibold tracking-tight">{section.title}</h2>
+                <ul className="flex flex-col gap-3 leading-relaxed text-muted-foreground">
+                  {section.points.map((point, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+                      <span className="text-pretty">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      </main>
+      <HomeFooter />
+    </>
   )
 }

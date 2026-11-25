@@ -79,6 +79,7 @@ export default function BetaPage() {
 
   return (
     <LegalPage
+      eyebrow="Pre-release builds"
       title="Join the beta"
       intro={`Thanks for helping test ${APP_INFO.name}. Pick your device below to download the pre-release build.`}
       sections={sections}
@@ -102,7 +103,7 @@ export default function BetaPage() {
                   href={channel.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex items-center justify-center whitespace-nowrap rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {channel.action}
                 </a>
