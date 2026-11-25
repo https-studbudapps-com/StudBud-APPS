@@ -11,6 +11,7 @@ import {
   type HeaderColor,
   type ThemePreference,
 } from '@/lib/theme'
+import { closeDialog, openDialog } from '@/lib/dialog'
 
 const HEADER_OPTIONS: { value: HeaderColor; label: string }[] = [
   { value: 'navy', label: 'Navy' },
@@ -36,7 +37,7 @@ export function SettingsMenu() {
     <>
       <button
         type="button"
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={() => openDialog(dialogRef.current)}
         className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground transition-colors hover:bg-primary-foreground/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <Settings aria-hidden="true" className="size-5" />
@@ -47,7 +48,7 @@ export function SettingsMenu() {
         ref={dialogRef}
         aria-labelledby="settings-title"
         onClick={(e) => {
-          if (e.target === e.currentTarget) e.currentTarget.close()
+          if (e.target === e.currentTarget) closeDialog(e.currentTarget)
         }}
         className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border bg-card p-0 text-card-foreground shadow-xl backdrop:bg-foreground/40 backdrop:backdrop-blur-sm"
       >
@@ -58,7 +59,7 @@ export function SettingsMenu() {
             </h2>
             <button
               type="button"
-              onClick={() => dialogRef.current?.close()}
+              onClick={() => closeDialog(dialogRef.current)}
               className="flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <X aria-hidden="true" className="size-5" />

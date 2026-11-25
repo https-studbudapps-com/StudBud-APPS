@@ -62,11 +62,14 @@ function subscribe(callback: () => void) {
     applyTheme(readPreference())
     callback()
   }
-  media.addEventListener('change', onSystemChange)
+  // Safari before 14 (older iPhones/iPads) only supports the deprecated addListener API.
+  if (typeof media.addEventListener === 'function') media.addEventListener('change', onSystemChange)
+  else media.addListener(onSystemChange)
   window.addEventListener('storage', onStorage)
   window.addEventListener(THEME_EVENT, callback)
   return () => {
-    media.removeEventListener('change', onSystemChange)
+    if (typeof media.removeEventListener === 'function') media.removeEventListener('change', onSystemChange)
+    else media.removeListener(onSystemChange)
     window.removeEventListener('storage', onStorage)
     window.removeEventListener(THEME_EVENT, callback)
   }
