@@ -3,6 +3,7 @@
 import { forwardRef, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { CornerDownLeft, Search, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { closeDialog, openDialog } from '@/lib/dialog'
 import { TOOL_GROUPS, TOOLS, type ToolId } from '@/lib/tools'
 
 export type ToolSearchHandle = { open: () => void }
@@ -18,7 +19,7 @@ export const ToolSearch = forwardRef<ToolSearchHandle, { active: ToolId; onSelec
       open() {
         setQuery('')
         setIndex(0)
-        dialogRef.current?.showModal()
+        openDialog(dialogRef.current)
         requestAnimationFrame(() => inputRef.current?.focus())
       },
     }))
@@ -32,7 +33,7 @@ export const ToolSearch = forwardRef<ToolSearchHandle, { active: ToolId; onSelec
     }, [query])
 
     function choose(id: ToolId) {
-      dialogRef.current?.close()
+      closeDialog(dialogRef.current)
       onSelect(id)
     }
 
@@ -60,7 +61,7 @@ export const ToolSearch = forwardRef<ToolSearchHandle, { active: ToolId; onSelec
         ref={dialogRef}
         aria-label="Find a tool"
         onClick={(e) => {
-          if (e.target === dialogRef.current) dialogRef.current.close()
+          if (e.target === dialogRef.current) closeDialog(dialogRef.current)
         }}
         className="m-auto w-[min(36rem,calc(100vw-1.5rem))] max-h-[85dvh] overflow-hidden rounded-2xl border bg-card p-0 text-card-foreground shadow-2xl backdrop:bg-primary/50 backdrop:backdrop-blur-sm"
       >
@@ -85,7 +86,7 @@ export const ToolSearch = forwardRef<ToolSearchHandle, { active: ToolId; onSelec
             />
             <button
               type="button"
-              onClick={() => dialogRef.current?.close()}
+              onClick={() => closeDialog(dialogRef.current)}
               className="flex size-10 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
             >
               <X aria-hidden="true" className="size-4" />

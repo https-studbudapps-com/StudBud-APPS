@@ -18,7 +18,15 @@ function Badge({ link }: { link: StoreLink }) {
   )
 }
 
-export function StoreBadges({ links, className }: { links: StoreLink[]; className?: string }) {
+export function StoreBadges({
+  links,
+  className,
+  captionClassName = 'text-muted-foreground',
+}: {
+  links: StoreLink[]
+  className?: string
+  captionClassName?: string
+}) {
   return (
     <ul className={cn('flex flex-wrap items-start gap-x-4 gap-y-5', className)}>
       {links.map((link) => (
@@ -40,7 +48,7 @@ export function StoreBadges({ links, className }: { links: StoreLink[]; classNam
               </div>
             </div>
           )}
-          <span className="text-xs text-muted-foreground">
+          <span className={cn('text-xs', captionClassName)}>
             {link.href ? link.devices : `Coming soon · ${link.devices}`}
           </span>
         </li>

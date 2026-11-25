@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { BookOpen, Calculator, Library, Search, ShieldAlert, X, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { closeDialog, openDialog } from '@/lib/dialog'
 import { TOOL_GROUPS, TOOLS, type ToolGroupId, type ToolId } from '@/lib/tools'
 import { toolHref } from './tool-nav'
 
@@ -25,11 +26,11 @@ export function MobileTabBar({ active, onSearch }: { active: ToolId; onSearch: (
       return
     }
     setOpenGroup(id)
-    sheetRef.current?.showModal()
+    openDialog(sheetRef.current)
   }
 
   function closeSheet() {
-    sheetRef.current?.close()
+    closeDialog(sheetRef.current)
   }
 
   const sheetGroup = TOOL_GROUPS.find((g) => g.id === openGroup)

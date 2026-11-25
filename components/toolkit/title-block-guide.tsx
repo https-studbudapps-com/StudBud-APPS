@@ -150,7 +150,7 @@ const FOCUS_ORDER: Focus[] = ['sheet', 'grid', 'labels', 'attributes', 'block', 
 const CELLS = [
   { label: 'TITLE', tag: 'DWGTITLE', value: 'MOTOR START / STOP', span: 'col-span-4' },
   { label: 'DWG NO', tag: 'DWGNO', value: '001', span: 'col-span-2' },
-  { label: 'DRAWN BY', tag: 'DRAWNBY', value: 'B. MACINTYRE', span: 'col-span-2' },
+  { label: 'DRAWN BY', tag: 'DRAWNBY', value: 'J. SMITH', span: 'col-span-2' },
   { label: 'DATE', tag: 'DATE', value: '2026-10-31', span: 'col-span-2' },
   { label: 'SHEET', tag: 'SHEET', value: '1 OF 3', span: 'col-span-1' },
   { label: 'REV', tag: 'REV', value: 'A', span: 'col-span-1' },

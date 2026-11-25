@@ -199,3 +199,88 @@
     outline-offset: 2px;
   }
 }
+
+/* Browsers without native <dialog> (iOS Safari < 15.4) would show every closed dialog inline. */
+dialog:not([open]) {
+  display: none;
+}
+
+/* Title page: hero band and realistic phone mockups. */
+:root {
+  --hero: oklch(0.24 0.055 262);
+  --hero-foreground: oklch(0.97 0.005 250);
+  --hero-muted: oklch(0.8 0.03 255);
+  --device-frame: oklch(0.3 0.012 262);
+  --device-edge: oklch(0.62 0.012 262);
+  --device-glass: oklch(0.14 0.02 262);
+  --device-island: oklch(0.06 0 0);
+  --device-bar-deep: oklch(0.16 0.02 262);
+  --device-bar-header: oklch(0.23 0.04 262);
+}
+.dark {
+  --hero: oklch(0.14 0.025 262);
+  --hero-foreground: oklch(0.97 0.005 250);
+  --hero-muted: oklch(0.75 0.03 255);
+}
+
+@theme inline {
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-muted: var(--hero-muted);
+  --color-device-island: var(--device-island);
+}
+
+.device-shell {
+  container-type: inline-size;
+}
+.device-phone {
+  position: relative;
+  border-radius: 15cqw;
+  padding: 3.4cqw;
+  background: linear-gradient(
+    140deg,
+    var(--device-edge) 0%,
+    var(--device-frame) 18%,
+    var(--device-frame) 82%,
+    var(--device-edge) 100%
+  );
+  box-shadow:
+    inset 0 0 0 0.6cqw oklch(1 0 0 / 0.14),
+    inset 0 0 0 1.4cqw oklch(0 0 0 / 0.35),
+    0 6cqw 12cqw -4cqw oklch(0 0 0 / 0.55),
+    0 24cqw 40cqw -16cqw oklch(0.1 0.04 262 / 0.7);
+}
+/* Side buttons: power on the right, volume on the left. */
+.device-phone::before,
+.device-phone::after {
+  content: '';
+  position: absolute;
+  width: 1.2cqw;
+  border-radius: 1cqw;
+  background: var(--device-edge);
+}
+.device-phone::before {
+  right: -0.9cqw;
+  top: 30%;
+  height: 16%;
+}
+.device-phone::after {
+  left: -0.9cqw;
+  top: 22%;
+  height: 22%;
+  box-shadow: 0 0 0 0 transparent;
+}
+.device-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12cqw;
+  background: var(--device-glass);
+}
+/* Glass reflection over the screen. */
+.device-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg, oklch(1 0 0 / 0.12) 0%, oklch(1 0 0 / 0.03) 32%, transparent 33%);
+}
