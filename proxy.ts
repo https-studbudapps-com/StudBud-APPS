@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { ELECTRICAL_KIT, KIT_SUBDOMAINS, ROOT_DOMAIN } from '@/lib/kits'
 
 function safeEqual(a: string, b: string) {
   const left = new TextEncoder().encode(a)
@@ -22,7 +23,26 @@ function readCredentials(header: string | null) {
   }
 }
 
+function kitSubdomain(host: string | null) {
+  const hostname = host?.split(':')[0].toLowerCase() ?? ''
+  const suffix = `.${ROOT_DOMAIN}`
+  if (!hostname.endsWith(suffix)) return null
+  const sub = hostname.slice(0, -suffix.length)
+  return KIT_SUBDOMAINS.includes(sub) ? sub : null
+}
+
 export function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl
+  if (pathname === '/beta' || pathname.startsWith('/beta/')) return betaGate(request)
+
+  const kit = kitSubdomain(request.headers.get('host'))
+  if (kit && kit !== ELECTRICAL_KIT.slug && pathname === '/') {
+    return NextResponse.rewrite(new URL(`/kits/${kit}`, request.url))
+  }
+  return NextResponse.next()
+}
+
+function betaGate(request: NextRequest) {
   const expectedUser = process.env.BETA_USERNAME
   const expectedPassword = process.env.BETA_PASSWORD
 
@@ -51,5 +71,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/beta', '/beta/:path*'],
+  matcher: ['/', '/beta', '/beta/:path*'],
 }
