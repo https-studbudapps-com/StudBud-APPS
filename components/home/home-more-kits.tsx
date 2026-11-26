@@ -21,6 +21,26 @@ const UPCOMING_KITS = [
     icon: '/kits/welding-kit.png',
     body: 'Electrode and wire selection, joint symbols, heat settings and shop safety.',
   },
+  {
+    name: 'Automotive Kit',
+    icon: '/kits/automotive-kit.png',
+    body: 'Torque specs, tire and gear ratios, fluid capacities and diagnostic code lookups.',
+  },
+  {
+    name: 'Heavy Duty & Diesel Kit',
+    icon: '/kits/diesel-kit.png',
+    body: 'Engine displacement, hydraulic pressure and flow, air brake checks and service intervals.',
+  },
+  {
+    name: 'Concrete & Masonry Kit',
+    icon: '/kits/masonry-kit.png',
+    body: 'Concrete volume, block and brick counts, mortar mixes, rebar spacing and cure times.',
+  },
+  {
+    name: 'Millwright Kit',
+    icon: '/kits/millwright-kit.png',
+    body: 'Shaft alignment, belt and pulley speeds, bearing fits, bolt torque and rigging loads.',
+  },
 ] as const
 
 export function HomeMoreKits() {
