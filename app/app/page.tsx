@@ -8,7 +8,7 @@ export default function Page() {
   )
 
   return (
-    <TrialGuard storeLinks={storeLinks}>
+    <TrialGuard storeLinks={storeLinks} androidPackage={process.env.ANDROID_PACKAGE_NAME?.trim() || 'studbudapps.com'}>
       <AppShell />
     </TrialGuard>
   )

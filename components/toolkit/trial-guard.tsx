@@ -7,7 +7,9 @@ import { Clock, Lock } from 'lucide-react'
 const TRIAL_DAYS = 7
 const DAY_MS = 24 * 60 * 60 * 1000
 const TRIAL_START_KEY = 'ekit_trial_start_ms'
-const STORE_APP_KEY = 'ekit_store_app'
+// v2: the v1 flag was also set by copies installed straight from the website.
+const STORE_APP_KEY = 'ekit_store_launch_v2'
+const MICROSOFT_STORE_REFERRER = 'app-info://platform/microsoft-store'
 
 export type TrialStoreLink = {
   id: string
@@ -22,20 +24,21 @@ type TrialState =
   | { status: 'active'; daysLeft: number }
   | { status: 'expired' }
 
-// Store copies (Google Play's Trusted Web Activity and the Microsoft Store PWA)
-// run as installed apps, so they are paid for and must never see the web trial.
-function isInstalledApp(): boolean {
-  if (document.referrer.startsWith('android-app://')) return true
-  if ((navigator as Navigator & { standalone?: boolean }).standalone) return true
-  return ['standalone', 'fullscreen', 'window-controls-overlay'].some(
-    (mode) => window.matchMedia(`(display-mode: ${mode})`).matches,
-  )
+// Paid store copies identify themselves on launch with a referrer a web page
+// cannot set: Google Play's Trusted Web Activity sends android-app://<package>
+// and the Microsoft Store PWA sends app-info://platform/microsoft-store.
+// A copy installed from the browser's own "Install app" menu sends neither,
+// so it stays on the trial.
+function isStoreLaunch(androidPackage: string): boolean {
+  const referrer = document.referrer
+  if (referrer === MICROSOFT_STORE_REFERRER) return true
+  return referrer.replace(/\/$/, '') === `android-app://${androidPackage}`
 }
 
-function readTrialState(): TrialState {
+function readTrialState(androidPackage: string): TrialState {
   try {
     if (localStorage.getItem(STORE_APP_KEY) === '1') return { status: 'store' }
-    if (isInstalledApp()) {
+    if (isStoreLaunch(androidPackage)) {
       localStorage.setItem(STORE_APP_KEY, '1')
       return { status: 'store' }
     }
@@ -54,12 +57,20 @@ function readTrialState(): TrialState {
   }
 }
 
-export function TrialGuard({ children, storeLinks }: { children: ReactNode; storeLinks: TrialStoreLink[] }) {
+export function TrialGuard({
+  children,
+  storeLinks,
+  androidPackage,
+}: {
+  children: ReactNode
+  storeLinks: TrialStoreLink[]
+  androidPackage: string
+}) {
   const [state, setState] = useState<TrialState>({ status: 'checking' })
 
   useEffect(() => {
-    setState(readTrialState())
-  }, [])
+    setState(readTrialState(androidPackage))
+  }, [androidPackage])
 
   if (state.status === 'expired') return <TrialPaywall storeLinks={storeLinks} />
 
