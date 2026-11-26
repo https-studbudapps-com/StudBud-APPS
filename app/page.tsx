@@ -4,6 +4,7 @@ import { HomeFooter, HomeHeader } from '@/components/home/home-chrome'
 import { HomeGallery } from '@/components/home/home-gallery'
 import { HomeGetIt } from '@/components/home/home-get-it'
 import { HomeHero } from '@/components/home/home-hero'
+import { HomeMoreKits } from '@/components/home/home-more-kits'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import { getStoreLinks } from '@/lib/store-links'
 
@@ -48,6 +49,7 @@ export default function HomePage() {
         <HomeFeatures />
         <HomeGallery />
         <HomeGetIt links={links} />
+        <HomeMoreKits />
       </main>
       <HomeFooter />
     </>
