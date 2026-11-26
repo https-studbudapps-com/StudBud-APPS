@@ -30,7 +30,7 @@ const sections: LegalSection[] = [
     title: 'Purchases and refunds',
     points: [
       'Prices are shown in the store before you buy. Payment, taxes and refunds are handled by that store under its own policies.',
-      'Google Play, Microsoft Store and Apple App Store refund requests must be made through the store you purchased from.',
+      'Google Play and Microsoft Store refund requests must be made through the store you purchased from.',
       'Updates are provided at our discretion. Features may change as the app improves.',
     ],
   },
@@ -46,20 +46,6 @@ const sections: LegalSection[] = [
     points: [
       `To the fullest extent the law allows, ${APP_INFO.developer} is not liable for any injury, damage, loss, or failed exam or inspection arising from use of the app.`,
       'Our total liability for any claim is limited to the amount you paid for the app.',
-    ],
-  },
-  {
-    title: 'Apple App Store',
-    points: [
-      `If you got the app from the Apple App Store, these terms are between you and ${APP_INFO.developer}, not Apple. Apple is not responsible for the app, its maintenance, support, or any claims about it.`,
-      <>
-        {'Apple’s '}
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" className={link} rel="noopener noreferrer" target="_blank">
-          Standard Licensed Application End User License Agreement
-        </a>
-        {' also applies. Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them.'}
-      </>,
-      'If the app fails to meet any applicable warranty, you may notify Apple for a refund of the purchase price. Apple has no other warranty obligation.',
     ],
   },
   {

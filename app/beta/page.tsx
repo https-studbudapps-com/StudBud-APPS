@@ -36,13 +36,6 @@ function getBetaChannels(): BetaChannel[] {
       href: getMicrosoftStoreUrl(),
       action: 'Get the Windows build',
     },
-    {
-      id: 'ios',
-      store: 'TestFlight',
-      devices: 'iPhone and iPad',
-      href: httpsOnly(process.env.TESTFLIGHT_URL),
-      action: 'Join on TestFlight',
-    },
   ]
 }
 

@@ -29,7 +29,7 @@ export default async function OpengraphImage() {
               Ohm&apos;s law, colour codes, CEC and NEC reference, symbols and practice quizzes. Works offline.
             </div>
           </div>
-          <div style={{ display: 'flex', fontSize: 24, color: '#f5b041' }}>Android · iPhone · iPad · Windows</div>
+          <div style={{ display: 'flex', fontSize: 24, color: '#f5b041' }}>Android · Windows</div>
         </div>
         <img src={phone} width={282} height={502} style={{ borderRadius: 32, border: '6px solid #334155', alignSelf: 'center' }} alt="" />
       </div>

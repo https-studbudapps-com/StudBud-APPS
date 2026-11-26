@@ -16,7 +16,7 @@ const sections: LegalSection[] = [
     points: [
       APP_INFO.pricing,
       'Buying once unlocks every tool on that store account, including future updates.',
-      'Refunds are handled by the store you bought from: Google Play, Microsoft Store or the Apple App Store. Request them through that store.',
+      'Refunds are handled by the store you bought from: Google Play or the Microsoft Store. Request them through that store.',
       'To install on a new device, sign in with the same store account and download it again at no extra cost.',
     ],
   },
@@ -32,7 +32,7 @@ const sections: LegalSection[] = [
   {
     title: 'Reporting a problem',
     points: [
-      'Include your device (for example Pixel 8, iPhone 15, Windows 11 PC), the tool you were using, and what happened.',
+      'Include your device (for example Pixel 8, Chromebook, Windows 11 PC), the tool you were using, and what happened.',
       'A screenshot helps. We aim to reply within 3 business days.',
     ],
   },
