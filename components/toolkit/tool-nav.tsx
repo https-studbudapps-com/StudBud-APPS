@@ -1,9 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Lock } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { SectionNav } from './section-tabs'
+import { useEdition } from './trial-guard'
 import { TOOL_GROUPS, TOOLS, type ToolId } from '@/lib/tools'
 
 export function toolHref(id: ToolId) {
@@ -59,6 +60,7 @@ function SubSectionList({ nav, toolLabel }: { nav: SectionNav; toolLabel: string
 }
 
 export function ToolNav({ active, sectionNav }: { active: ToolId; sectionNav?: SectionNav }) {
+  const { isLocked } = useEdition()
   const activeGroup = TOOLS.find((t) => t.id === active)?.group
   const [collapsed, setCollapsed] = useState<Set<GroupId>>(() => new Set())
   const [lastActive, setLastActive] = useState(active)
@@ -162,6 +164,9 @@ export function ToolNav({ active, sectionNav }: { active: ToolId; sectionNav?: S
                         <span className="truncate text-sm font-medium">{t.label}</span>
                         <span className="truncate text-xs text-muted-foreground">{t.blurb}</span>
                       </span>
+                      {isLocked(t.id) && (
+                        <Lock aria-label="Full app only" className="size-3.5 shrink-0 text-muted-foreground" />
+                      )}
                       {hasSections && (
                         <ChevronDown
                           aria-hidden="true"
