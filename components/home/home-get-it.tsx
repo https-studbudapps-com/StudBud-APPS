@@ -46,14 +46,7 @@ function StoreRow({ link }: { link: StoreLink }) {
       <div className="flex flex-col items-center gap-1 text-center sm:items-end sm:text-right">
         <span className="text-sm font-medium">{link.store}</span>
         <span className="text-xs text-muted-foreground">{link.devices}</span>
-        <span
-          className={cn(
-            'font-mono text-[11px] uppercase tracking-widest',
-            available ? 'text-primary' : 'text-muted-foreground',
-          )}
-        >
-          {available ? 'Available now' : 'Coming soon'}
-        </span>
+        <span className="font-mono text-[11px] uppercase tracking-widest text-primary">Coming soon</span>
       </div>
     </li>
   )
