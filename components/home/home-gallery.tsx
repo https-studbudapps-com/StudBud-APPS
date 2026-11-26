@@ -16,7 +16,7 @@ export function HomeGallery() {
             Made for the screen in your pocket
           </h2>
           <p className="max-w-2xl text-pretty leading-relaxed text-muted-foreground">
-            The same toolkit on Android phones, iPhone, iPad, Android tablets and Windows. Phones get a bottom tab bar
+            The same toolkit on Android phones, Android tablets, Chromebooks and Windows. Phones get a bottom tab bar
             and tablets get the full sidebar.
           </p>
         </div>

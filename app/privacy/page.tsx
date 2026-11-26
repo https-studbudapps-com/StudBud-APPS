@@ -11,7 +11,6 @@ const linkClass = 'font-medium text-primary underline underline-offset-4'
 
 const storePolicies = [
   { name: 'Google Privacy Policy', href: 'https://policies.google.com/privacy' },
-  { name: 'Apple Privacy Policy', href: 'https://www.apple.com/legal/privacy/' },
   { name: 'Microsoft Privacy Statement', href: 'https://privacy.microsoft.com/privacystatement' },
 ]
 
@@ -19,7 +18,7 @@ const sections: LegalSection[] = [
   {
     title: 'Who we are',
     points: [
-      `This Privacy Policy applies to the ${APP_INFO.name} app on Google Play, the Microsoft Store, the Apple App Store and the web at www.studbudapps.com.`,
+      `This Privacy Policy applies to the ${APP_INFO.name} app on Google Play, the Microsoft Store and the web at www.studbudapps.com.`,
       <>
         {`The app is published by ${APP_INFO.developer}. Privacy contact: `}
         <a href={`mailto:${APP_INFO.supportEmail}`} className={linkClass}>
@@ -48,7 +47,7 @@ const sections: LegalSection[] = [
   {
     title: 'Purchases',
     points: [
-      'If you buy the app, payment is handled entirely by the store you bought it from (Google Play, Microsoft Store or Apple App Store).',
+      'If you buy the app, payment is handled entirely by the store you bought it from (Google Play or Microsoft Store).',
       'We never see or store your payment card details. The store may share limited order information with us, such as the date and country of purchase, for accounting.',
       <>
         {'Each store’s own privacy policy covers the information it collects during a purchase: '}

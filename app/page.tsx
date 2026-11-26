@@ -8,9 +8,9 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import { getStoreLinks } from '@/lib/store-links'
 
 export const metadata: Metadata = {
-  title: 'Electrical Kit™ by STUDBUD Apps · Download for Android, iPhone, iPad and Windows',
+  title: 'Electrical Kit™ by STUDBUD Apps · Download for Android and Windows',
   description:
-    "Ohm's law solver, scientific calculator, schematic symbols, study quizzes and safety notes for electrical students. Get it on Google Play, the App Store and the Microsoft Store.",
+    "Ohm's law solver, scientific calculator, schematic symbols, study quizzes and safety notes for electrical students. Get it on Google Play and the Microsoft Store.",
   alternates: { canonical: '/' },
 }
 
@@ -27,7 +27,7 @@ function structuredData(links: ReturnType<typeof getStoreLinks>) {
     url: SITE_URL,
     image: `${SITE_URL}/opengraph-image`,
     applicationCategory: 'EducationalApplication',
-    operatingSystem: 'Android, iOS, iPadOS, Windows',
+    operatingSystem: 'Android, Windows',
     inLanguage: 'en-CA',
     publisher: { '@type': 'Organization', name: 'STUDBUD Apps', url: `${SITE_URL}/studbuddapps` },
     screenshot: ['ohms', 'resistor', 'symbols', 'questions'].map((name) => `${SITE_URL}/screenshots/phone/dark/${name}.png`),

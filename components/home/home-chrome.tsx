@@ -65,9 +65,7 @@ export function HomeFooter() {
         </nav>
       </div>
       <p className="mx-auto max-w-6xl px-5 pb-8 text-xs leading-relaxed text-muted-foreground md:px-8">
-        Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone and iPad are
-        trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.
-        Microsoft and Windows are trademarks of the Microsoft group of companies.
+        Google Play and the Google Play logo are trademarks of Google LLC. Microsoft and Windows are trademarks of the Microsoft group of companies.
       </p>
     </footer>
   )

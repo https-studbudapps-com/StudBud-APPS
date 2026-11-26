@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 function Badge({ link }: { link: StoreLink }) {
   // The Google Play artwork ships with built-in clear space, so it is drawn larger
-  // and pulled in to sit at the same visual height as the Apple and Microsoft badges.
+  // and pulled in to sit at the same visual height as the Microsoft badge.
   const isPlay = link.id === 'google-play'
   return (
     <Image

@@ -7,7 +7,7 @@ export const SITE_NAME = 'Electrical Kit™'
 export const SITE_TAGLINE = "The electrician's pocket toolkit"
 
 export const SITE_DESCRIPTION =
-  "Ohm's law solver, resistor colour codes, CEC and NEC reference, schematic symbols, practice quizzes and safety notes for electrical apprentices, students and electricians. Works offline on Android, iPhone, iPad and Windows."
+  "Ohm's law solver, resistor colour codes, CEC and NEC reference, schematic symbols, practice quizzes and safety notes for electrical apprentices, students and electricians. Works offline on Android and Windows."
 
 export const SITE_KEYWORDS = [
   'electrician app',

@@ -3,11 +3,11 @@ import { APP_INFO } from '@/lib/app-info'
 import type { StoreLink } from '@/lib/store-links'
 import { cn } from '@/lib/utils'
 
-const STACK_ORDER: StoreLink['id'][] = ['google-play', 'microsoft-store', 'app-store']
+const STACK_ORDER: StoreLink['id'][] = ['google-play', 'microsoft-store']
 
 function StoreBadge({ link }: { link: StoreLink }) {
   // The Google Play artwork has built-in clear space, so it is drawn larger and
-  // pulled in to match the visual height of the other two badges.
+  // pulled in to match the visual height of the Microsoft badge.
   const isPlay = link.id === 'google-play'
   return (
     <Image

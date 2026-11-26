@@ -1,5 +1,5 @@
 export type StoreLink = {
-  id: 'google-play' | 'app-store' | 'microsoft-store'
+  id: 'google-play' | 'microsoft-store'
   store: string
   devices: string
   href?: string
@@ -52,13 +52,6 @@ function listStoreLinks(): StoreLink[] {
       devices: 'Android phones, tablets and Chromebooks',
       href: clean(process.env.GOOGLE_PLAY_URL) ?? playFromPackage,
       badge: { src: '/badges/google-play.png', width: 646, height: 250, alt: 'Get it on Google Play' },
-    },
-    {
-      id: 'app-store',
-      store: 'App Store',
-      devices: 'iPhone and iPad',
-      href: clean(process.env.APP_STORE_URL),
-      badge: { src: '/badges/app-store.svg', width: 135, height: 40, alt: 'Download on the App Store' },
     },
     {
       id: 'microsoft-store',
