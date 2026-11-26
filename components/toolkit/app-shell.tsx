@@ -23,6 +23,7 @@ import { SymbolsReference } from './symbols-reference'
 import { ToolNav, toolHref } from './tool-nav'
 import { ToolSearch, type ToolSearchHandle } from './tool-search'
 import { MobileSectionBar, useSectionNav } from './section-tabs'
+import { LockedTool, useEdition } from './trial-guard'
 import { TOOL_GROUPS, TOOLS, getTool, type ToolId } from '@/lib/tools'
 
 const COMPONENTS: Record<Exclude<ToolId, 'textbook'>, () => React.ReactNode> = {
@@ -217,6 +218,9 @@ export function AppShell() {
 }
 
 function ActiveTool({ id, onOpenTool }: { id: ToolId; onOpenTool: (id: ToolId) => void }) {
+  const edition = useEdition()
+  if (edition.status === 'checking') return null
+  if (edition.isLocked(id)) return <LockedTool id={id} />
   if (id === 'textbook') return <TextbookGuide onOpenTool={onOpenTool} />
   const Component = COMPONENTS[id]
   return <Component />
