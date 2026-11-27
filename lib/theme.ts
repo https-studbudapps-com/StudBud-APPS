@@ -47,7 +47,8 @@ function applyTheme(preference: ThemePreference) {
   const dark = preference === 'dark' || (preference === 'system' && systemPrefersDark())
   const root = document.documentElement
   root.classList.toggle('dark', dark)
-  root.style.colorScheme = dark ? 'dark' : 'light'
+  // "only light" opts out of Android Chrome's auto-darkening, which would otherwise repaint the light theme dark.
+  root.style.colorScheme = dark ? 'dark' : 'only light'
   syncThemeColor()
 }
 
