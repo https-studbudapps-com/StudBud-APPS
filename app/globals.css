@@ -50,7 +50,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --background: oklch(0.975 0.004 250);
   --foreground: oklch(0.2 0.03 260);
   --card: oklch(1 0 0);
