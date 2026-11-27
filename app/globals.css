@@ -250,6 +250,14 @@ dialog:not([open]) {
   --color-device-island: var(--device-island);
 }
 
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(color-mix(in oklch, var(--hero-foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--hero-foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center top;
+}
+
 .device-shell {
   container-type: inline-size;
 }
