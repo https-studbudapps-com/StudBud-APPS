@@ -28,15 +28,19 @@ export function getAndroidPackageName(): string | undefined {
   return value && ANDROID_PACKAGE_PATTERN.test(value) ? value : undefined
 }
 
-// Public store links stay off until launch. Set STORES_LIVE=true in the project's
-// environment variables to turn every badge into a live download link at once.
+// Stores that have launched are always shown as live download links.
+const LAUNCHED_STORES: StoreLink['id'][] = ['google-play']
+
+// Stores that have not launched stay "Coming soon" until STORES_LIVE=true is set in
+// the project's environment variables.
 export const STORES_LIVE = process.env.STORES_LIVE?.trim().toLowerCase() === 'true'
 
-// Each badge becomes a live download link once stores are live and its listing URL
-// is set. Until then it shows as "Coming soon".
+// A badge is a live download link when its store has launched (or STORES_LIVE is
+// on) and its listing URL is set. Otherwise it shows as "Coming soon".
 export function getStoreLinks(): StoreLink[] {
-  const links = listStoreLinks()
-  return STORES_LIVE ? links : links.map((link) => ({ ...link, href: undefined }))
+  return listStoreLinks().map((link) =>
+    STORES_LIVE || LAUNCHED_STORES.includes(link.id) ? link : { ...link, href: undefined },
+  )
 }
 
 function listStoreLinks(): StoreLink[] {

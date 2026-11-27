@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { HomeFeatures } from '@/components/home/home-features'
 import { HomeFooter, HomeHeader } from '@/components/home/home-chrome'
+import { HomeElectrical } from '@/components/home/home-electrical'
 import { HomeGallery } from '@/components/home/home-gallery'
 import { HomeGetIt } from '@/components/home/home-get-it'
 import { HomeHero } from '@/components/home/home-hero'
@@ -9,7 +10,7 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import { getStoreLinks } from '@/lib/store-links'
 
 export const metadata: Metadata = {
-  title: 'Electrical Kit™ by STUDBUD Apps · Download for Android and Windows',
+  title: 'STUDBUD Apps · Offline toolkits for the trades · Electrical Kit™ available now',
   description:
     "Ohm's law solver, scientific calculator, schematic symbols, study quizzes and safety notes for electrical students. Get it on Google Play and the Microsoft Store.",
   alternates: { canonical: '/' },
@@ -45,7 +46,8 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(links) }} />
       <HomeHeader />
       <main className="flex flex-col">
-        <HomeHero links={links} />
+        <HomeHero />
+        <HomeElectrical links={links} />
         <HomeFeatures />
         <HomeGallery />
         <HomeGetIt links={links} />
