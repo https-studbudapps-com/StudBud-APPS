@@ -9,6 +9,9 @@ export type ThemePreference = 'system' | 'light' | 'dark'
 
 const THEME_EVENT = 'elec-kit-theme-change'
 
+/** Must match `viewport.themeColor` in app/layout.tsx; used on pages without an app header. */
+const DEFAULT_THEME_COLOR = '#1e2a44'
+
 function readPreference(): ThemePreference {
   try {
     const value = localStorage.getItem(THEME_STORAGE_KEY)
@@ -23,15 +26,21 @@ function systemPrefersDark() {
 }
 
 /** Matches the browser/OS chrome (status bar, title bar) to the header. Mirrors the boot script. */
-function syncThemeColor() {
+export function syncThemeColor() {
+  const metas = document.querySelectorAll('meta[name="theme-color"]')
+  if (!metas.length) return
+  const setAll = (color: string) => metas.forEach((meta) => meta.setAttribute('content', color))
   const bar = document.querySelector('.brand-bar')
-  const meta = document.querySelector('meta[name="theme-color"]')
+  if (!bar) {
+    setAll(DEFAULT_THEME_COLOR)
+    return
+  }
   const ctx = document.createElement('canvas').getContext('2d')
-  if (!bar || !meta || !ctx) return
+  if (!ctx) return
   ctx.fillStyle = getComputedStyle(bar).backgroundColor
   ctx.fillRect(0, 0, 1, 1)
   const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
-  meta.setAttribute('content', `rgb(${r},${g},${b})`)
+  setAll(`rgb(${r},${g},${b})`)
 }
 
 function applyTheme(preference: ThemePreference) {
