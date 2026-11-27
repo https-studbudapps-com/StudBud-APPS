@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import Script from 'next/script'
 import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site'
+import { ThemeColorSync } from '@/components/theme-color-sync'
 import { THEME_BOOT_SCRIPT } from '@/lib/theme-script'
 import './globals.css'
 
@@ -74,6 +75,7 @@ export default function RootLayout({
           {THEME_BOOT_SCRIPT}
         </Script>
         {children}
+        <ThemeColorSync />
         {process.env.NODE_ENV === 'production' && <Analytics />}
         {process.env.NODE_ENV === 'production' && <SpeedInsights />}
       </body>

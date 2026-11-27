@@ -273,6 +273,20 @@
   }
 }
 
+/* Installed Windows app with the title bar hidden (window-controls-overlay): keep the header
+   clear of the min/max/close buttons and let it drag the window. */
+@media (display-mode: window-controls-overlay) {
+  .brand-bar {
+    padding-top: env(titlebar-area-height, 0px);
+    -webkit-app-region: drag;
+    app-region: drag;
+  }
+  .brand-bar :is(a, button, input, [role='button'], [tabindex]) {
+    -webkit-app-region: no-drag;
+    app-region: no-drag;
+  }
+}
+
 /* Browsers without native <dialog> (iOS Safari < 15.4) would show every closed dialog inline. */
 dialog:not([open]) {
   display: none;
