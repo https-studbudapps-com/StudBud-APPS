@@ -37,7 +37,8 @@ export function proxy(request: NextRequest) {
 
   const kit = kitSubdomain(request.headers.get('host'))
   if (kit && kit !== ELECTRICAL_KIT.slug && pathname === '/') {
-    return NextResponse.rewrite(new URL(`/kits/${kit}`, request.url))
+    const target = kit === 'plumbing' ? '/plumbing' : `/kits/${kit}`
+    return NextResponse.rewrite(new URL(target, request.url))
   }
   return NextResponse.next()
 }

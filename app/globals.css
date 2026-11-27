@@ -175,6 +175,59 @@
   --header-foreground: oklch(0.97 0.005 220);
 }
 
+.kit-carpentry {
+  --primary: oklch(0.45 0.09 55);
+  --ring: oklch(0.45 0.09 55);
+  --accent: oklch(0.78 0.12 85);
+  --header: oklch(0.33 0.06 50);
+}
+.kit-hvac {
+  --primary: oklch(0.45 0.1 200);
+  --ring: oklch(0.45 0.1 200);
+  --accent: oklch(0.7 0.16 45);
+  --header: oklch(0.32 0.07 210);
+}
+.kit-welding {
+  --primary: oklch(0.42 0.03 250);
+  --ring: oklch(0.42 0.03 250);
+  --accent: oklch(0.72 0.17 55);
+  --header: oklch(0.26 0.02 250);
+}
+.kit-automotive {
+  --primary: oklch(0.48 0.17 25);
+  --ring: oklch(0.48 0.17 25);
+  --accent: oklch(0.8 0.13 85);
+  --header: oklch(0.28 0.03 260);
+}
+.kit-diesel {
+  --primary: oklch(0.42 0.06 90);
+  --ring: oklch(0.42 0.06 90);
+  --accent: oklch(0.84 0.16 92);
+  --header: oklch(0.24 0.01 90);
+}
+.kit-masonry {
+  --primary: oklch(0.47 0.1 38);
+  --ring: oklch(0.47 0.1 38);
+  --accent: oklch(0.76 0.03 80);
+  --header: oklch(0.34 0.02 60);
+}
+.kit-millwright {
+  --primary: oklch(0.43 0.09 155);
+  --ring: oklch(0.43 0.09 155);
+  --accent: oklch(0.8 0.14 85);
+  --header: oklch(0.29 0.04 165);
+}
+:is(.kit-carpentry, .kit-hvac, .kit-welding, .kit-automotive, .kit-diesel, .kit-masonry, .kit-millwright) {
+  --primary-foreground: oklch(0.98 0.005 80);
+  --accent-foreground: oklch(0.2 0.02 60);
+  --header-foreground: oklch(0.98 0.005 80);
+}
+.dark :is(.kit-carpentry, .kit-hvac, .kit-welding, .kit-automotive, .kit-diesel, .kit-masonry, .kit-millwright) {
+  --primary: oklch(from var(--accent) 0.8 calc(c * 0.8) h);
+  --ring: var(--primary);
+  --primary-foreground: oklch(0.2 0.02 60);
+}
+
 .brand-bar {
   --primary: var(--header);
   --primary-foreground: var(--header-foreground);
