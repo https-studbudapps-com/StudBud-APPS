@@ -155,6 +155,26 @@
   --header-foreground: var(--card-foreground);
 }
 
+/* Plumbing Kit: deep water blue with a copper accent, scoped to the app wrapper. */
+.plumbing-kit {
+  --primary: oklch(0.38 0.08 230);
+  --primary-foreground: oklch(0.98 0.005 220);
+  --ring: oklch(0.38 0.08 230);
+  --accent: oklch(0.68 0.13 55);
+  --accent-foreground: oklch(0.2 0.03 240);
+  --header: oklch(0.3 0.065 232);
+  --header-foreground: oklch(0.98 0.005 220);
+}
+.dark .plumbing-kit {
+  --primary: oklch(0.78 0.09 220);
+  --primary-foreground: oklch(0.2 0.04 235);
+  --ring: oklch(0.78 0.09 220);
+  --accent: oklch(0.74 0.13 58);
+  --accent-foreground: oklch(0.2 0.03 240);
+  --header: oklch(0.25 0.05 232);
+  --header-foreground: oklch(0.97 0.005 220);
+}
+
 .brand-bar {
   --primary: var(--header);
   --primary-foreground: var(--header-foreground);
