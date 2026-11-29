@@ -15,9 +15,9 @@ const DEFAULT_THEME_COLOR = '#1e2a44'
 function readPreference(): ThemePreference {
   try {
     const value = localStorage.getItem(THEME_STORAGE_KEY)
-    return value === 'light' || value === 'dark' ? value : 'system'
+    return value === 'system' || value === 'dark' ? value : 'light'
   } catch {
-    return 'system'
+    return 'light'
   }
 }
 
@@ -54,7 +54,7 @@ function applyTheme(preference: ThemePreference) {
 
 export function setThemePreference(preference: ThemePreference) {
   try {
-    if (preference === 'system') localStorage.removeItem(THEME_STORAGE_KEY)
+    if (preference === 'light') localStorage.removeItem(THEME_STORAGE_KEY)
     else localStorage.setItem(THEME_STORAGE_KEY, preference)
   } catch {}
   applyTheme(preference)
@@ -86,7 +86,7 @@ function subscribe(callback: () => void) {
 }
 
 export function useThemePreference() {
-  return useSyncExternalStore(subscribe, readPreference, () => 'system' as ThemePreference)
+  return useSyncExternalStore(subscribe, readPreference, () => 'light' as ThemePreference)
 }
 
 const HEADER_EVENT = 'elec-kit-header-change'

@@ -23,9 +23,9 @@ const HEADER_OPTIONS: { value: HeaderColor; label: string }[] = [
 ]
 
 const OPTIONS: { value: ThemePreference; label: string; hint: string; Icon: typeof Sun }[] = [
-  { value: 'system', label: 'System', hint: 'Match this device', Icon: Monitor },
-  { value: 'light', label: 'Light', hint: 'Bright surfaces', Icon: Sun },
+  { value: 'light', label: 'Light', hint: 'Default', Icon: Sun },
   { value: 'dark', label: 'Dark', hint: 'Easier at night', Icon: Moon },
+  { value: 'system', label: 'System', hint: 'Follow Windows / device', Icon: Monitor },
 ]
 
 export function SettingsMenu() {

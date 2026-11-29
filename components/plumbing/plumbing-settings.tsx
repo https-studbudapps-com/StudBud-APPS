@@ -7,9 +7,9 @@ import { closeDialog, openDialog } from '@/lib/dialog'
 import { setThemePreference, useThemePreference, type ThemePreference } from '@/lib/theme'
 
 const OPTIONS: { value: ThemePreference; label: string; hint: string; Icon: typeof Sun }[] = [
-  { value: 'system', label: 'System', hint: 'Match this device', Icon: Monitor },
-  { value: 'light', label: 'Light', hint: 'Bright job sites', Icon: Sun },
+  { value: 'light', label: 'Light', hint: 'Default', Icon: Sun },
   { value: 'dark', label: 'Dark', hint: 'Crawl spaces and night calls', Icon: Moon },
+  { value: 'system', label: 'System', hint: 'Follow Windows / device', Icon: Monitor },
 ]
 
 export function PlumbingSettings() {
